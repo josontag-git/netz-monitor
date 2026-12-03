@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjNkODY0MjkxLTBiNzQtNGQ5Ni05Y2Q2LTkyYzZlNGM2ZDFjOQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoQkAPH9QDDNjrKvdYcXAo+wAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NDNmNzU3MzEtMTU4Zi00OTc5LTliYWQtNDc2MDZiOTg3Zjc3bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaFGXu7aZ/ou5BMcxh0CHzCgAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIGwoKYM3B8LZ2SSome+88sosr7p3OksEkFXZbjKVDpPhpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2hyAN6K+Pa4QxSiYlfEr7ZSAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFgguoTCMbeNkxXMGELuqByGI58OJYcUEeInDiCGlDOWigZkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTozZDg2NDI5MS0wYjc0LTRkOTYtOWNkNi05MmM2ZTRjNmQxYzkvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo5ZmFlZGRhYy1mNzBhLTRiOTUtODdmOS00ZDFlZjc0ZjJmZmJyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggbCgpgzcHwtnZJKiZ77zyyiyvunc6SwSQVdluMpUOk+GiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIHl4bqp9jSpSsN1UauPecp3kXlgJ/6/l2rOhTUXsK32womN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIJ6mgMKJU6VG8FcSQarzNYS7aKnZnorpsFATDTtJN1iUdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">
+<title>Netz-Monitor</title>
+<meta name="description" content="Fortlaufende Messung der Internetverbindung mit Protokoll und CSV-Export, direkt im Browser.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Dunkles, ruhiges App-Layout: Grafik, Kennzahlen, Halbkreis-Anzeige, große Start-Taste, Tab-Leiste */
+:root {
+  --bg: #000000; --surface: #0c1013; --surface-2: #141a1e; --line: #1e262b; --line-2: #2a343a;
+  --text: #f3f5f6; --muted: #8b979e; --faint: #5b666d;
+  --accent: #4cc4dc; --accent-fill: rgba(76, 196, 220, 0.6);
+  --c-down: #e8ecee; --c-up: #b69cff;
+  --good: #79d45a; --warn: #f2c14e; --bad: #f2603c;
+  --pill: #f3f5f6; --pill-text: #0b0d0e;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap {
+  max-width: 560px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 96px) max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap.wide { max-width: 980px; }
+.apphead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 12px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 17px; font-weight: 600; margin: 0 0 10px; }
+h3 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--muted); letter-spacing: 0.02em; }
+button, a.btn, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.iconbtn {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent;
+  display: inline-grid; place-items: center; flex: none; color: var(--text); padding: 0;
+}
+.iconbtn svg { width: 22px; height: 22px; }
+.iconbtn:active { background: var(--surface-2); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 16px; min-width: 0; }
+.card + .card { margin-top: 12px; }
+
+/* Grafik */
+.chartcard { padding: 14px 10px 10px; background: linear-gradient(180deg, #0f1518 0%, #090c0e 100%); }
+.legend { display: flex; gap: 4px 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); padding: 0 6px 6px; }
+.legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+.chartwrap { position: relative; touch-action: pan-y; }
+canvas { display: block; width: 100%; }
+.tip {
+  position: absolute; top: 4px; pointer-events: none; background: rgba(20, 26, 30, 0.96); color: var(--text);
+  border: 1px solid var(--line-2); border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.55;
+  white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 2; box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+.tip .t { font-weight: 700; margin-bottom: 2px; }
+.tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.tip .sub { color: var(--muted); padding-left: 14px; }
+
+/* Kennzahlen-Zeile */
+.kpis { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 16px 4px 0; }
+.kpis .side { display: grid; gap: 6px; justify-items: start; }
+.kpis .side.right { justify-items: end; }
+.tag { background: var(--pill); color: var(--pill-text); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px; letter-spacing: 0.04em; }
+.num { font-size: 30px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
+.num small { font-size: 14px; color: var(--muted); margin-left: 3px; font-weight: 500; }
+.statuspill {
+  justify-self: center; align-self: start; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px;
+  font-size: 14px; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.statuspill.good { border-color: color-mix(in srgb, var(--good) 55%, transparent); }
+.statuspill.warn { border-color: color-mix(in srgb, var(--warn) 60%, transparent); }
+.statuspill.bad { border-color: color-mix(in srgb, var(--bad) 65%, transparent); color: var(--bad); }
+
+/* Halbkreis-Anzeige */
+.gaugewrap { position: relative; max-width: 400px; margin: 4px auto 0; }
+.gaugeval { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; pointer-events: none; }
+.gaugeval .big { font-size: 46px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; line-height: 1; }
+.gaugeval .unit { font-size: 26px; margin-left: 6px; font-weight: 500; }
+.seg { display: flex; justify-content: center; gap: 4px; margin: 10px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; width: max-content; }
+.seg button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 6px 14px; min-height: 34px; font-size: 13px; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+.minis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; text-align: center; }
+.minis div { display: grid; gap: 2px; min-width: 0; }
+.k { font-size: 12px; color: var(--muted); }
+.v { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* Bedienleiste */
+.controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 16px; }
+.controls .iconbtn { width: 58px; height: 58px; }
+.startbtn {
+  background: var(--pill); color: var(--pill-text); border: 0; border-radius: 999px; min-height: 58px;
+  font-size: 18px; font-weight: 600; letter-spacing: 0.01em;
+}
+.startbtn.running { background: transparent; color: var(--text); border: 1px solid var(--line-2); }
+.nextinfo { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0 0; min-height: 18px; }
+
+/* Tab-Leiste */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: rgba(0, 0, 0, 0.92);
+  border-top: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 6px) max(8px, env(safe-area-inset-left, 0px));
+}
+.tabbar nav { max-width: 560px; margin: 0 auto; display: flex; justify-content: space-around; }
+.tabbar button {
+  flex: 1; border: 0; background: transparent; color: var(--faint); display: grid; justify-items: center; gap: 3px;
+  padding: 6px 2px; font-size: 11px; font-weight: 600; min-height: 52px;
+}
+.tabbar button svg { width: 24px; height: 24px; }
+.tabbar button[aria-selected="true"] { color: var(--text); }
+
+/* Formulare, Tabellen, Listen */
+label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+label.check { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 14px; }
+select, input[type=number] {
+  color: var(--text); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 12px;
+  padding: 10px 12px; min-height: 44px; width: 100%;
+}
+input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+.form { display: grid; gap: 14px; }
+.btn, .btnrow button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+  border: 1px solid var(--line-2); background: transparent; color: var(--text); border-radius: 999px; padding: 8px 16px; min-height: 42px; font-size: 14px; font-weight: 600;
+}
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.btnrow button.danger { color: var(--bad); }
+.btnrow button.danger.arm { background: var(--bad); color: #000; border-color: var(--bad); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.tablewrap { overflow: auto; margin-top: 12px; max-height: 62vh; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 600; }
+tr.gap td { color: var(--warn); font-style: italic; }
+tr.me td { font-weight: 700; }
+.good { color: var(--good); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.stats div { display: grid; min-width: 0; }
+.bar { display: inline-block; vertical-align: middle; width: 44px; height: 6px; border-radius: 3px; background: var(--line-2); margin-right: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: currentColor; }
+.events { list-style: none; padding: 0; margin: 0; max-height: 340px; overflow: auto; font-size: 13px; }
+.events li { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.events time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.events small { color: var(--faint); }
+.info { padding-left: 18px; margin: 0; } .info li { margin-bottom: 8px; color: #cfd6da; }
+#csvBox { width: 100%; min-height: 120px; margin-top: 10px; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--text); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 8px; }
+dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line-2); border-radius: 22px; padding: 20px; max-width: min(560px, calc(100vw - 32px)); max-height: 80vh; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+@media (min-width: 900px) { .stats.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .num { font-size: 24px; } .gaugeval .big { font-size: 38px; } .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Desktop-Dashboard: ab 1280 px ersetzt es Reiter und Tab-Leiste ===== */
+:root { --mag: #e35fd5; --card-d: #0a0c0e; --row: #101417; }
+.desk { display: none; }
+body.isdesk .desk { display: block; }
+body.isdesk > .wrap, body.isdesk .tabbar { display: none !important; }
+.desk { max-width: 1480px; margin: 0 auto; padding: 22px 28px 40px; }
+.dtop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.dtop h1 { font-size: 24px; }
+.dtop-r { display: flex; align-items: center; gap: 16px; }
+.ddate { color: var(--muted); font-size: 20px; font-weight: 500; }
+.dgrid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.span2 { grid-column: 1 / -1; }
+.dcard {
+  background: var(--card-d); border: 1px solid #1a1f23; border-radius: 22px; padding: 22px 24px; min-width: 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.dcard h2 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+.dhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.muted { color: var(--muted); font-size: 14px; }
+.dactions { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.obtn, .wbtn {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; min-height: 44px; padding: 8px 18px;
+  font-size: 15px; font-weight: 600; border: 1.5px solid #d9dee1; background: transparent; color: var(--text);
+}
+.obtn svg { width: 18px; height: 18px; }
+.obtn.sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-color: var(--line-2); }
+.obtn.danger { color: var(--bad); }
+.obtn.danger.arm { background: var(--bad); color: #000; border-color: var(--bad); }
+.wbtn { background: var(--pill); color: var(--pill-text); border-color: var(--pill); min-width: 130px; justify-content: center; }
+.wbtn.running { background: transparent; color: var(--text); border-color: #d9dee1; }
+.kv { display: grid; grid-template-columns: 1.35fr 1fr 0.6fr 1fr 1.35fr; gap: 14px 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line-2); }
+@media (max-width: 1439px) { .kv { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kv div { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.kk { color: #c9d0d4; font-size: 14px; }
+.vv { font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.dnext { margin: 10px 0 0; color: var(--muted); font-size: 12px; min-height: 16px; }
+.dtable { overflow: auto; margin-top: 6px; }
+.dtable table { font-size: 15px; }
+.dtable th { background: var(--card-d); color: #c9d0d4; font-weight: 500; font-size: 14px; border-bottom: 1px solid var(--line-2); padding: 12px 10px; }
+.dtable td { border-bottom: 0; padding: 10px 8px; }
+.dtable th { padding: 12px 8px; }
+@media (max-width: 1439px) { .dtable table { font-size: 14px; } }
+.dtable.small table { font-size: 13px; }
+.dtable.small { max-height: 220px; }
+.dtable.rows { max-height: 560px; }
+.dtable.rows table { font-size: 14px; } .dtable.rows td, .dtable.rows th { padding: 9px 8px; }
+.dtable.rows tbody tr:nth-child(odd) td { background: var(--row); }
+.dtable.rows td:first-child { border-radius: 8px 0 0 8px; } .dtable.rows td:last-child { border-radius: 0 8px 8px 0; }
+.res { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.res.ok { color: var(--good); } .res.mid { color: var(--warn); } .res.fail { color: var(--bad); } .res.skip { color: #f0a33c; } .res.pause { color: var(--muted); }
+.mtabs { display: flex; gap: 14px; margin-top: 2px; }
+.mtabs button { border: 0; background: transparent; padding: 2px 0; color: var(--muted); font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; }
+.mtabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--mag); }
+.rng { display: inline-flex; border: 1.5px solid #3a4349; border-radius: 10px; padding: 3px; gap: 2px; }
+.rng button { border: 0; background: transparent; color: var(--text); width: 34px; height: 30px; border-radius: 7px; font-weight: 700; font-size: 14px; }
+.rng button[aria-pressed="true"] { background: var(--pill); color: var(--pill-text); }
+.dfoot { margin-top: 8px; display: grid; gap: 6px; }
+.dfoot .row b { font-size: 17px; font-weight: 600; }
+.big2 { font-variant-numeric: tabular-nums; }
+.fpills { display: flex; gap: 10px; margin: 4px 0 10px; flex-wrap: wrap; }
+.fpills button {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 6px 16px; min-height: 36px;
+  background: #15191c; border: 1.5px solid transparent; color: var(--muted); font-weight: 600; font-size: 14px;
+}
+.fpills button i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.fpills button[aria-pressed="true"] { color: var(--text); border-color: #3a4349; }
+.fpills button.red[aria-pressed="true"] { color: #ff5f86; border-color: #ff5f86; background: transparent; }
+.fpills button[aria-pressed="false"] { opacity: 0.5; }
+.dsum { padding: 10px 0 8px; border-bottom: 1px solid var(--line-2); font-size: 16px; }
+.dsum b { font-size: 17px; }
+.datepick input { color-scheme: dark; background: #15191c; border: 1px solid var(--line-2); color: var(--text); border-radius: 10px; padding: 6px 10px; min-height: 36px; font: inherit; font-size: 13px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* Fritzbox im Dashboard */
+body.isdesk #tab-fritz { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; max-width: none; padding: 0; margin-top: 0; }
+body.isdesk #tab-fritz > .apphead, body.isdesk #tab-fritz > #fbModel, body.isdesk #tab-fritz > #fbError { grid-column: 1 / -1; margin: 0; }
+body.isdesk #tab-fritz > .apphead { margin-top: 10px; }
+body.isdesk #tab-fritz h1 { font-size: 22px; }
+body.isdesk #tab-fritz > section { margin: 0; background: var(--card-d); border-color: #1a1f23; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+body.isdesk #tab-fritz > section:nth-of-type(4) { grid-column: span 2; }
+#setDlg { width: min(480px, calc(100vw - 32px)); }
+#setDlg .card { background: transparent; border: 0; padding: 0; }
+
+/* ===== Gemeinsames Design für Handy und Desktop (überschreibt Einzelwerte oben) ===== */
+:root { --card-bg: #0a0c0e; --card-border: #1a1f23; --btn-border: #454f55; --tip-bg: #0f1316; --tip-border: #3a4349;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.03); }
+.card, .dcard, .chartcard, body.isdesk #tab-fritz > section {
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow);
+}
+.card { padding: 18px; }
+.chartcard { padding: 16px 12px 12px; }
+h2, .dcard h2 { font-size: 20px; font-weight: 600; }
+h3 { font-size: 14px; color: var(--muted); font-weight: 600; }
+.iconbtn, .btn, .btnrow button, .obtn, .obtn.sm { border: 1.5px solid var(--btn-border); border-radius: 999px; background: transparent; color: var(--text); }
+.btnrow button.danger, .obtn.danger { color: var(--bad); }
+.btnrow button.danger.arm, .obtn.danger.arm { background: var(--bad); color: #000; border-color: var(--bad); }
+.startbtn, .wbtn { border-radius: 999px; background: var(--pill); color: var(--pill-text); border: 1.5px solid var(--pill); }
+.startbtn.running, .wbtn.running { background: transparent; color: var(--text); border-color: var(--btn-border); }
+.rng { border: 1.5px solid var(--btn-border); border-radius: 999px; }
+.rng button { border-radius: 999px; }
+.fpills button { border-radius: 999px; }
+/* Messwert-Umschalter überall als Reiter mit Magenta-Strich */
+.seg { background: none; border: 0; padding: 0; gap: 20px; }
+.seg button, .mtabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent !important; color: var(--muted); padding: 4px 0; min-height: 32px; font-size: 14px; font-weight: 600; }
+.seg button[aria-pressed="true"], .mtabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--mag); }
+/* Tooltips wie die Wertefelder im Dashboard */
+.tip { background: var(--tip-bg); border: 1.2px solid var(--tip-border); border-radius: 10px; }
+.tip .t { color: var(--mag); }
+/* Tabellen mit Zebra-Zeilen und Ergebnis-Zeichen */
+th { background: var(--card-bg); color: #c9d0d4; font-weight: 500; border-bottom: 1px solid var(--line-2); }
+.rows td { border-bottom: 0; }
+.rows tbody tr:nth-child(odd) td { background: var(--row); }
+.rows td:first-child { border-radius: 8px 0 0 8px; } .rows td:last-child { border-radius: 0 8px 8px 0; }
+.kv .statuspill { justify-self: start; font-size: 14px; padding: 6px 12px; font-weight: 600; }
+select, input[type=number], .datepick input { border-radius: 12px; background: #15191c; border: 1px solid var(--line-2); }
+.dtop h1 { font-size: 26px; }
+table { font-size: 14px; }
+.btnrow button { min-height: 38px; padding: 6px 14px; font-size: 13px; }
+#setDlg .card { background: transparent; border: 0; padding: 0; box-shadow: none; }
+</style>
+
+<meta name="app-version" content="2026-12-03.205317">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Netz-Monitor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+</head>
+<body>
+
+<!-- ===================== Messen ===================== -->
+<div class="wrap" id="tab-measure" role="tabpanel" aria-labelledby="tb-measure">
+  <header class="apphead">
+    <h1>Netz-Monitor</h1>
+    <button class="iconbtn" id="helpBtn" aria-label="Was wird gemessen?">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a3 3 0 0 1 5.6 1.2c0 2-2.8 2.5-2.8 4.3"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <section class="card chartcard" aria-label="Verlauf">
+    <div class="legend" aria-hidden="true">
+      <span><i style="border-color:var(--accent)"></i>Ping ms</span>
+      <span><i style="border-color:var(--c-down);border-top-style:dashed"></i>Download Mbit/s</span>
+      <span id="legUp"><i style="border-color:var(--c-up);border-top-style:dotted"></i>Upload Mbit/s</span>
+    </div>
+    <div class="chartwrap">
+      <canvas id="chart" height="200" aria-label="Verlauf von Ping und Geschwindigkeit. Mit der Maus über die Grafik fahren oder antippen für die Werte."></canvas>
+      <div id="tip" class="tip" hidden></div>
+    </div>
+  </section>
+
+  <div class="kpis">
+    <div class="side"><span class="tag">Ø</span><span class="num" id="avgVal">–</span></div>
+    <span id="status" class="statuspill">Pausiert</span>
+    <div class="side right"><span class="tag" id="maxTag">MAX</span><span class="num" id="maxVal">–</span></div>
+  </div>
+
+  <div class="gaugewrap">
+    <canvas id="gauge" aria-hidden="true"></canvas>
+    <div class="gaugeval" aria-live="polite"><span class="big" id="gNum">–</span><span class="unit" id="gUnit">ms</span></div>
+  </div>
+  <div class="seg" role="group" aria-label="Anzeige">
+    <button id="gmPing" aria-pressed="true">Ping</button>
+    <button id="gmDown" aria-pressed="false">Download</button>
+    <button id="gmUp" aria-pressed="false">Upload</button>
+  </div>
+
+  <div class="controls">
+    <button class="iconbtn" id="nowBtn" aria-label="Jetzt messen" title="Jetzt messen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button id="toggle" class="startbtn">Start</button>
+    <button class="iconbtn" id="export" aria-label="CSV herunterladen" title="CSV herunterladen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+    </button>
+  </div>
+  <p class="nextinfo" id="nextInfo"></p>
+  <div class="minis">
+    <div><span class="k">Jitter</span><span id="sJitter" class="v">–</span></div>
+    <div><span class="k">Verlust</span><span id="sLoss" class="v">–</span></div>
+    <div><span class="k">Netz</span><span id="sType" class="v">–</span></div>
+    <div><span class="k">Messungen</span><span id="sCount" class="v">0</span></div>
+  </div>
+
+</div>
+
+<!-- ===================== Fritzbox ===================== -->
+<div class="wrap" id="tab-fritz" role="tabpanel" aria-labelledby="tb-fritz" hidden>
+  <header class="apphead">
+    <h1>Fritzbox</h1>
+    <span id="fbState" class="statuspill">–</span>
+  </header>
+  <p id="fbModel" class="hint" style="margin:-8px 0 12px"></p>
+  <p id="fbError" class="bad" hidden></p>
+
+  <section class="card chartcard" aria-label="WLAN-Signal">
+    <div class="legend" aria-hidden="true"><span><i style="border-color:var(--accent)"></i>WLAN-Signal dieses Rechners (0–100)</span><span><i style="border-color:var(--bad);border-top-width:6px;opacity:.5"></i>Internet weg</span></div>
+    <canvas id="fbChart" height="170" aria-label="Verlauf WLAN-Signal dieses Rechners"></canvas>
+    <p class="hint" id="fbChartInfo" style="padding:0 6px"></p>
+  </section>
+
+  <section class="card">
+    <div class="stats">
+      <div><span class="k">Internet laut Box</span><span id="fbOnline" class="v">–</span></div>
+      <div><span class="k">Verbunden seit</span><span id="fbUptime" class="v">–</span></div>
+      <div><span class="k" id="fbLineLabel">Leitung ↓ / ↑</span><span id="fbLine" class="v">–</span></div>
+      <div><span class="k">Störabstand ↓</span><span id="fbSnr" class="v">–</span></div>
+      <div><span class="k">WLAN-Signal</span><span id="fbSig" class="v">–</span></div>
+      <div><span class="k">WLAN-Tempo</span><span id="fbSpeed" class="v">–</span></div>
+      <div><span class="k">Verkehr gerade ↓ / ↑ (Mbit/s)</span><span id="fbTraffic" class="v">–</span></div>
+      <div><span class="k">Störungen (24 h)</span><span id="fbDrops" class="v">–</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Abbrüche und Ereignisse</h3>
+    <ul class="events" id="fbEvents"></ul>
+    <p class="hint" id="fbLogInfo"></p>
+    <div class="btnrow" style="margin-top:12px">
+      <a class="btn" href="/fritz-verlauf.csv" download>Verlauf (CSV)</a>
+      <a class="btn" href="/fritz-ereignisse.csv" download>Ereignisse (CSV)</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Geräte im WLAN</h3>
+    <div class="tablewrap" style="margin-top:0"><table>
+      <thead><tr><th>Gerät</th><th>Signal</th><th>Tempo</th><th>Band</th></tr></thead>
+      <tbody id="fbDevs"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h3>WLAN-Netze</h3>
+    <div class="tablewrap" style="margin-top:0"><table>
+      <thead><tr><th>Band</th><th>Name</th><th>Kanal</th><th>Geräte</th></tr></thead>
+      <tbody id="fbNets"></tbody>
+    </table></div>
+  </section>
+</div>
+
+<!-- ===================== Protokoll ===================== -->
+<div class="wrap wide" id="tab-log" role="tabpanel" aria-labelledby="tb-log" hidden>
+  <header class="apphead"><h1>Protokoll</h1></header>
+  <section class="card">
+    <div class="btnrow">
+      <button id="export2">CSV herunterladen</button>
+      <button id="copyCsv">CSV kopieren</button>
+      <button id="clear" class="danger">Löschen</button>
+    </div>
+    <div id="summary" class="hint"></div>
+    <textarea id="csvBox" hidden readonly aria-label="CSV-Daten"></textarea>
+    <div class="tablewrap rows">
+      <table>
+        <thead><tr><th>Zeit</th><th>Ergebnis</th><th>Ping</th><th>Jitter</th><th>Verlust</th><th>Down</th><th>Up</th><th>Netz</th></tr></thead>
+        <tbody id="log"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== Einstellungen ===================== -->
+<div class="wrap" id="tab-settings" role="tabpanel" aria-labelledby="tb-settings" hidden>
+  <header class="apphead"><h1>Einstellungen</h1></header>
+  <section class="card form">
+    <label>Intervall
+      <select id="interval">
+        <option value="5">5 Sekunden</option>
+        <option value="10" selected>10 Sekunden</option>
+        <option value="30">30 Sekunden</option>
+        <option value="60">1 Minute</option>
+        <option value="300">5 Minuten</option>
+        <option value="900">15 Minuten</option>
+        <option value="custom">Eigener Wert …</option>
+      </select>
+    </label>
+    <label id="customWrap" hidden>Sekunden
+      <input id="customSec" type="number" min="2" max="86400" value="20">
+    </label>
+    <label>Download-Test
+      <select id="dlSize">
+        <option value="0">aus</option>
+        <option value="250000">klein (0,25 MB)</option>
+        <option value="1000000" selected>mittel (1 MB)</option>
+        <option value="5000000">groß (5 MB)</option>
+      </select>
+    </label>
+    <label>Upload-Test
+      <select id="ulSize">
+        <option value="0" selected>aus</option>
+        <option value="250000">klein (0,25 MB)</option>
+        <option value="1000000">mittel (1 MB)</option>
+      </select>
+    </label>
+    <label>Pings pro Messung
+      <select id="pingCount">
+        <option value="3">3</option>
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+      </select>
+    </label>
+    <label class="check"><input id="wakeLock" type="checkbox" checked> Bildschirm während der Messung anlassen</label>
+    <p class="hint" style="margin:0">1 MB alle 10 Sekunden sind etwa 360 MB pro Stunde.</p>
+    <p class="hint" style="margin:0" id="targetInfo">Messziel wird ermittelt …</p>
+  </section>
+</div>
+
+<!-- ===================== Desktop-Dashboard (ab 1280 px Breite) ===================== -->
+<div id="desk" class="desk" aria-label="Dashboard">
+  <header class="dtop">
+    <h1>Netz-Monitor</h1>
+    <div class="dtop-r">
+      <span id="dDate" class="ddate"></span>
+      <button class="iconbtn" id="dHelp" aria-label="Was wird gemessen?">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a3 3 0 0 1 5.6 1.2c0 2-2.8 2.5-2.8 4.3"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="dgrid">
+    <!-- Übersicht -->
+    <section class="dcard" aria-label="Übersicht">
+      <div class="dactions">
+        <button class="obtn" id="dSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><circle cx="12" cy="12" r="3"/></svg>Einstellungen</button>
+        <button class="obtn" id="dNow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Jetzt messen</button>
+        <button class="wbtn" id="dToggle">▶ Start</button>
+      </div>
+      <div class="kv">
+        <div><span class="kk">Status</span><span class="statuspill" id="dStatus">–</span></div>
+        <div><span class="kk">Letzte Messung</span><span class="vv" id="dLast">–</span></div>
+        <div><span class="kk">Intervall</span><span class="vv" id="dInterval">–</span></div>
+        <div><span class="kk">Messziel</span><span class="vv" id="dTarget">–</span></div>
+        <div><span class="kk">Fritzbox</span><span class="vv" id="dBox">nicht verbunden</span></div>
+      </div>
+      <p class="dnext" id="dNext"></p>
+      <div class="dtable">
+        <table>
+          <thead><tr><th>Zeitraum</th><th>Messungen</th><th>Verfügbarkeit</th><th>Ø Ping</th><th>Ø Download</th><th>Ø Upload</th><th>Ausfälle</th></tr></thead>
+          <tbody id="dStats"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Verlauf -->
+    <section class="dcard" aria-label="Verlauf">
+      <div class="dhead">
+        <div>
+          <h2>Verlauf</h2>
+          <div class="mtabs" role="group" aria-label="Messwert">
+            <button data-m="ping" aria-pressed="true">Ping</button><button data-m="down" aria-pressed="false">Download</button><button data-m="up" aria-pressed="false">Upload</button>
+          </div>
+        </div>
+        <div class="rng" data-for="trend" role="group" aria-label="Zeitraum">
+          <button data-r="h" title="Letzte Stunde">S</button><button data-r="d" title="Letzte 24 Stunden">T</button><button data-r="w" title="Letzte 7 Tage">W</button>
+        </div>
+      </div>
+      <canvas id="dTrend" height="250" aria-label="Verlauf je Zeitabschnitt. Mit der Maus über einen Punkt fahren für den Wert."></canvas>
+      <div class="dfoot">
+        <span class="muted" id="dTrendRange"></span>
+        <div class="row"><span class="tag" id="dTrendLabel">Ø im Zeitraum</span><span id="dTrendAvg" class="num">–</span></div>
+      </div>
+    </section>
+
+    <!-- Verbindungsqualität -->
+    <section class="dcard" aria-label="Verbindungsqualität">
+      <div class="dhead">
+        <div>
+          <h2>Verbindungsqualität</h2>
+          <span class="muted">Anteil der Messungen</span>
+        </div>
+        <div class="rng" data-for="qual" role="group" aria-label="Zeitraum">
+          <button data-r="h" title="Letzte Stunde">S</button><button data-r="d" title="Letzte 24 Stunden">T</button><button data-r="w" title="Letzte 7 Tage">W</button>
+        </div>
+      </div>
+      <div class="fpills" role="group" aria-label="Filter">
+        <button data-c="good" aria-pressed="true"><i></i>Gut</button>
+        <button data-c="mid" aria-pressed="true"><i></i>Mäßig</button>
+        <button data-c="bad" aria-pressed="true" class="red"><i></i>Ausfall</button>
+      </div>
+      <canvas id="dBars" height="190" aria-label="Balken: gute, mäßige und ausgefallene Messungen"></canvas>
+      <div class="row dsum"><span>Ausfälle im Zeitraum</span><b id="dOutSum">–</b></div>
+      <div class="dtable small">
+        <table>
+          <thead><tr><th>Beginn</th><th>Dauer</th><th>Ursache</th><th>Quelle</th></tr></thead>
+          <tbody id="dOutages"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Messungen -->
+    <section class="dcard" aria-label="Messungen">
+      <div class="dhead">
+        <h2>Messungen</h2>
+        <div class="row" style="gap:8px">
+          <label class="datepick"><span class="sr">Tag wählen</span><input type="date" id="dDay" aria-label="Tag wählen"></label>
+          <button class="obtn sm" id="dCsv" title="CSV herunterladen">CSV</button>
+          <button class="obtn sm" id="dCopy">Kopieren</button>
+          <button class="obtn sm danger" id="dClear">Löschen</button>
+        </div>
+      </div>
+      <div class="dtable rows" id="dLogWrap">
+        <table>
+          <thead><tr><th>Zeit</th><th>Ergebnis</th><th>Ping</th><th>Jitter</th><th>Verlust</th><th>Download</th><th>Upload</th></tr></thead>
+          <tbody id="dLog"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="dLogInfo" style="margin:10px 0 0;font-size:12px"></p>
+    </section>
+
+    <div id="deskFritz" class="span2" hidden></div>
+  </div>
+</div>
+
+<dialog id="setDlg" aria-labelledby="setTitle">
+  <div class="row" style="margin-bottom:12px"><h2 id="setTitle" style="margin:0">Einstellungen</h2>
+    <button class="iconbtn" id="setClose" aria-label="Schließen" style="width:40px;height:40px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="setDlgBody"></div>
+</dialog>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="row" style="margin-bottom:12px"><h2 id="helpTitle" style="margin:0">Was wird gemessen?</h2>
+    <button class="iconbtn" id="helpClose" aria-label="Schließen" style="width:40px;height:40px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <ul class="info">
+    <li><b>Ping und Jitter:</b> Antwortzeit zu einem Server im Internet, mehrfach pro Messung. Jitter ist die Schwankung zwischen den einzelnen Pings.</li>
+    <li><b>Paketverlust:</b> Anteil der Pings ohne Antwort innerhalb von 3 Sekunden.</li>
+    <li><b>Download/Upload:</b> Durchsatz beim Laden bzw. Senden einer Testdatei. Welcher Server genutzt wird, steht unter Einstellungen.</li>
+    <li><b>Grafik:</b> Mit der Maus darüberfahren oder antippen zeigt die Werte an dieser Stelle. Rote Streifen sind Messungen ohne Internet.</li>
+    <li><b>Anzeige unten:</b> Grün ist gut, Rot schlecht. Mit Ping / Download / Upload wechselt die Anzeige; Ø und MAX gelten für den gewählten Wert.</li>
+    <li><b>Netz:</b> Was der Browser meldet. Chrome und Edge melden nur die geschätzte Qualität (z. B. „4g“), Firefox und Safari nichts.</li>
+    <li><b>Nicht messbar im Browser:</b> WLAN-Signalstärke, Name des WLANs, Kanal und Frequenzband.</li>
+    <li><b>Fritzbox-Daten:</b> Wird der Monitor über das Skript <i>fritz_monitor.py</i> gestartet, erscheint unten der Reiter „Fritzbox“ mit WLAN-Signal, Leitungswerten und Abbrüchen. Jede Messung bekommt dann auch das WLAN-Signal dieses Rechners dazu.</li>
+    <li><b>Hintergrund:</b> Den Tab offen lassen. Liegt er länger im Hintergrund, bremsen Browser die Messung auf etwa einmal pro Minute; im Ruhezustand des Rechners ruht sie ganz. Lücken werden im Protokoll markiert.</li>
+    <li><b>Speicher:</b> Das Protokoll bleibt in diesem Browser auf diesem Rechner gespeichert, auch nach dem Schließen.</li>
+  </ul>
+</dialog>
+
+<div class="tabbar">
+  <nav role="tablist" aria-label="Bereiche">
+    <button role="tab" id="tb-measure" data-tab="measure" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 13 3.5-4"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor"/></svg>Messen</button>
+    <button role="tab" id="tb-fritz" data-tab="fritz" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg>Fritzbox</button>
+    <button role="tab" id="tb-log" data-tab="log" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Protokoll</button>
+    <button role="tab" id="tb-settings" data-tab="settings" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><circle cx="12" cy="12" r="3"/></svg>Einstellungen</button>
+  </nav>
+</div>
+
+<script>
+'use strict';
+
+// ---- Messziele ------------------------------------------------------------
+// Direkt geöffnet (Datei per Doppelklick oder eigener Webserver): Cloudflare-Testserver.
+// Als veröffentlichte Seite, die fremde Server sperrt: Testdateien, die neben der Seite liegen.
+const CF = {
+  name: 'Cloudflare-Testserver',
+  ping: () => 'https://speed.cloudflare.com/__down?bytes=0&r=' + Date.now() + Math.random(),
+  down: (b) => 'https://speed.cloudflare.com/__down?bytes=' + b + '&r=' + Date.now(),
+  up: () => 'https://speed.cloudflare.com/__up?r=' + Date.now(),
+};
+const LOCAL_FILES = { 250000: 'nm/dl-250k.png', 1000000: 'nm/dl-1m.png', 5000000: 'nm/dl-5m.png' };
+const LOCAL = {
+  name: 'Server dieser Seite',
+  ping: () => 'nm/ping.txt',
+  down: (b) => LOCAL_FILES[b] || LOCAL_FILES[1000000],
+  up: null,
+};
+const PING_TIMEOUT = 3000;
+const XFER_TIMEOUT = 20000;
+const MAX_ENTRIES = 20000;
+const MAX_RENDER = 500;
+const LS_LOG = 'nm.log.v1';
+const LS_SET = 'nm.settings.v1';
+
+// ---- Zustand --------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+let log = load(LS_LOG, []);
+if (!Array.isArray(log)) log = [];
+let settings = Object.assign(
+  { interval: '10', customSec: 20, dlSize: '1000000', ulSize: '0', pingCount: '5', wakeLock: true, running: false, gauge: 'ping', tab: 'measure' },
+  load(LS_SET, {})
+);
+let running = false, timer = null, nextAt = 0, busy = false, wakeLock = null, tickTimer = null;
+let target = CF;
+
+function load(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { console.warn('Speichern fehlgeschlagen', e); }
+}
+function intervalSec() {
+  if (settings.interval === 'custom') return Math.max(2, Math.min(86400, Number(settings.customSec) || 20));
+  return Number(settings.interval);
+}
+
+// ---- Messziel ermitteln ---------------------------------------------------
+const targetReady = (async () => {
+  let blocked = false;
+  const onCsp = (e) => { if (String(e.blockedURI || '').includes('cloudflare')) blocked = true; };
+  document.addEventListener('securitypolicyviolation', onCsp);
+  let ok = false;
+  try { await timedFetch(CF.ping(), {}, 4000); ok = true; } catch {}
+  await new Promise((r) => setTimeout(r, 50)); // CSP-Ereignis kommt asynchron
+  document.removeEventListener('securitypolicyviolation', onCsp);
+  if (!ok && (blocked || location.protocol.startsWith('http'))) {
+    try { await timedFetch(LOCAL.ping(), {}, 4000); target = LOCAL; } catch {}
+  }
+  renderTarget();
+})();
+
+function renderTarget() {
+  const up = $('ulSize');
+  if (!target.up) {
+    up.value = '0'; up.disabled = true;
+    up.closest('label').title = 'Upload-Test ist auf dieser Seite nicht möglich';
+  }
+  $('targetInfo').textContent = 'Messziel: ' + target.name + (target.up ? '' : ' (ohne Upload-Test)') + '.';
+}
+
+// ---- Messfunktionen -------------------------------------------------------
+async function timedFetch(url, opts, timeout) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeout);
+  const t0 = performance.now();
+  try {
+    const res = await fetch(url, { cache: 'no-store', ...opts, signal: ctrl.signal });
+    const body = await res.arrayBuffer();
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return { ms: performance.now() - t0, bytes: body.byteLength };
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function measurePing(count) {
+  try { await timedFetch(target.ping(), {}, PING_TIMEOUT); } catch {}
+  const times = [];
+  let lost = 0;
+  for (let i = 0; i < count; i++) {
+    try { times.push((await timedFetch(target.ping(), {}, PING_TIMEOUT)).ms); } catch { lost++; }
+  }
+  if (!times.length) return { ping: null, jitter: null, loss: 100 };
+  const sorted = [...times].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  let jitter = 0;
+  for (let i = 1; i < times.length; i++) jitter += Math.abs(times[i] - times[i - 1]);
+  jitter = times.length > 1 ? jitter / (times.length - 1) : 0;
+  return { ping: median, jitter, loss: (lost / count) * 100 };
+}
+
+async function measureDown(bytes) {
+  const r = await timedFetch(target.down(bytes), {}, XFER_TIMEOUT);
+  return (r.bytes * 8) / (r.ms / 1000) / 1e6;
+}
+
+async function measureUp(bytes) {
+  const payload = new Uint8Array(bytes);
+  crypto.getRandomValues(payload.subarray(0, Math.min(bytes, 65536)));
+  const r = await timedFetch(target.up(), { method: 'POST', body: payload, headers: { 'Content-Type': 'text/plain' } }, XFER_TIMEOUT);
+  return (bytes * 8) / (r.ms / 1000) / 1e6;
+}
+
+function connInfo() {
+  const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!c) return { type: '', eff: '', estDown: null, estRtt: null };
+  return {
+    type: c.type || '', eff: c.effectiveType || '',
+    estDown: typeof c.downlink === 'number' ? c.downlink : null,
+    estRtt: typeof c.rtt === 'number' ? c.rtt : null,
+  };
+}
+
+async function runMeasurement(manual) {
+  if (busy) return;
+  busy = true;
+  await targetReady;
+  updatePill();
+  updateNextInfo();
+  const entry = { t: Date.now(), online: navigator.onLine, ping: null, jitter: null, loss: null, down: null, up: null, ...connInfo(), note: '' };
+
+  const last = log[log.length - 1];
+  if (last && !last.gap && !last.paused && running) {
+    const gapSec = (entry.t - last.t) / 1000;
+    if (gapSec > intervalSec() * 2 + 10) {
+      log.push({ t: last.t + 1, gap: true, note: 'Keine Messungen für ' + fmtDuration(gapSec) + ' (Tab im Hintergrund oder Rechner im Ruhezustand)' });
+    }
+  }
+
+  if (entry.online) {
+    const p = await measurePing(Number(settings.pingCount));
+    Object.assign(entry, p);
+    if (p.ping === null) {
+      entry.online = false;
+      entry.note = 'Netz verbunden, aber kein Internet';
+    } else {
+      const dl = Number(settings.dlSize), ul = target.up ? Number(settings.ulSize) : 0;
+      if (dl) { try { entry.down = await measureDown(dl); } catch { entry.note = 'Download-Test fehlgeschlagen'; } }
+      if (ul) { try { entry.up = await measureUp(ul); } catch { entry.note = (entry.note ? entry.note + '; ' : '') + 'Upload-Test fehlgeschlagen'; } }
+    }
+  } else {
+    entry.note = 'Rechner offline';
+    entry.loss = 100;
+  }
+  if (fb && fb.ok && Date.now() - fb.t < 60000) {
+    entry.sig = fb.self ? fb.self.signal : null;
+    entry.fbOnline = !!(fb.connection && fb.connection.status === 'Connected');
+  }
+  busy = false;
+  if (!running && !manual) { updatePill(); return; }
+  log.push(entry);
+  if (log.length > MAX_ENTRIES) log.splice(0, log.length - MAX_ENTRIES);
+  save(LS_LOG, log);
+  renderLog();
+  renderCurrent(entry);
+  updateNextInfo();
+}
+
+// ---- Steuerung ------------------------------------------------------------
+function schedule() {
+  clearTimeout(timer);
+  if (!running) return;
+  const delay = Math.max(0, nextAt - Date.now());
+  timer = setTimeout(async () => {
+    if (!running) return;
+    nextAt = Date.now() + intervalSec() * 1000;
+    await runMeasurement();
+    schedule();
+  }, delay);
+}
+
+function start() {
+  running = true;
+  settings.running = true; save(LS_SET, settings);
+  $('toggle').textContent = 'Pause';
+  $('toggle').classList.add('running');
+  nextAt = Date.now();
+  schedule();
+  requestWakeLock();
+  clearInterval(tickTimer);
+  tickTimer = setInterval(updateNextInfo, 1000);
+  updatePill();
+}
+
+function pause() {
+  running = false;
+  settings.running = false; save(LS_SET, settings);
+  clearTimeout(timer);
+  clearInterval(tickTimer);
+  $('toggle').textContent = 'Start';
+  $('toggle').classList.remove('running');
+  $('nextInfo').textContent = '';
+  const last = log[log.length - 1];
+  if (last && !last.paused) { log.push({ t: Date.now(), paused: true, note: 'Pausiert' }); save(LS_LOG, log); renderLog(); }
+  releaseWakeLock();
+  updatePill();
+}
+
+async function requestWakeLock() {
+  if (!settings.wakeLock || !('wakeLock' in navigator) || !running) return;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch {}
+}
+function releaseWakeLock() { if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && running) {
+    requestWakeLock();
+    if (Date.now() >= nextAt) schedule();
+  }
+});
+window.addEventListener('online', () => running && !busy && (nextAt = Date.now(), schedule()));
+window.addEventListener('offline', () => running && !busy && (nextAt = Date.now(), schedule()));
+
+// ---- Formatierung ---------------------------------------------------------
+const fmtMs = (v) => v == null ? '–' : Math.round(v) + ' ms';
+const fmtMbit = (v) => v == null ? '–' : fmtNum(v) + ' Mbit/s';
+const fmtPct = (v) => v == null ? '–' : Math.round(v) + ' %';
+const fmtNum = (v) => (v >= 100 || Number.isInteger(v) ? String(Math.round(v)) : v.toFixed(1)).replace('.', ',');
+const fmtTime = (t) => new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const fmtClock = (t) => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+function fmtDuration(sec) {
+  sec = Math.round(sec);
+  if (sec < 60) return sec + ' s';
+  if (sec < 3600) return Math.floor(sec / 60) + ' min ' + (sec % 60) + ' s';
+  return Math.floor(sec / 3600) + ' h ' + Math.floor((sec % 3600) / 60) + ' min';
+}
+function netLabel(e) {
+  const parts = [];
+  if (e.type) parts.push(e.type === 'wifi' ? 'WLAN' : e.type === 'cellular' ? 'Mobil' : e.type === 'ethernet' ? 'LAN' : e.type);
+  if (e.eff) parts.push(e.eff);
+  if (e.sig != null) parts.push('Signal ' + e.sig);
+  return parts.join(' · ') || 'unbekannt';
+}
+const pingClass = (v) => v == null ? 'bad' : v < 60 ? 'good' : v < 150 ? 'warn' : 'bad';
+const lossClass = (v) => v == null ? '' : v === 0 ? 'good' : v < 20 ? 'warn' : 'bad';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const measuresOf = () => log.filter((x) => !x.gap && !x.paused);
+const lastMeasure = () => { for (let i = log.length - 1; i >= 0; i--) if (!log[i].gap && !log[i].paused) return log[i]; return null; };
+
+// ---- Status-Pille und Zähler ----------------------------------------------
+function updatePill() {
+  const el = $('status');
+  const e = lastMeasure();
+  let text, cls = '';
+  if (busy) text = 'Misst …';
+  else if (!e) text = running ? 'Startet …' : 'Pausiert';
+  else if (!e.online) { text = e.note && e.note.includes('kein Internet') ? 'Kein Internet' : 'Offline'; cls = 'bad'; }
+  else if (e.ping < 60 && !e.loss) { text = 'Gute Verbindung'; cls = 'good'; }
+  else if (e.ping < 150 && (e.loss || 0) < 20) { text = 'Mäßige Verbindung'; cls = 'warn'; }
+  else { text = 'Schwache Verbindung'; cls = 'bad'; }
+  el.textContent = text;
+  el.className = 'statuspill ' + cls;
+  deskHeader();
+}
+
+function updateNextInfo() {
+  deskHeader();
+  if (!running) { $('nextInfo').textContent = busy ? 'Messung läuft …' : ''; return; }
+  if (busy) { $('nextInfo').textContent = 'Messung läuft …'; updatePill(); return; }
+  const s = Math.max(0, Math.ceil((nextAt - Date.now()) / 1000));
+  $('nextInfo').textContent = 'Nächste Messung in ' + fmtDuration(s);
+}
+
+// ---- Aktuelle Werte, Halbkreis-Anzeige ------------------------------------
+const GAUGE = {
+  ping: { key: 'ping', unit: 'ms', label: 'Ping', lowGood: true, labels: [0, 10, 20, 50, 100, 200, 500], max: 500 },
+  down: { key: 'down', unit: 'Mbit/s', label: 'Download', lowGood: false },
+  up: { key: 'up', unit: 'Mbit/s', label: 'Upload', lowGood: false },
+};
+function speedScale(vals) {
+  const m = Math.max(10, ...vals);
+  const max = [50, 100, 250, 500, 1000, 2500].find((x) => x >= m) || 5000;
+  const labels = [0, 1, 2, 5, 10, 20, 50, 100, 250, 500, 1000, 2500, 5000].filter((x) => x <= max);
+  return { max, labels };
+}
+// Log-ähnliche Skala, damit typische kleine Werte nicht am Rand kleben
+const gPos = (v, max, base) => Math.log1p(Math.max(0, Math.min(v, max)) / base) / Math.log1p(max / base);
+
+function renderCurrent(e) {
+  if (!e) e = lastMeasure();
+  updatePill();
+  const set = (id, text, cls) => { const el = $(id); el.textContent = text; el.className = 'v ' + (cls || ''); };
+  if (e) {
+    set('sJitter', fmtMs(e.jitter));
+    set('sLoss', fmtPct(e.loss), lossClass(e.loss));
+    set('sType', netLabel(e));
+  }
+  const g = GAUGE[settings.gauge] || GAUGE.ping;
+  ['gmPing', 'gmDown', 'gmUp'].forEach((id) => $(id).setAttribute('aria-pressed', String(id === { ping: 'gmPing', down: 'gmDown', up: 'gmUp' }[settings.gauge])));
+  const vals = measuresOf().map((m) => m[g.key]).filter((v) => v != null);
+  const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null;
+  const fmtG = (v) => v == null ? '–' : g.key === 'ping' ? String(Math.round(v)) : fmtNum(v);
+  $('avgVal').innerHTML = fmtG(avg) + (avg == null ? '' : `<small>${g.unit}</small>`);
+  const extreme = vals.length ? (g.lowGood ? Math.max(...vals) : Math.max(...vals)) : null;
+  $('maxVal').innerHTML = fmtG(extreme) + (extreme == null ? '' : `<small>${g.unit}</small>`);
+  const cur = e ? e[g.key] : null;
+  $('gNum').textContent = cur == null ? (e && !e.online ? '✕' : '–') : fmtG(cur);
+  $('gUnit').textContent = g.unit;
+  drawGauge(cur, g, vals);
+}
+
+function drawGauge(value, g, vals) {
+  const cv = $('gauge');
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.min(cv.parentElement.clientWidth || 340, 400);
+  const h = Math.round(w * 0.6);
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+  let scale, base;
+  if (g.key === 'ping') { scale = { max: g.max, labels: g.labels }; base = 15; }
+  else { scale = speedScale(vals); base = scale.max / 40; }
+  const cx = w / 2, r = w / 2 - 14, cy = r + 18, ringW = Math.max(9, w * 0.03);
+  const stops = g.lowGood
+    ? ['#79d45a', '#c9d64a', '#f2c14e', '#f08a3c', '#ee4b2b']
+    : ['#ee4b2b', '#f08a3c', '#f2c14e', '#c9d64a', '#79d45a'];
+  const mix = (t) => {
+    const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)), f = t * n - i;
+    const a = hex(stops[i]), b = hex(stops[i + 1]);
+    return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * f)).join(',')})`;
+  };
+  // Farbring
+  const N = 90;
+  ctx.lineWidth = ringW; ctx.lineCap = 'butt';
+  for (let i = 0; i < N; i++) {
+    const a0 = Math.PI + (i / N) * Math.PI, a1 = Math.PI + ((i + 1.15) / N) * Math.PI;
+    ctx.strokeStyle = mix(i / (N - 1));
+    ctx.beginPath(); ctx.arc(cx, cy, r, a0, Math.min(a1, 2 * Math.PI)); ctx.stroke();
+  }
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = stops[0]; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, Math.PI + 0.001); ctx.stroke();
+  ctx.strokeStyle = stops[stops.length - 1]; ctx.beginPath(); ctx.arc(cx, cy, r, 2 * Math.PI - 0.001, 2 * Math.PI); ctx.stroke();
+  // Teilstriche
+  const muted = cssVar('--muted'), text = cssVar('--text');
+  const rt = r - ringW / 2 - 8;
+  ctx.strokeStyle = muted; ctx.lineCap = 'butt';
+  for (let i = 0; i <= 60; i++) {
+    const a = Math.PI + (i / 60) * Math.PI, len = i % 5 === 0 ? 7 : 4;
+    ctx.lineWidth = 1; ctx.globalAlpha = i % 5 === 0 ? 0.9 : 0.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * rt, cy + Math.sin(a) * rt);
+    ctx.lineTo(cx + Math.cos(a) * (rt - len), cy + Math.sin(a) * (rt - len));
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // Beschriftung, tangential gedreht
+  ctx.fillStyle = text; ctx.font = `500 ${Math.max(10, Math.round(w * 0.034))}px ${cssVar('--font') || 'sans-serif'}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const rl = rt - 20;
+  scale.labels.forEach((v) => {
+    const a = Math.PI + gPos(v, scale.max, base) * Math.PI;
+    ctx.save();
+    ctx.translate(cx + Math.cos(a) * rl, cy + Math.sin(a) * rl);
+    ctx.rotate(a + Math.PI / 2);
+    ctx.fillText(v >= 1000 ? (v / 1000) + 'k' : String(v), 0, 0);
+    ctx.restore();
+  });
+  // Zeiger: weißes Dreieck auf dem Ring
+  if (value != null) {
+    const a = Math.PI + gPos(value, scale.max, base) * Math.PI;
+    const tip = r - ringW / 2 + 1, back = r + ringW / 2 + 9, half = 0.045;
+    ctx.fillStyle = text;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * tip, cy + Math.sin(a) * tip);
+    ctx.lineTo(cx + Math.cos(a - half) * back, cy + Math.sin(a - half) * back);
+    ctx.lineTo(cx + Math.cos(a + half) * back, cy + Math.sin(a + half) * back);
+    ctx.closePath(); ctx.fill();
+  }
+}
+function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+
+// ---- Protokoll ------------------------------------------------------------
+function renderLog() {
+  const measures = measuresOf();
+  $('sCount').textContent = measures.length;
+  const rows = [];
+  const startIdx = Math.max(0, log.length - MAX_RENDER);
+  for (let i = log.length - 1; i >= startIdx; i--) {
+    const e = log[i];
+    if (e.gap || e.paused) { rows.push(`<tr><td>${fmtTime(e.t)}</td><td>${resCell(e)}</td><td colspan="6" class="muted">${esc(e.note)}</td></tr>`); continue; }
+    const status = resCell(e);
+    rows.push(`<tr><td>${fmtTime(e.t)}</td><td>${status}</td><td class="${pingClass(e.ping)}">${fmtMs(e.ping)}</td><td>${fmtMs(e.jitter)}</td><td class="${lossClass(e.loss)}">${fmtPct(e.loss)}</td><td>${fmtMbit(e.down)}</td><td>${fmtMbit(e.up)}</td><td>${esc(netLabel(e))}</td></tr>`);
+  }
+  $('log').innerHTML = rows.join('') || '<tr><td colspan="8" class="hint">Noch keine Messungen. Unter „Messen“ auf Start drücken.</td></tr>';
+
+  if (measures.length) {
+    const pings = measures.map((m) => m.ping).filter((v) => v != null);
+    const downs = measures.map((m) => m.down).filter((v) => v != null);
+    const offline = measures.filter((m) => !m.online).length;
+    const avg = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+    let s = `${measures.length} Messungen · ${offline} ohne Internet (${Math.round((offline / measures.length) * 100)} %)`;
+    if (pings.length) s += ` · Ping Ø ${Math.round(avg(pings))} ms (min ${Math.round(Math.min(...pings))}, max ${Math.round(Math.max(...pings))})`;
+    if (downs.length) s += ` · Download Ø ${fmtMbit(avg(downs))}`;
+    if (log.length > MAX_RENDER) s += ` · angezeigt: letzte ${MAX_RENDER} Einträge, CSV enthält alle`;
+    $('summary').textContent = s;
+  } else {
+    $('summary').textContent = '';
+  }
+  drawChart(measures.slice(-120));
+  renderDesk();
+}
+
+// ---- Verlaufsgrafik: Ping als Fläche, Download/Upload als Linien ----------
+let chartData = [], chartGeo = null, hoverIdx = null;
+function niceMax(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+function drawChart(data) {
+  if (data) { chartData = data; if (hoverIdx != null) { hoverIdx = null; $('tip').hidden = true; } }
+  data = chartData;
+  const cv = $('chart');
+  if (!cv.clientWidth) return; // Reiter nicht sichtbar
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 200;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+  const muted = cssVar('--muted'), faint = cssVar('--faint'), line = cssVar('--line'), accent = cssVar('--accent');
+  const bad = cssVar('--bad'), cDown = cssVar('--c-down'), cUp = cssVar('--c-up');
+  ctx.font = `500 11px ${cssVar('--font') || 'sans-serif'}`;
+  const hasUp = data.some((d) => d.up != null);
+  $('legUp').hidden = !hasUp;
+  chartGeo = null;
+  if (data.length < 2) {
+    ctx.fillStyle = muted; ctx.textAlign = 'center';
+    ctx.fillText('Verlauf erscheint nach den ersten Messungen', w / 2, h / 2);
+    ctx.textAlign = 'left';
+    return;
+  }
+  const pings = data.map((d) => d.ping).filter((v) => v != null);
+  const speeds = data.flatMap((d) => [d.down, d.up]).filter((v) => v != null);
+  const pMax = niceMax(Math.max(50, ...pings) * 1.1);
+  const sMax = speeds.length ? niceMax(Math.max(1, ...speeds) * 1.1) : 0;
+  const left = 40, right = sMax ? 40 : 10, top = 10, bottom = 24;
+  const pw = w - left - right, ph = h - top - bottom;
+  const x = (i) => left + (i / (data.length - 1)) * pw;
+  const yP = (v) => top + ph - (v / pMax) * ph;
+  const yS = (v) => top + ph - (v / sMax) * ph;
+  chartGeo = { left, right, w, x, n: data.length };
+
+  // Raster
+  ctx.strokeStyle = line; ctx.lineWidth = 1;
+  for (let k = 0; k <= 8; k++) { const gx = left + (k / 8) * pw; ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, top + ph); ctx.stroke(); }
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const y = top + ph - f * ph;
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(w - right, y); ctx.stroke();
+    ctx.fillStyle = muted; ctx.textAlign = 'right';
+    ctx.fillText(String(Math.round(pMax * f)), left - 8, y + 4);
+    if (sMax) { ctx.fillStyle = faint; ctx.textAlign = 'left'; ctx.fillText(fmtNum(sMax * f), w - right + 8, y + 4); }
+  });
+  ctx.fillStyle = muted; ctx.textAlign = 'left';
+  ctx.fillText(fmtClock(data[0].t), left, h - 6);
+  ctx.textAlign = 'center';
+  ctx.fillText(fmtClock(data[Math.floor((data.length - 1) / 2)].t), left + pw / 2, h - 6);
+  ctx.textAlign = 'right';
+  ctx.fillText(fmtClock(data[data.length - 1].t), w - right, h - 6);
+  ctx.textAlign = 'left';
+
+  // Ausfälle
+  ctx.fillStyle = bad; ctx.globalAlpha = 0.28;
+  const bw = Math.max(3, pw / data.length);
+  data.forEach((d, i) => { if (!d.online || d.ping == null) ctx.fillRect(x(i) - bw / 2, top, bw, ph); });
+  ctx.globalAlpha = 1;
+
+  // Ping als Fläche mit Verlauf
+  const grad = ctx.createLinearGradient(0, top, 0, top + ph);
+  grad.addColorStop(0, cssVar('--accent-fill')); grad.addColorStop(1, 'rgba(76,196,220,0.06)');
+  let seg = [];
+  const flush = () => {
+    if (!seg.length) return;
+    if (seg.length === 1) { ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(seg[0][0], seg[0][1], 2.5, 0, 7); ctx.fill(); seg = []; return; }
+    ctx.beginPath(); ctx.moveTo(seg[0][0], top + ph);
+    seg.forEach(([px, py]) => ctx.lineTo(px, py));
+    ctx.lineTo(seg[seg.length - 1][0], top + ph); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath(); seg.forEach(([px, py], k) => k ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+    ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+    seg = [];
+  };
+  data.forEach((d, i) => { if (d.ping == null) flush(); else seg.push([x(i), yP(d.ping)]); });
+  flush();
+
+  // Download / Upload als Linien
+  const series = (key, color, dash) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash(dash); ctx.beginPath();
+    let pen = false;
+    data.forEach((d, i) => {
+      const v = d[key];
+      if (v == null) { pen = false; return; }
+      pen ? ctx.lineTo(x(i), yS(v)) : ctx.moveTo(x(i), yS(v));
+      pen = true;
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  if (sMax) { ctx.globalAlpha = 0.85; series('down', cDown, [5, 4]); series('up', cUp, [2, 3]); ctx.globalAlpha = 1; }
+
+  // Markierung beim Überfahren
+  if (hoverIdx != null && hoverIdx < data.length) {
+    const d = data[hoverIdx], hx = x(hoverIdx);
+    ctx.strokeStyle = cssVar('--mag'); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(hx, top); ctx.lineTo(hx, top + ph); ctx.stroke();
+    const dot = (v, y, c) => { if (v == null) return; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(hx, y(v), 4.5, 0, 7); ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke(); };
+    if (sMax) { dot(d.down, yS, cDown); dot(d.up, yS, cUp); }
+    dot(d.ping, yP, accent);
+  }
+}
+
+function showTip(clientX) {
+  const g = chartGeo, tip = $('tip'), cv = $('chart');
+  if (!g) { hideTip(); return; }
+  const r = cv.getBoundingClientRect();
+  const px = clientX - r.left;
+  const i = Math.max(0, Math.min(g.n - 1, Math.round(((px - g.left) / (g.w - g.left - g.right)) * (g.n - 1))));
+  const d = chartData[i];
+  if (!d) { hideTip(); return; }
+  if (hoverIdx !== i) { hoverIdx = i; drawChart(); }
+  const row = (c, label, val) => `<div><i style="background:var(${c})"></i>${label}: <b>${val}</b></div>`;
+  let html = `<div class="t">${fmtTime(d.t)}</div>`;
+  if (!d.online) html += `<div class="bad">${esc(d.note || 'offline')}</div>`;
+  html += row('--accent', 'Ping', fmtMs(d.ping));
+  html += `<div class="sub">Jitter ${fmtMs(d.jitter)} · Verlust ${fmtPct(d.loss)}</div>`;
+  html += row('--c-down', 'Download', fmtMbit(d.down));
+  if (d.up != null || chartData.some((x) => x.up != null)) html += row('--c-up', 'Upload', fmtMbit(d.up));
+  if (d.sig != null) html += `<div class="sub" style="padding:0">WLAN-Signal ${d.sig}</div>`;
+  tip.innerHTML = html;
+  tip.hidden = false;
+  const wrapW = cv.clientWidth, tw = tip.offsetWidth, hx = g.x(i);
+  let lx = hx + 14;
+  if (lx + tw > wrapW) lx = hx - tw - 14;
+  tip.style.left = Math.max(0, lx) + 'px';
+}
+function hideTip() {
+  $('tip').hidden = true;
+  if (hoverIdx != null) { hoverIdx = null; drawChart(); }
+}
+(() => {
+  const cv = $('chart');
+  cv.addEventListener('pointermove', (e) => showTip(e.clientX));
+  cv.addEventListener('pointerdown', (e) => showTip(e.clientX));
+  cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideTip(); });
+  document.addEventListener('pointerdown', (e) => { if (e.target !== cv) hideTip(); });
+})();
+
+// ---- Export ---------------------------------------------------------------
+function buildCsv() {
+  const num = (v, d = 1) => v == null ? '' : v.toFixed(d).replace('.', ',');
+  const lines = ['Zeitpunkt;Status;Ping (ms);Jitter (ms);Paketverlust (%);Download (Mbit/s);Upload (Mbit/s);Netztyp;Effektiver Typ;Browser-Schätzung Downlink (Mbit/s);Browser-Schätzung RTT (ms);WLAN-Signal (Fritzbox);Internet laut Fritzbox;Hinweis'];
+  for (const e of log) {
+    const ts = new Date(e.t).toLocaleString('de-DE');
+    if (e.gap || e.paused) { lines.push([ts, e.paused ? 'pausiert' : 'Lücke', '', '', '', '', '', '', '', '', '', '', '', e.note].join(';')); continue; }
+    lines.push([ts, e.online ? 'online' : 'offline', num(e.ping, 0), num(e.jitter, 0), num(e.loss, 0), num(e.down), num(e.up), e.type, e.eff, num(e.estDown), e.estRtt ?? '', e.sig ?? '', e.fbOnline == null ? '' : (e.fbOnline ? 'online' : 'offline'), (e.note || '').replace(/;/g, ',')].join(';'));
+  }
+  return lines.join('\r\n');
+}
+let dlApi = null;
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('downloads').then((d) => { dlApi = d; }).catch(() => {});
+}
+function exportCsv() {
+  const blob = new Blob(['﻿' + buildCsv()], { type: 'text/csv;charset=utf-8' });
+  const filename = 'netz-monitor_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv';
+  if (window.claude) {
+    if (!dlApi) { copyCsv(); return; }
+    dlApi.save({ filename, data: blob }).catch((e) => { if (!e || e.code !== 'declined') copyCsv(); });
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function copyCsv() {
+  const text = buildCsv();
+  const btn = $('copyCsv');
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = 'Kopiert ✓';
+  } catch {
+    showTab('log');
+    const box = $('csvBox');
+    box.value = text; box.hidden = false; box.focus(); box.select();
+    btn.textContent = 'Markiert, Strg+C drücken';
+  }
+  setTimeout(() => { btn.textContent = 'CSV kopieren'; }, 3000);
+}
+
+// ---- Fritzbox (nur wenn über fritz_monitor.py gestartet) ------------------
+let fb = null, fbHist = [], fbSeen = false, fbFails = 0;
+const FB_HIST_MAX = 8640;
+const sigClass = (v) => v == null ? '' : v >= 50 ? 'good' : v >= 30 ? 'warn' : 'bad';
+const fmtRate = (bytesPerSec) => bytesPerSec == null ? '–' : fmtNum((bytesPerSec * 8) / 1e6);
+const fmtKbit = (k) => k == null ? '–' : fmtNum(k / 1000);
+
+async function fritzPoll() {
+  let wait = 10000;
+  try {
+    const since = fbHist.length ? fbHist[fbHist.length - 1].t : 0;
+    const res = await fetch('/api/fritz?since=' + since, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    if (!fbSeen) { fbSeen = true; $('tb-fritz').hidden = false; $('deskFritz').hidden = !isDesk; if (initialTab === 'fritz') showTab('fritz'); }
+    fbFails = 0;
+    fb = d;
+    if (Array.isArray(d.history)) {
+      fbHist.push(...d.history);
+      if (fbHist.length > FB_HIST_MAX) fbHist.splice(0, fbHist.length - FB_HIST_MAX);
+    }
+    wait = Math.max(5, d.interval || 10) * 1000;
+    renderFritz();
+  } catch (e) {
+    if (!fbSeen) return; // Seite läuft ohne Skript: Reiter bleibt verborgen
+    fbFails++;
+    const el = $('fbError');
+    el.hidden = false;
+    el.textContent = 'Keine Verbindung zum Fritzbox-Skript. Läuft das Fenster mit fritz_monitor.py noch?';
+    $('fbState').textContent = 'getrennt'; $('fbState').className = 'statuspill bad';
+    wait = Math.min(60000, 5000 * fbFails);
+  }
+  setTimeout(fritzPoll, wait);
+}
+
+function renderFritz() {
+  const d = fb;
+  if (!d) return;
+  const set = (id, text, cls) => { const el = $(id); el.textContent = text; el.className = 'v ' + (cls || ''); };
+  $('fbModel').textContent = ((d.device && d.device.model) || d.model || '') + (d.demo ? ' · Beispieldaten' : '');
+  const err = $('fbError');
+  if (!d.ok) {
+    err.hidden = false; err.textContent = d.error || 'Fritzbox nicht erreichbar';
+    $('fbState').textContent = 'Störung'; $('fbState').className = 'statuspill bad';
+  } else {
+    err.hidden = true;
+    $('fbState').textContent = 'verbunden'; $('fbState').className = 'statuspill good';
+    const c = d.connection;
+    if (c) {
+      const on = c.status === 'Connected';
+      set('fbOnline', on ? 'Online' : ({ Connecting: 'Verbindet …', Disconnected: 'Getrennt', Unconfigured: 'nicht eingerichtet' }[c.status] || c.status), on ? 'good' : 'bad');
+      set('fbUptime', on && c.uptime != null ? fmtDuration(c.uptime) : '–');
+    } else { set('fbOnline', 'unbekannt'); set('fbUptime', '–'); }
+    if (d.dsl) {
+      $('fbLineLabel').textContent = 'DSL-Sync ↓ / ↑ (Mbit/s)';
+      set('fbLine', fmtKbit(d.dsl.down) + ' / ' + fmtKbit(d.dsl.up));
+      const snr = d.dsl.snrDown;
+      set('fbSnr', snr == null ? '–' : (snr / 10).toFixed(1).replace('.', ',') + ' dB', snr == null ? '' : snr >= 60 ? 'good' : snr >= 40 ? 'warn' : 'bad');
+    } else {
+      $('fbLineLabel').textContent = 'Leitung ↓ / ↑ (Mbit/s)' + (d.link && d.link.accessType ? ' · ' + d.link.accessType : '');
+      const l = d.link || {};
+      set('fbLine', l.maxDown ? fmtKbit(l.maxDown / 1000) + ' / ' + fmtKbit(l.maxUp / 1000) : '–');
+      set('fbSnr', 'nur bei DSL');
+    }
+    const me = d.self;
+    if (me) {
+      set('fbSig', me.signal == null ? '–' : String(me.signal), sigClass(me.signal));
+      set('fbSpeed', me.speed == null ? '–' : me.speed + ' Mbit/s');
+    } else {
+      set('fbSig', 'nicht im WLAN'); set('fbSpeed', '–');
+    }
+    const l = d.link || {};
+    set('fbTraffic', fmtRate(l.rateDown) + ' / ' + fmtRate(l.rateUp));
+  }
+
+  const day = Date.now() - 864e5;
+  const evs = [...(d.events || []), ...(d.deviceLog || [])].sort((a, b) => b.t - a.t);
+  const drops = evs.filter((e) => e.kind === 'bad' && e.t > day).length;
+  set('fbDrops', String(drops), drops ? 'bad' : 'good');
+  $('fbEvents').innerHTML = evs.slice(0, 200).map((e) =>
+    `<li><time>${fmtTime(e.t)}</time><span class="${e.kind === 'bad' ? 'bad' : e.kind === 'good' ? 'good' : ''}">${esc(e.text)} <small>· ${esc(e.src)}</small></span></li>`
+  ).join('') || '<li><span></span><span class="hint" style="margin:0">Keine Abbrüche oder Ereignisse bekannt.</span></li>';
+  $('fbLogInfo').textContent = d.deviceLogError || 'Quelle „Monitor“: vom Skript selbst bemerkt. Quelle „Fritzbox-Protokoll“: aus dem Ereignisprotokoll der Box.';
+
+  if (d.ok) {
+    $('fbNets').innerHTML = (d.wlan || []).map((n) =>
+      `<tr><td>${esc(n.band || 'WLAN ' + n.index)}</td><td>${esc(n.ssid)}</td><td>${n.enabled ? (n.channel ?? '–') + (n.standard ? ' · ' + esc(n.standard) : '') : '<span class="hint">aus</span>'}</td><td>${n.enabled ? n.devices : '–'}</td></tr>`
+    ).join('') || '<tr><td colspan="4" class="hint">Keine WLAN-Daten</td></tr>';
+    $('fbDevs').innerHTML = (d.devices || []).map((x) => {
+      const name = x.name || x.ip || x.mac;
+      const sig = x.signal == null ? '–' : `<span class="${sigClass(x.signal)}"><span class="bar"><i style="width:${Math.max(0, Math.min(100, x.signal))}%"></i></span>${x.signal}</span>`;
+      return `<tr class="${x.self ? 'me' : ''}"><td>${esc(name)}${x.self ? ' <span class="good">(dieser Rechner)</span>' : ''}</td><td>${sig}</td><td>${x.speed == null ? '–' : x.speed + ' Mbit/s'}</td><td>${esc(x.band || '')}</td></tr>`;
+    }).join('') || '<tr><td colspan="4" class="hint">Keine Geräte im WLAN</td></tr>';
+  }
+  drawFritzChart();
+  deskHeader();
+}
+
+function drawFritzChart() {
+  const cv = $('fbChart');
+  if (!cv.clientWidth) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 170;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+  const muted = cssVar('--muted'), line = cssVar('--line'), accent = cssVar('--accent'), bad = cssVar('--bad');
+  ctx.font = `500 11px ${cssVar('--font') || 'sans-serif'}`;
+  const data = fbHist.slice(-360);
+  const hasSig = data.some((p) => p.signal != null);
+  $('fbChartInfo').textContent = data.length < 2 ? '' :
+    (hasSig ? 'Letzte ' : 'Kein WLAN-Signal für diesen Rechner (per Kabel verbunden?). Letzte ') + fmtDuration((data[data.length - 1].t - data[0].t) / 1000) + '.';
+  if (data.length < 2) { ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.fillText('Verlauf erscheint nach den ersten Abfragen', w / 2, h / 2); ctx.textAlign = 'left'; return; }
+  const left = 34, right = 10, top = 8, bottom = 22;
+  const pw = w - left - right, ph = h - top - bottom;
+  ctx.strokeStyle = line; ctx.lineWidth = 1;
+  for (let k = 0; k <= 8; k++) { const gx = left + (k / 8) * pw; ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, top + ph); ctx.stroke(); }
+  [0, 0.5, 1].forEach((f) => {
+    const y = top + ph - f * ph;
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(w - right, y); ctx.stroke();
+    ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.fillText(String(Math.round(100 * f)), left - 8, y + 4);
+  });
+  const t0 = data[0].t, t1 = data[data.length - 1].t;
+  ctx.textAlign = 'left'; ctx.fillText(fmtClock(t0), left, h - 5);
+  ctx.textAlign = 'right'; ctx.fillText(fmtClock(t1), w - right, h - 5); ctx.textAlign = 'left';
+  const x = (t) => left + ((t - t0) / Math.max(1, t1 - t0)) * pw;
+  const y = (v) => top + ph - (Math.max(0, Math.min(100, v)) / 100) * ph;
+  ctx.fillStyle = bad; ctx.globalAlpha = 0.3;
+  data.forEach((p) => { if (!p.online) ctx.fillRect(x(p.t) - 1.5, top, 3, ph); });
+  ctx.globalAlpha = 1;
+  const grad = ctx.createLinearGradient(0, top, 0, top + ph);
+  grad.addColorStop(0, cssVar('--accent-fill')); grad.addColorStop(1, 'rgba(76,196,220,0.06)');
+  const gap = ((fb && fb.interval) || 10) * 3000;
+  let seg = [];
+  const flush = () => {
+    if (seg.length > 1) {
+      ctx.beginPath(); ctx.moveTo(seg[0][0], top + ph); seg.forEach(([a, b]) => ctx.lineTo(a, b)); ctx.lineTo(seg[seg.length - 1][0], top + ph); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.beginPath(); seg.forEach(([a, b], k) => k ? ctx.lineTo(a, b) : ctx.moveTo(a, b));
+      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    seg = [];
+  };
+  let prevT = 0;
+  data.forEach((p) => {
+    if (p.signal == null || (seg.length && p.t - prevT > gap)) flush();
+    if (p.signal != null) { seg.push([x(p.t), y(p.signal)]); prevT = p.t; }
+  });
+  flush();
+}
+
+// ---- Desktop-Dashboard ----------------------------------------------------
+const DESK_MQ = window.matchMedia('(min-width: 1280px)');
+let isDesk = false;
+const desk = Object.assign({ trendRange: 'd', qualRange: 'd', metric: 'ping', filter: { good: true, mid: true, bad: true }, day: '' }, settings.desk || {});
+let trendSel = null, trendGeo = null;
+const RANGES = {
+  h: { label: 'letzte Stunde', n: 12, size: 5 * 60e3, align: 5 * 60e3, unit: 'Uhrzeit', fmt: (t) => fmtClock(t) },
+  d: { label: 'letzte 24 Stunden', n: 24, size: 3600e3, align: 3600e3, unit: 'Uhrzeit', fmt: (t) => new Date(t).getHours() + '' },
+  w: { label: 'letzte 7 Tage', n: 7, size: 864e5, align: 'day', unit: 'Tage', fmt: (t) => new Date(t).toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '') },
+};
+const METRIC = { ping: { label: 'Ping', unit: 'ms', f: (v) => Math.round(v) + ' ms' }, down: { label: 'Download', unit: 'Mbit/s', f: fmtMbit }, up: { label: 'Upload', unit: 'Mbit/s', f: fmtMbit } };
+const qual = (e) => !e.online ? 'bad' : (e.ping < 60 && !e.loss ? 'good' : 'mid');
+const saveDesk = () => { settings.desk = desk; save(LS_SET, settings); };
+const avgOf = (a) => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+
+function rangeBuckets(r) {
+  const R = RANGES[r], now = Date.now();
+  let end;
+  if (R.align === 'day') { const d = new Date(now); d.setHours(24, 0, 0, 0); end = d.getTime(); }
+  else end = Math.ceil(now / R.align) * R.align;
+  const start = end - R.n * R.size;
+  const b = [];
+  for (let i = 0; i < R.n; i++) b.push({ from: start + i * R.size, to: start + (i + 1) * R.size, items: [] });
+  for (const e of log) {
+    if (e.gap || e.paused || e.t < start || e.t >= end) continue;
+    b[Math.floor((e.t - start) / R.size)].items.push(e);
+  }
+  return { b, start, end: Math.min(end, now), R };
+}
+
+function outagesSince(from) {
+  const eps = [];
+  let cur = null;
+  for (const e of log) {
+    if (e.t < from) continue;
+    if (e.gap || e.paused) { cur = null; continue; }
+    if (!e.online) {
+      if (!cur) { cur = { t: e.t, end: e.t, text: e.note || 'offline', src: 'Monitor' }; eps.push(cur); }
+      cur.end = e.t;
+    } else if (cur) { cur.back = e.t; cur = null; }
+  }
+  eps.forEach((x) => { x.dur = Math.max(intervalSec() * 1000, (x.back || Date.now()) - x.t); x.open = !x.back; });
+  return eps;
+}
+
+function setDesk(on) {
+  isDesk = on;
+  document.body.classList.toggle('isdesk', on);
+  const fr = $('tab-fritz'), st = $('tab-settings').querySelector('section') || $('setDlgBody').querySelector('section');
+  if (on) {
+    $('deskFritz').appendChild(fr);
+    $('deskFritz').hidden = !fbSeen;
+    $('setDlgBody').appendChild(st);
+    renderDesk();
+    if (fb) { renderFritz(); }
+  } else {
+    $('tab-log').before(fr);
+    $('tab-settings').appendChild(st);
+    showTab(settings.tab);
+    renderLog(); renderCurrent();
+    if (fb) drawFritzChart();
+  }
+}
+
+function deskHeader() {
+  if (!isDesk) return;
+  const e = lastMeasure();
+  const st = $('status');
+  $('dStatus').textContent = st.textContent;
+  $('dStatus').className = 'statuspill ' + (st.classList.contains('good') ? 'good' : st.classList.contains('warn') ? 'warn' : st.classList.contains('bad') ? 'bad' : '');
+  $('dLast').textContent = e ? (new Date(e.t).toDateString() === new Date().toDateString() ? new Date(e.t).toLocaleTimeString('de-DE') : fmtTime(e.t)) : '–';
+  $('dInterval').textContent = fmtDuration(intervalSec());
+  $('dTarget').textContent = target.name.replace('-Testserver', '');
+  $('dBox').textContent = fb ? (fb.ok ? ((fb.device && fb.device.model) || fb.model || 'verbunden') : 'Störung') : 'nicht verbunden';
+  $('dBox').className = 'vv ' + (fb ? (fb.ok ? '' : 'bad') : 'muted');
+  const tg = $('dToggle');
+  tg.textContent = running ? '❚❚ Pause' : '▶ Start';
+  tg.classList.toggle('running', running);
+  $('dNext').textContent = busy ? 'Messung läuft …' : running ? 'Nächste Messung in ' + fmtDuration(Math.max(0, Math.ceil((nextAt - Date.now()) / 1000))) : '';
+  $('dDate').textContent = new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function renderDesk() {
+  if (!isDesk) return;
+  deskHeader();
+  // Kennzahlen je Zeitraum
+  const now = Date.now(), mid = new Date(); mid.setHours(0, 0, 0, 0);
+  const rows = [['Letzte Stunde', now - 3600e3], ['Heute', mid.getTime()], ['7 Tage', now - 7 * 864e5], ['Gesamt', 0]];
+  $('dStats').innerHTML = rows.map(([label, from]) => {
+    const m = log.filter((e) => !e.gap && !e.paused && e.t >= from);
+    if (!m.length) return `<tr><td>${label}</td><td>0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>`;
+    const on = m.filter((e) => e.online).length;
+    const pct = (on / m.length) * 100;
+    const ap = avgOf(m.map((e) => e.ping).filter((v) => v != null));
+    const ad = avgOf(m.map((e) => e.down).filter((v) => v != null));
+    const au = avgOf(m.map((e) => e.up).filter((v) => v != null));
+    const out = outagesSince(from).length;
+    return `<tr><td>${label}</td><td>${m.length}</td><td class="${pct >= 99 ? 'good' : pct >= 95 ? 'warn' : 'bad'}">${fmtNum(pct)} %</td><td>${ap == null ? '–' : Math.round(ap) + ' ms'}</td><td>${fmtMbit(ad)}</td><td>${fmtMbit(au)}</td><td class="${out ? 'bad' : ''}">${out}</td></tr>`;
+  }).join('');
+  syncDeskButtons();
+  drawTrend();
+  drawBars();
+  renderDeskLog();
+}
+
+function syncDeskButtons() {
+  document.querySelectorAll('.rng').forEach((g) => {
+    const cur = g.dataset.for === 'trend' ? desk.trendRange : desk.qualRange;
+    g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === cur)));
+  });
+  document.querySelectorAll('.mtabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === desk.metric)));
+  document.querySelectorAll('.fpills button').forEach((b) => b.setAttribute('aria-pressed', String(!!desk.filter[b.dataset.c])));
+}
+
+function prepCanvas(cv, h) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = `500 13px ${cssVar('--font') || 'sans-serif'}`;
+  return { ctx, w, h };
+}
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+// Verlauf als Stiele mit Punkten, gewählter Abschnitt in Magenta mit Wertefeld
+function drawTrend() {
+  const cv = $('dTrend');
+  if (!cv.clientWidth) return;
+  const { ctx, w, h } = prepCanvas(cv, 250);
+  const { b, start, end, R } = rangeBuckets(desk.trendRange);
+  const M = METRIC[desk.metric];
+  const vals = b.map((x) => avgOf(x.items.map((e) => e[desk.metric]).filter((v) => v != null)));
+  const muted = cssVar('--muted'), text = cssVar('--text'), mag = cssVar('--mag'), bad = cssVar('--bad');
+  const left = 46, right = 70, top = 70, bottom = 34;
+  const pw = w - left - right, ph = h - top - bottom;
+  const max = niceMax(Math.max(desk.metric === 'ping' ? 50 : 10, ...vals.filter((v) => v != null)) * 1.15);
+  const x = (i) => left + ((i + 0.5) / b.length) * pw;
+  const y = (v) => top + ph - (v / max) * ph;
+  trendGeo = { left, pw, n: b.length };
+  // Achsen mit Pfeilen
+  ctx.strokeStyle = '#59636a'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(left, top + ph); ctx.lineTo(left, top - 18); ctx.lineTo(left - 4, top - 12); ctx.moveTo(left, top - 18); ctx.lineTo(left + 4, top - 12); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(left, top + ph); ctx.lineTo(w - right + 30, top + ph); ctx.lineTo(w - right + 24, top + ph - 4); ctx.moveTo(w - right + 30, top + ph); ctx.lineTo(w - right + 24, top + ph + 4); ctx.stroke();
+  ctx.fillStyle = muted; ctx.textAlign = 'left';
+  ctx.fillText(M.unit, 6, top - 14);
+  ctx.textAlign = 'right'; ctx.fillText(String(max), left - 8, top + 4); ctx.fillText('0', left - 8, top + ph + 4);
+  ctx.textAlign = 'center'; ctx.fillText(R.unit, w - right + 38, top + ph + 24);
+  // Beschriftung unten (jede n-te)
+  const every = Math.ceil(b.length / 12);
+  b.forEach((bk, i) => { if ((b.length - 1 - i) % every === 0) ctx.fillText(R.fmt(bk.from), x(i), top + ph + 24); });
+  // Ausfälle als rote Markierung auf der Grundlinie
+  b.forEach((bk, i) => {
+    if (bk.items.some((e) => !e.online)) { ctx.fillStyle = bad; ctx.fillRect(x(i) - 5, top + ph - 3, 10, 3); }
+  });
+  // gewählter Abschnitt: Maus, sonst letzter mit Daten
+  let sel = trendSel;
+  if (sel == null || vals[sel] == null) { sel = null; for (let i = vals.length - 1; i >= 0; i--) if (vals[i] != null) { sel = i; break; } }
+  vals.forEach((v, i) => {
+    if (v == null) return;
+    const on = i === sel;
+    ctx.strokeStyle = on ? mag : '#3d464c'; ctx.lineWidth = on ? 2.5 : 1.2;
+    ctx.beginPath(); ctx.moveTo(x(i), top + ph); ctx.lineTo(x(i), on ? top - 6 : y(v)); ctx.stroke();
+    if (on) {
+      ctx.fillStyle = '#000'; ctx.strokeStyle = mag; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x(i), y(v), 5.5, 0, 7); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.fillStyle = cssVar({ ping: '--accent', down: '--c-down', up: '--c-up' }[desk.metric]); ctx.beginPath(); ctx.arc(x(i), y(v), 4.5, 0, 7); ctx.fill();
+    }
+  });
+  // Wertefeld oben
+  if (sel != null) {
+    const bk = b[sel];
+    const bx = left + 20, bw = w - left - right + 40, by = 6, bh = 46;
+    rrect(ctx, bx, by, bw, bh, 10); ctx.fillStyle = '#0f1316'; ctx.fill(); ctx.strokeStyle = '#3a4349'; ctx.lineWidth = 1.2; ctx.stroke();
+    const px = Math.max(bx + 14, Math.min(bx + bw - 14, x(sel)));
+    ctx.fillStyle = '#0f1316'; ctx.beginPath(); ctx.moveTo(px - 7, by + bh - 0.5); ctx.lineTo(px, by + bh + 7); ctx.lineTo(px + 7, by + bh - 0.5); ctx.fill();
+    ctx.strokeStyle = '#3a4349'; ctx.beginPath(); ctx.moveTo(px - 7, by + bh); ctx.lineTo(px, by + bh + 7); ctx.lineTo(px + 7, by + bh); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.fillStyle = mag; ctx.font = `600 17px ${cssVar('--font')}`;
+    const lbl = 'Ø ' + M.label + '   ' + M.f(vals[sel]);
+    ctx.fillText(lbl, bx + 16, by + 29);
+    ctx.textAlign = 'right'; ctx.fillStyle = text; ctx.font = `500 15px ${cssVar('--font')}`;
+    const span = desk.trendRange === 'w'
+      ? new Date(bk.from).toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit' })
+      : fmtClock(bk.from) + '–' + fmtClock(bk.to);
+    const bad2 = bk.items.filter((e) => !e.online).length;
+    ctx.fillText(span + ' · ' + bk.items.length + ' Mess.' + (bad2 ? ', ' + bad2 + ' Ausfall' : ''), bx + bw - 16, by + 29);
+  } else {
+    ctx.textAlign = 'center'; ctx.fillStyle = muted; ctx.fillText('Keine Messungen im Zeitraum', left + pw / 2, top + ph / 2);
+  }
+  ctx.textAlign = 'left';
+  const all = b.flatMap((x2) => x2.items).map((e) => e[desk.metric]).filter((v) => v != null);
+  $('dTrendRange').textContent = fmtTime(start) + ' – ' + fmtTime(end) + ' (' + R.label + ')';
+  $('dTrendLabel').textContent = 'Ø ' + M.label.toUpperCase();
+  $('dTrendAvg').textContent = all.length ? M.f(avgOf(all)) : '–';
+}
+
+function hatch(ctx, color, bg) {
+  const c = document.createElement('canvas'); c.width = c.height = 12;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 12, 12);
+  g.strokeStyle = color; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(0, 12); g.lineTo(12, 0); g.moveTo(-6, 6); g.lineTo(6, -6); g.moveTo(6, 18); g.lineTo(18, 6); g.stroke();
+  return ctx.createPattern(c, 'repeat');
+}
+
+function drawBars() {
+  const cv = $('dBars');
+  if (!cv.clientWidth) return;
+  const { ctx, w, h } = prepCanvas(cv, 190);
+  const { b, start } = rangeBuckets(desk.qualRange);
+  const items = b.flatMap((x) => x.items);
+  const cnt = { good: 0, mid: 0, bad: 0 };
+  items.forEach((e) => cnt[qual(e)]++);
+  const cats = [['good', 'Gut', '#9aa1a6', '#2a2f33'], ['mid', 'Mäßig', '#6d757a', '#1d2124'], ['bad', 'Ausfall', '#e0335f', '#3a0f1b']];
+  const total = items.length;
+  const maxC = Math.max(1, ...cats.filter(([k]) => desk.filter[k]).map(([k]) => cnt[k]));
+  const top = 24, bottom = 26, ph = h - top - bottom, gap = 18;
+  const bw = (w - gap * 2) / 3;
+  ctx.strokeStyle = '#3a4349'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, top + ph + 0.5); ctx.lineTo(w, top + ph + 0.5); ctx.stroke();
+  cats.forEach(([k, label, col, bg], i) => {
+    const x0 = i * (bw + gap);
+    ctx.fillStyle = cssVar('--muted'); ctx.textAlign = 'left';
+    ctx.font = `500 13px ${cssVar('--font')}`;
+    ctx.fillText(label, x0, top + ph + 19);
+    if (!desk.filter[k]) return;
+    const bh = cnt[k] ? Math.max(6, (cnt[k] / maxC) * ph) : 0;
+    if (bh) {
+      ctx.fillStyle = hatch(ctx, col, bg);
+      ctx.fillRect(x0, top + ph - bh, bw, bh);
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.6; ctx.strokeRect(x0 + 0.5, top + ph - bh + 0.5, bw - 1, bh - 1); ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = k === 'bad' && cnt[k] ? '#ff5f86' : cssVar('--text');
+    ctx.font = `600 14px ${cssVar('--font')}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(cnt[k] + (total ? ' · ' + Math.round((cnt[k] / total) * 100) + ' %' : ''), x0 + bw, top + ph - bh - 7);
+  });
+  ctx.textAlign = 'left';
+  const eps = outagesSince(start);
+  const fbBad = fb ? [...(fb.events || []), ...(fb.deviceLog || [])].filter((e) => e.kind === 'bad' && e.t >= start) : [];
+  const downMs = eps.reduce((s, x) => s + x.dur, 0);
+  $('dOutSum').textContent = eps.length ? `${eps.length} · zusammen ca. ${fmtDuration(downMs / 1000)}` : 'keine';
+  $('dOutSum').className = eps.length ? 'bad' : 'good';
+  const rows = [
+    ...eps.map((x) => ({ t: x.t, dur: (x.open ? 'seit ' : 'ca. ') + fmtDuration(x.dur / 1000), text: x.text, src: 'Messung' })),
+    ...fbBad.map((x) => ({ t: x.t, dur: '–', text: x.text, src: x.src === 'Monitor' ? 'Fritzbox-Skript' : 'Fritzbox' })),
+  ].sort((a, c) => c.t - a.t);
+  $('dOutages').innerHTML = rows.map((r) => `<tr><td>${fmtTime(r.t)}</td><td>${esc(r.dur)}</td><td class="bad">${esc(r.text)}</td><td class="muted">${esc(r.src)}</td></tr>`).join('')
+    || '<tr><td colspan="4" class="muted">Keine Ausfälle im Zeitraum.</td></tr>';
+}
+
+function resCell(e) {
+  if (e.paused) return '<span class="res pause">⏸ Pausiert</span>';
+  if (e.gap) return '<span class="res skip">⊘ Lücke</span>';
+  const q = qual(e);
+  if (q === 'bad') return `<span class="res fail">✕ ${esc(e.note && e.note.includes('kein Internet') ? 'Kein Internet' : 'Offline')}</span>`;
+  if (q === 'mid') return '<span class="res mid">✓ Mäßig</span>';
+  return '<span class="res ok">✓ Gut</span>';
+}
+function renderDeskLog() {
+  let list;
+  if (desk.day) {
+    const d0 = new Date(desk.day + 'T00:00:00').getTime(), d1 = d0 + 864e5;
+    list = log.filter((e) => e.t >= d0 && e.t < d1);
+  } else list = log;
+  const shown = list.slice(-MAX_RENDER).reverse();
+  const res = resCell;
+  $('dLog').innerHTML = shown.map((e) => (e.gap || e.paused)
+    ? `<tr><td>${fmtTime(e.t)}</td><td>${res(e)}</td><td colspan="5" class="muted">${esc(e.note || '')}</td></tr>`
+    : `<tr><td>${fmtTime(e.t)}</td><td>${res(e)}</td><td class="${pingClass(e.ping)}">${fmtMs(e.ping)}</td><td>${fmtMs(e.jitter)}</td><td class="${lossClass(e.loss)}">${fmtPct(e.loss)}</td><td>${fmtMbit(e.down)}</td><td title="${esc(netLabel(e))}">${fmtMbit(e.up)}</td></tr>`
+  ).join('') || `<tr><td colspan="7" class="muted">${desk.day ? 'Keine Messungen an diesem Tag.' : 'Noch keine Messungen. Oben auf Start drücken.'}</td></tr>`;
+  $('dLogInfo').textContent = (desk.day ? 'Tag ' + new Date(desk.day + 'T12:00:00').toLocaleDateString('de-DE') + ': ' : 'Alle Tage: ')
+    + list.filter((e) => !e.gap && !e.paused).length + ' Messungen' + (list.length > MAX_RENDER ? ` · angezeigt die letzten ${MAX_RENDER}, CSV enthält alle` : '');
+}
+
+// Bedienung im Dashboard
+$('dToggle').addEventListener('click', () => (running ? pause() : start()));
+$('dNow').addEventListener('click', () => $('nowBtn').click());
+$('dCsv').addEventListener('click', exportCsv);
+$('dCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(buildCsv()); $('dCopy').textContent = 'Kopiert ✓'; }
+  catch { exportCsv(); }
+  setTimeout(() => { $('dCopy').textContent = 'Kopieren'; }, 3000);
+});
+$('dHelp').addEventListener('click', () => $('helpBtn').click());
+$('dSettings').addEventListener('click', () => $('setDlg').showModal());
+$('setClose').addEventListener('click', () => $('setDlg').close());
+$('setDlg').addEventListener('click', (e) => { if (e.target === $('setDlg')) $('setDlg').close(); });
+$('setDlg').addEventListener('close', () => renderDesk());
+document.querySelectorAll('.rng').forEach((g) => g.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  if (g.dataset.for === 'trend') { desk.trendRange = b.dataset.r; trendSel = null; } else desk.qualRange = b.dataset.r;
+  saveDesk(); renderDesk();
+})));
+document.querySelectorAll('.mtabs button').forEach((b) => b.addEventListener('click', () => { desk.metric = b.dataset.m; saveDesk(); renderDesk(); }));
+document.querySelectorAll('.fpills button').forEach((b) => b.addEventListener('click', () => {
+  const k = b.dataset.c; desk.filter[k] = !desk.filter[k];
+  if (!desk.filter.good && !desk.filter.mid && !desk.filter.bad) desk.filter[k] = true;
+  saveDesk(); syncDeskButtons(); drawBars();
+}));
+$('dDay').value = desk.day || '';
+$('dDay').addEventListener('change', () => { desk.day = $('dDay').value; saveDesk(); renderDeskLog(); });
+(() => {
+  const cv = $('dTrend');
+  const pick = (ev) => {
+    if (!trendGeo) return;
+    const r = cv.getBoundingClientRect();
+    const i = Math.max(0, Math.min(trendGeo.n - 1, Math.floor(((ev.clientX - r.left - trendGeo.left) / trendGeo.pw) * trendGeo.n)));
+    if (i !== trendSel) { trendSel = i; drawTrend(); }
+  };
+  cv.addEventListener('pointermove', pick);
+  cv.addEventListener('pointerdown', pick);
+  cv.addEventListener('pointerleave', () => { trendSel = null; drawTrend(); });
+})();
+
+// ---- Reiter ---------------------------------------------------------------
+function showTab(name) {
+  if (name === 'fritz' && !fbSeen) name = 'measure';
+  ['measure', 'fritz', 'log', 'settings'].forEach((t) => {
+    $('tab-' + t).hidden = t !== name;
+    $('tb-' + t).setAttribute('aria-selected', String(t === name));
+  });
+  settings.tab = name; save(LS_SET, settings);
+  window.scrollTo(0, 0);
+  if (name === 'measure') { drawChart(); renderCurrent(); }
+  if (name === 'fritz') drawFritzChart();
+}
+document.querySelectorAll('.tabbar button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+// ---- UI-Verdrahtung -------------------------------------------------------
+function bindSettings() {
+  $('interval').value = settings.interval;
+  $('customSec').value = settings.customSec;
+  $('customWrap').hidden = settings.interval !== 'custom';
+  $('dlSize').value = settings.dlSize;
+  $('ulSize').value = settings.ulSize;
+  $('pingCount').value = settings.pingCount;
+  $('wakeLock').checked = settings.wakeLock;
+
+  const onChange = () => {
+    settings.interval = $('interval').value;
+    settings.customSec = Number($('customSec').value) || 20;
+    settings.dlSize = $('dlSize').value;
+    settings.ulSize = $('ulSize').value;
+    settings.pingCount = $('pingCount').value;
+    settings.wakeLock = $('wakeLock').checked;
+    $('customWrap').hidden = settings.interval !== 'custom';
+    save(LS_SET, settings);
+    if (running) {
+      if (!busy) { nextAt = Math.min(nextAt, Date.now() + intervalSec() * 1000); schedule(); }
+      settings.wakeLock ? requestWakeLock() : releaseWakeLock();
+    }
+  };
+  ['interval', 'customSec', 'dlSize', 'ulSize', 'pingCount', 'wakeLock'].forEach((id) => $(id).addEventListener('change', onChange));
+}
+
+let clearArmed = null;
+function clearHandler(btn) {
+  if (!log.length) return;
+  if (!clearArmed) {
+    btn.textContent = 'Wirklich alle ' + log.length + ' löschen?';
+    btn.classList.add('arm');
+    clearArmed = setTimeout(() => { clearArmed = null; ['clear', 'dClear'].forEach((id) => { $(id).textContent = 'Löschen'; $(id).classList.remove('arm'); }); }, 4000);
+    return;
+  }
+  clearTimeout(clearArmed); clearArmed = null;
+  ['clear', 'dClear'].forEach((id) => { $(id).textContent = 'Löschen'; $(id).classList.remove('arm'); });
+  log = []; save(LS_LOG, log); renderLog();
+  ['sJitter', 'sLoss', 'sType'].forEach((id) => { $(id).textContent = '–'; $(id).className = 'v'; });
+  renderCurrent();
+}
+$('clear').addEventListener('click', () => clearHandler($('clear')));
+$('dClear').addEventListener('click', () => clearHandler($('dClear')));
+$('toggle').addEventListener('click', () => (running ? pause() : start()));
+$('nowBtn').addEventListener('click', () => {
+  if (busy) return;
+  if (running) { nextAt = Date.now(); schedule(); } else runMeasurement(true);
+});
+$('export').addEventListener('click', exportCsv);
+$('export2').addEventListener('click', exportCsv);
+$('copyCsv').addEventListener('click', copyCsv);
+[['gmPing', 'ping'], ['gmDown', 'down'], ['gmUp', 'up']].forEach(([id, m]) => $(id).addEventListener('click', () => {
+  settings.gauge = m; save(LS_SET, settings); renderCurrent();
+}));
+$('helpBtn').addEventListener('click', () => { const d = $('help'); d.showModal ? d.showModal() : d.setAttribute('open', ''); });
+$('helpClose').addEventListener('click', () => { const d = $('help'); d.close ? d.close() : d.removeAttribute('open'); });
+$('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').close(); });
+window.addEventListener('resize', () => { drawChart(); renderCurrent(); if (fb) drawFritzChart(); renderDesk(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawChart(); renderCurrent(); renderDesk(); });
+
+if (location.protocol.startsWith('http') && ['127.0.0.1', 'localhost'].includes(location.hostname)) fritzPoll();
+
+const initialTab = settings.tab;
+bindSettings();
+showTab(settings.tab === 'fritz' ? 'measure' : settings.tab);
+renderLog();
+renderCurrent();
+if (settings.running) start();
+DESK_MQ.addEventListener('change', (e) => setDesk(e.matches));
+if (DESK_MQ.matches) setDesk(true);
+</script>
+
+
+<!-- PWA: Service Worker, Update-Hinweis, Versionsanzeige (eingefügt von build.mjs) -->
+<div id="pwaUpdate" hidden style="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:50;background:#4cc4dc;color:#000;font:600 15px/1.3 system-ui,-apple-system,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer;max-width:calc(100vw - 32px);text-align:center">Neue Version verfügbar – tippen zum Laden</div>
+<script>
+(() => {
+  const current = document.querySelector('meta[name="app-version"]').content;
+  const banner = document.getElementById('pwaUpdate');
+  const info = document.getElementById('targetInfo');
+  if (info) {
+    const v = document.createElement('p');
+    v.className = 'hint'; v.style.margin = '0';
+    v.textContent = 'App-Version: ' + current;
+    info.after(v);
+  }
+  banner.addEventListener('click', () => location.reload());
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  let reg = null;
+  navigator.serviceWorker.register('sw.js').then((r) => { reg = r; }).catch((e) => console.warn('Service Worker:', e));
+  async function check() {
+    try {
+      if (reg) reg.update().catch(() => {});
+      const res = await fetch('version.json?r=' + Date.now(), { cache: 'no-store' });
+      const { version } = await res.json();
+      if (version && version !== current) banner.hidden = false;
+    } catch { /* offline: später erneut */ }
+  }
+  setTimeout(check, 3000);
+  setInterval(check, 30 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+})();
+</script>
+</body>
+</html>
