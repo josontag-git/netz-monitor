@@ -273,6 +273,26 @@ select, input[type=number], .datepick input { border-radius: 12px; background: #
 table { font-size: 14px; }
 .btnrow button { min-height: 38px; padding: 6px 14px; font-size: 13px; }
 #setDlg .card { background: transparent; border: 0; padding: 0; box-shadow: none; }
+/* Große aktuelle Messwerte oben (Handy und Desktop) */
+.hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin: 0 0 12px; padding: 16px 12px 12px;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); text-align: center; }
+.hv { display: grid; gap: 4px; justify-items: center; min-width: 0; }
+.hk { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.hk i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.hn { display: grid; justify-items: center; line-height: 1; }
+.hn b { font-size: clamp(30px, 10.5vw, 46px); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hn small { color: var(--muted); font-size: 12px; font-weight: 500; margin-top: 4px; }
+.hv.off b { color: var(--faint); font-size: clamp(20px, 6vw, 28px); line-height: clamp(30px, 10.5vw, 46px); }
+.htime { grid-column: 1 / -1; margin: 6px 0 0; color: var(--faint); font-size: 12px; }
+.hero.busy .hn b { opacity: .55; transition: opacity .3s; }
+.desk .hero { margin: 0 0 18px; padding: 22px 24px 16px; gap: 10px 24px; }
+.desk .hk { font-size: 15px; }
+.desk .hn b { font-size: 64px; }
+.desk .hn small { font-size: 15px; margin-top: 6px; }
+.desk .hv.off b { font-size: 32px; line-height: 64px; }
+.desk .htime { font-size: 13px; }
+.desk .hv + .hv { border-left: 1px solid var(--line); }
+
 </style>
 </head>
 <body>
@@ -285,6 +305,13 @@ table { font-size: 14px; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a3 3 0 0 1 5.6 1.2c0 2-2.8 2.5-2.8 4.3"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg>
     </button>
   </header>
+
+  <section class="hero" aria-label="Aktuelle Messwerte" aria-live="polite">
+    <div class="hv" data-k="down"><span class="hk"><i style="background:var(--c-down)"></i>Download</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
+    <div class="hv" data-k="ping"><span class="hk"><i style="background:var(--accent)"></i>Ping</span><span class="hn"><b>–</b><small>ms</small></span></div>
+    <div class="hv" data-k="up"><span class="hk"><i style="background:var(--c-up)"></i>Upload</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
+    <p class="htime">Noch keine Messung</p>
+  </section>
 
   <section class="card chartcard" aria-label="Verlauf">
     <div class="legend" aria-hidden="true">
@@ -465,6 +492,13 @@ table { font-size: 14px; }
       </button>
     </div>
   </header>
+
+  <section class="hero" aria-label="Aktuelle Messwerte" aria-live="polite">
+    <div class="hv" data-k="down"><span class="hk"><i style="background:var(--c-down)"></i>Download</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
+    <div class="hv" data-k="ping"><span class="hk"><i style="background:var(--accent)"></i>Ping</span><span class="hn"><b>–</b><small>ms</small></span></div>
+    <div class="hv" data-k="up"><span class="hk"><i style="background:var(--c-up)"></i>Upload</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
+    <p class="htime">Noch keine Messung</p>
+  </section>
 
   <div class="dgrid">
     <!-- Übersicht -->
@@ -672,6 +706,7 @@ function renderTarget() {
     up.closest('label').title = 'Upload-Test ist auf dieser Seite nicht möglich';
   }
   $('targetInfo').textContent = 'Messziel: ' + target.name + (target.up ? '' : ' (ohne Upload-Test)') + '.';
+  if (typeof renderHero === 'function') renderHero();
 }
 
 // ---- Messfunktionen -------------------------------------------------------
@@ -871,6 +906,7 @@ function updatePill() {
   el.textContent = text;
   el.className = 'statuspill ' + cls;
   deskHeader();
+  renderHero();
 }
 
 function updateNextInfo() {
@@ -879,6 +915,36 @@ function updateNextInfo() {
   if (busy) { $('nextInfo').textContent = 'Messung läuft …'; updatePill(); return; }
   const s = Math.max(0, Math.ceil((nextAt - Date.now()) / 1000));
   $('nextInfo').textContent = 'Nächste Messung in ' + fmtDuration(s);
+}
+
+// ---- Große aktuelle Messwerte oben ------------------------------------------
+function renderHero() {
+  const e = lastMeasure();
+  const upOff = !target.up || settings.ulSize === '0';
+  const dlOff = settings.dlSize === '0';
+  document.querySelectorAll('.hero').forEach((h) => {
+    h.classList.toggle('busy', busy);
+    h.querySelectorAll('.hv').forEach((el) => {
+      const k = el.dataset.k;
+      const v = e ? e[k] : null;
+      const off = (k === 'up' && upOff && v == null) || (k === 'down' && dlOff && v == null);
+      const b = el.querySelector('b');
+      let text = '–', cls = '';
+      if (off) text = 'aus';
+      else if (e && !e.online) { text = '✕'; cls = 'bad'; }
+      else if (v != null) { text = k === 'ping' ? String(Math.round(v)) : fmtNum(v); cls = k === 'ping' ? pingClass(v) : ''; }
+      b.textContent = text; b.className = cls;
+      el.classList.toggle('off', off);
+    });
+    const t = h.querySelector('.htime');
+    if (busy) t.textContent = 'Messung läuft …';
+    else if (!e) t.textContent = 'Noch keine Messung';
+    else {
+      const d = new Date(e.t);
+      const when = d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' Uhr' : fmtTime(e.t);
+      t.textContent = 'Letzte Messung: ' + when + (e.online ? '' : ' (' + (e.note || 'offline') + ')');
+    }
+  });
 }
 
 // ---- Aktuelle Werte, Halbkreis-Anzeige ------------------------------------
@@ -1719,6 +1785,7 @@ function bindSettings() {
     }
   };
   ['interval', 'customSec', 'dlSize', 'ulSize', 'pingCount', 'wakeLock'].forEach((id) => $(id).addEventListener('change', onChange));
+['dlSize', 'ulSize'].forEach((id) => $(id).addEventListener('change', () => renderHero()));
 }
 
 let clearArmed = null;
