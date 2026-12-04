@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#16232a"/>
+      <stop offset="0.6" stop-color="#070b0d"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <linearGradient id="arc" x1="96" y1="0" x2="416" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#79d45a"/>
+      <stop offset="0.5" stop-color="#f2c14e"/>
+      <stop offset="1" stop-color="#f2603c"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Skala -->
+  <path d="M106 318 A150 150 0 0 1 406 318" fill="none" stroke="#1b252b" stroke-width="40" stroke-linecap="round"/>
+  <path d="M106 318 A150 150 0 0 1 406 318" fill="none" stroke="url(#arc)" stroke-width="40" stroke-linecap="round" opacity=".35" filter="url(#soft)"/>
+  <path d="M106 318 A150 150 0 0 1 406 318" fill="none" stroke="url(#arc)" stroke-width="30" stroke-linecap="round"/>
+  <!-- Ticks -->
+  <g stroke="#0a0f12" stroke-width="5" stroke-linecap="round">
+    <path d="M118.4 260 L 140 268" /><path d="M150 208 L 167 224"/><path d="M200 177 L 209 199"/><path d="M256 166 L 256 190"/><path d="M312 177 L 303 199"/><path d="M362 208 L 345 224"/><path d="M393.6 260 L 372 268"/>
+  </g>
+  <!-- WLAN-Bögen um den Zeigerpunkt -->
+  <g fill="none" stroke="#4cc4dc" stroke-linecap="round" filter="url(#glow)">
+    <path d="M219.2 293.2 A52 52 0 0 1 292.8 293.2" stroke-width="15"/>
+    <path d="M193.8 267.8 A88 88 0 0 1 318.2 267.8" stroke-width="15"/>
+  </g>
+  <!-- Zeiger -->
+  <g filter="url(#glow)">
+    <path d="M256 330 L 170 214" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <circle cx="256" cy="330" r="24" fill="#ffffff"/>
+  <circle cx="256" cy="330" r="10" fill="#0b1114"/>
+  <!-- Pulslinie -->
+  <path d="M96 410 H200 L222 380 L250 438 L276 392 L292 410 H416" fill="none" stroke="#4cc4dc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+</svg>
