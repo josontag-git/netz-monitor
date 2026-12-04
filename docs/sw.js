@@ -1,6 +1,6 @@
 // Service Worker des Netz-Monitors.
 // Die Version wird beim Veröffentlichen automatisch gesetzt (build.mjs). Nicht von Hand ändern.
-const VERSION = '2026-12-04.163052';
+const VERSION = '2026-12-04.164011';
 const CACHE = 'netz-monitor-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const NET_TIMEOUT = 4000;

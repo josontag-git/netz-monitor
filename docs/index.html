@@ -273,6 +273,13 @@ select, input[type=number], .datepick input { border-radius: 12px; background: #
 table { font-size: 14px; }
 .btnrow button { min-height: 38px; padding: 6px 14px; font-size: 13px; }
 #setDlg .card { background: transparent; border: 0; padding: 0; box-shadow: none; }
+/* Erklär-Blasen an Fachbegriffen */
+.gl { text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--muted) 70%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: help; -webkit-tap-highlight-color: transparent; }
+.gl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.gtip { position: fixed; z-index: 60; max-width: min(300px, calc(100vw - 24px)); padding: 10px 12px; border-radius: 12px;
+  background: var(--tip-bg); border: 1.2px solid var(--tip-border); box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+  color: var(--text); font-size: 13.5px; line-height: 1.45; font-weight: 400; text-align: left; pointer-events: none; }
+.gtip b { display: block; color: var(--accent); font-size: 13px; font-weight: 700; margin-bottom: 3px; }
 /* Große aktuelle Messwerte oben (Handy und Desktop) */
 .hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin: 0 0 12px; padding: 16px 12px 12px;
   background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); text-align: center; }
@@ -295,7 +302,7 @@ table { font-size: 14px; }
 
 </style>
 
-<meta name="app-version" content="2026-12-04.163052">
+<meta name="app-version" content="2026-12-04.164011">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -619,6 +626,7 @@ table { font-size: 14px; }
     </button>
   </div>
   <ul class="info">
+    <li><b>Erklärungen:</b> Begriffe mit gepunkteter Unterstreichung antippen oder mit der Maus darüberfahren, dann erscheint eine kurze Erklärung.</li>
     <li><b>Ping und Jitter:</b> Antwortzeit zu einem Server im Internet, mehrfach pro Messung. Jitter ist die Schwankung zwischen den einzelnen Pings.</li>
     <li><b>Paketverlust:</b> Anteil der Pings ohne Antwort innerhalb von 3 Sekunden.</li>
     <li><b>Download/Upload:</b> Durchsatz beim Laden bzw. Senden einer Testdatei. Welcher Server genutzt wird, steht unter Einstellungen.</li>
@@ -1841,6 +1849,105 @@ renderCurrent();
 if (settings.running) start();
 DESK_MQ.addEventListener('change', (e) => setDesk(e.matches));
 if (DESK_MQ.matches) setDesk(true);
+// ---- Erklär-Blasen an Fachbegriffen (Hover am Rechner, Antippen am Handy) ----
+const GLOSSARY = [
+  [['Download', 'Down', 'Ø Download'], 'Download', 'Wie schnell Daten aus dem Internet bei dir ankommen, z. B. beim Streamen oder beim Laden von Webseiten. In Megabit pro Sekunde (Mbit/s): mehr ist besser. Für HD-Video reichen etwa 5–10 Mbit/s.'],
+  [['Upload', 'Up', 'Ø Upload'], 'Upload', 'Wie schnell du Daten ins Internet schickst, z. B. Fotos hochladen oder dein Kamerabild bei Videoanrufen. In Mbit/s: mehr ist besser.'],
+  [['Ping', 'Ø Ping'], 'Ping', 'Antwortzeit: So lange braucht ein kleines Datenpaket zum Testserver und zurück, in Millisekunden (ms). Weniger ist besser. Unter 60 ms ist gut (grün), bis 150 ms mäßig (gelb), darüber schlecht (rot).'],
+  [['Jitter'], 'Jitter', 'Wie stark der Ping innerhalb einer Messung schwankt. Kleine Werte (unter etwa 30 ms) sind gut. Hoher Jitter stört Videoanrufe und Spiele, auch wenn der Ping im Schnitt gut aussieht.'],
+  [['Verlust', 'Paketverlust'], 'Paketverlust', 'Anteil der Pings, auf die innerhalb von 3 Sekunden keine Antwort kam. Ideal sind 0 %. Schon wenige Prozent machen Anrufe abgehackt.'],
+  [['Netz'], 'Netz', 'Verbindungsart, die der Browser meldet (WLAN, Mobil, LAN), dazu ggf. seine Qualitätsschätzung wie „4g“. Safari und Firefox melden das meist nicht, dann steht dort „unbekannt“.'],
+  [['Messungen'], 'Messungen', 'Anzahl der gespeicherten Messungen in diesem Browser. Eine Messung umfasst Ping, Jitter, Verlust und – falls eingeschaltet – Download und Upload.'],
+  [['Ø', 'Ø im Zeitraum'], 'Durchschnitt (Ø)', 'Mittelwert aller Messungen für den gerade gewählten Wert (Ping, Download oder Upload).'],
+  [['MAX'], 'Höchstwert', 'Größter gemessener Wert für den gewählten Messwert. Beim Ping ist das die langsamste Antwort, bei Download und Upload das schnellste Ergebnis.'],
+  [['Status'], 'Status', 'Bewertung der letzten Messung. Gut: Ping unter 60 ms ohne Verlust. Mäßig: Ping unter 150 ms und weniger als 20 % Verlust. Schwach: schlechter. Offline / Kein Internet: keine Antwort.'],
+  [['Letzte Messung'], 'Letzte Messung', 'Zeitpunkt der zuletzt abgeschlossenen Messung.'],
+  [['Intervall'], 'Intervall', 'Abstand zwischen zwei automatischen Messungen. Kürzer ergibt einen genaueren Verlauf, verbraucht aber mehr Datenvolumen.'],
+  [['Messziel'], 'Messziel', 'Server, gegen den gemessen wird. Normalerweise der Cloudflare-Testserver. Ist der nicht erreichbar, misst die App gegen Testdateien auf dem Server dieser Seite (dann ohne Upload-Test).'],
+  [['Fritzbox'], 'Fritzbox', 'Zusatzdaten direkt aus deiner Fritzbox (WLAN-Signal, Leitung, Abbrüche). Gibt es nur, wenn der Monitor am Rechner über das Skript fritz_monitor.py gestartet wird.'],
+  [['Zeitraum'], 'Zeitraum', 'Über welche Zeitspanne die Werte in dieser Zeile zusammengefasst sind.'],
+  [['Verfügbarkeit'], 'Verfügbarkeit', 'Anteil der Messungen, bei denen das Internet erreichbar war. 100 % heißt: keine einzige Messung ohne Internet.'],
+  [['Ausfälle', 'Ausfälle im Zeitraum', 'Ausfall'], 'Ausfall', 'Zeitspanne ohne Internet: vom ersten bis zum letzten fehlgeschlagenen Versuch am Stück.'],
+  [['Verbindungsqualität'], 'Verbindungsqualität', 'Wie viele Messungen je Zeitabschnitt gut, mäßig oder ausgefallen waren. Die Einstufung ist dieselbe wie beim Status.'],
+  [['Ergebnis'], 'Ergebnis', 'Bewertung dieser einzelnen Messung: gut, mäßig, schwach oder ohne Internet.'],
+  [['Verlauf'], 'Verlauf', 'Messwerte über die Zeit. S, T und W zeigen die letzte Stunde, den letzten Tag oder die letzte Woche. Über die Grafik fahren oder antippen zeigt die Werte an dieser Stelle.'],
+  [['Beginn'], 'Beginn', 'Wann der Ausfall angefangen hat.'],
+  [['Dauer'], 'Dauer', 'Wie lange der Ausfall gedauert hat.'],
+  [['Ursache'], 'Ursache', 'Warum die Verbindung weg war, soweit erkennbar, z. B. kein Internet oder WLAN getrennt.'],
+  [['Quelle'], 'Quelle', 'Wer den Ausfall bemerkt hat: dieser Monitor selbst oder das Ereignisprotokoll der Fritzbox.'],
+  [['Download-Test'], 'Download-Test', 'Größe der Testdatei, die bei jeder Messung geladen wird. Größer misst genauer, verbraucht aber mehr Daten. „aus“ misst nur Ping und Verlust.'],
+  [['Upload-Test'], 'Upload-Test', 'Datenmenge, die bei jeder Messung hochgeschickt wird. Klappt nur mit dem Cloudflare-Testserver.'],
+  [['Pings pro Messung'], 'Pings pro Messung', 'Wie viele Pings je Messung gesendet werden. Mehr Pings ergeben einen genaueren Jitter- und Verlustwert.'],
+  [['Internet laut Box'], 'Internet laut Box', 'Ob die Fritzbox selbst gerade eine Internetverbindung meldet. Hilft zu unterscheiden: liegt es am Anbieter oder am WLAN?'],
+  [['Verbunden seit'], 'Verbunden seit', 'Wie lange die Internetverbindung der Fritzbox ohne Unterbrechung besteht. Ein kurzer Wert heißt: Die Leitung wurde vor kurzem neu aufgebaut.'],
+  [['Leitung ↓ / ↑', 'Leitung'], 'Leitung', 'Geschwindigkeit, mit der die Fritzbox mit deinem Anbieter verbunden ist (↓ Download, ↑ Upload). Mehr als diese Obergrenze geht bei keiner Messung.'],
+  [['Störabstand ↓', 'Störabstand'], 'Störabstand', 'Reserve der DSL-Leitung gegen Störungen, in Dezibel (dB). Höher ist stabiler. Unter etwa 6 dB drohen Abbrüche.'],
+  [['WLAN-Signal', 'Signal'], 'WLAN-Signal', 'Stärke des WLAN-Empfangs von 0 bis 100. Ab etwa 60 ist der Empfang gut, unter 30 wird es wackelig.'],
+  [['WLAN-Tempo', 'Tempo'], 'WLAN-Tempo', 'Verbindungsgeschwindigkeit zwischen Gerät und Fritzbox per Funk. Das ist nicht dein Internettempo, sondern die Obergrenze im WLAN.'],
+  [['Verkehr gerade ↓ / ↑ (Mbit/s)', 'Verkehr gerade'], 'Verkehr gerade', 'Wie viele Daten gerade insgesamt über deinen Anschluss laufen. Hohe Werte während einer Messung können das Ergebnis drücken.'],
+  [['Störungen (24 h)'], 'Störungen (24 h)', 'Wie oft die Fritzbox in den letzten 24 Stunden Verbindungsprobleme gemeldet hat.'],
+  [['Band'], 'Band', 'Funkfrequenz des WLANs. 2,4 GHz reicht weiter, ist aber langsamer und störanfälliger. 5 GHz und 6 GHz sind schneller, reichen aber weniger weit.'],
+  [['Kanal'], 'Kanal', 'Funkkanal des WLANs. Teilen sich viele Nachbar-WLANs denselben Kanal, wird es langsamer.'],
+  [['Gerät'], 'Gerät', 'Name des Geräts, wie die Fritzbox es kennt.'],
+];
+const GL_MAP = new Map();
+GLOSSARY.forEach(([keys, title, text]) => keys.forEach((k) => GL_MAP.set(k.toLowerCase(), { title, text })));
+const GL_SEL = '.hk, .k, .kk, .tag, th, .dcard h2, #tab-fritz h3, .form > label, .dsum > span:first-child';
+const glText = (el) => {
+  if (el.matches('label')) { const t = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); return t ? t.textContent.trim() : ''; }
+  return el.textContent.replace(/\s+/g, ' ').trim();
+};
+const glLookup = (el) => GL_MAP.get(glText(el).toLowerCase()) || null;
+function glScan(root = document) {
+  root.querySelectorAll(GL_SEL).forEach((el) => {
+    if (el.closest('dialog, .legend, button')) return;
+    let target = el;
+    if (el.matches('label')) {
+      if (el.querySelector('.glw')) return;
+      const t = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!t || !glLookup(el)) return;
+      const sp = document.createElement('span'); sp.className = 'glw'; sp.dataset.gl = t.textContent.trim();
+      t.replaceWith(sp); sp.textContent = sp.dataset.gl; target = sp;
+    } else if (!glLookup(el)) { el.classList.remove('gl'); return; }
+    if (!target.classList.contains('gl')) { target.classList.add('gl'); target.tabIndex = 0; target.setAttribute('role', 'button'); target.setAttribute('aria-haspopup', 'dialog'); }
+  });
+}
+const gtip = document.createElement('div'); gtip.className = 'gtip'; gtip.hidden = true; gtip.setAttribute('role', 'tooltip'); gtip.id = 'gtip';
+document.body.appendChild(gtip);
+let glCur = null, glShownAt = 0;
+function glShow(el) {
+  const info = el.dataset.gl ? GL_MAP.get(el.dataset.gl.toLowerCase()) : glLookup(el);
+  if (!info) return;
+  if (glCur !== el) glShownAt = Date.now();
+  glCur = el;
+  gtip.innerHTML = '<b>' + esc(info.title) + '</b>' + esc(info.text);
+  gtip.hidden = false;
+  el.setAttribute('aria-describedby', 'gtip');
+  const r = el.getBoundingClientRect(), tw = gtip.offsetWidth, th = gtip.offsetHeight;
+  let left = Math.max(12, Math.min(r.left + r.width / 2 - tw / 2, innerWidth - tw - 12));
+  let top = r.bottom + 8;
+  if (top + th > innerHeight - 12) top = Math.max(12, r.top - th - 8);
+  gtip.style.left = left + 'px'; gtip.style.top = top + 'px';
+}
+function glHide() { if (glCur) glCur.removeAttribute('aria-describedby'); glCur = null; gtip.hidden = true; }
+document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('.gl'); if (el && el !== glCur) glShow(el); });
+document.addEventListener('pointerout', (e) => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('.gl'); if (el && !el.contains(e.relatedTarget)) glHide(); });
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('.gl');
+  if (el) { e.preventDefault(); if (glCur === el && e.pointerType !== 'mouse' && Date.now() - glShownAt > 400) glHide(); else glShow(el); return; }
+  glHide();
+}, true);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') glHide();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('gl')) { e.preventDefault(); glCur === e.target ? glHide() : glShow(e.target); }
+});
+document.addEventListener('focusin', (e) => { if (e.target.classList && e.target.classList.contains('gl')) glShow(e.target); });
+document.addEventListener('focusout', (e) => { if (e.target === glCur) glHide(); });
+window.addEventListener('scroll', () => { if (Date.now() - glShownAt > 400) glHide(); }, { passive: true, capture: true });
+window.addEventListener('resize', glHide);
+glScan();
+let glTimer = null;
+new MutationObserver(() => { clearTimeout(glTimer); glTimer = setTimeout(() => glScan(), 300); }).observe(document.body, { childList: true, subtree: true });
 </script>
 
 
