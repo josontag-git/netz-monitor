@@ -312,6 +312,14 @@ table { font-size: 14px; }
 .fbgrid6 .v { font-size: 17px; }
 .fbgrid6 .fsub { color: var(--faint); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .desk .fbstrip { margin: -6px 0 18px; padding: 16px 24px 14px; }
+.fbap { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--card-border); }
+.fbap svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--accent); }
+.fbap > div { min-width: 0; display: grid; gap: 2px; }
+.fbap .apt { font-size: 14px; line-height: 1.35; }
+.fbap .apt b { font-weight: 700; }
+.fbap .aps { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.fbap.none .apt { color: var(--muted); }
+#tab-fritz .fbap { margin: 14px 0 0; }
 .desk .fbgrid6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .desk .fbgrid6 .v { font-size: 20px; }
 /* ---- Fritzbox verbinden ---- */
@@ -339,7 +347,7 @@ input[type=text], input[type=password], input[type=url] {
 .fbacct { margin: -4px 0 12px; }
 </style>
 
-<meta name="app-version" content="2026-12-06.141521">
+<meta name="app-version" content="2026-12-06.164755">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -445,6 +453,7 @@ input[type=text], input[type=password], input[type=url] {
       <div><span class="k">Verkehr gerade ↓ / ↑ (Mbit/s)</span><span id="fbTraffic" class="v">–</span></div>
       <div><span class="k">Störungen (24 h)</span><span id="fbDrops" class="v">–</span></div>
     </div>
+    <div id="fbAp" hidden></div>
   </section>
 
   <section class="card">
@@ -1463,12 +1472,17 @@ function renderFritz() {
       set('fbSnr', 'nur bei DSL');
     }
     const me = d.self;
-    if (me) {
+    if (me && !fbAccessOverrides(d)) {
       set('fbSig', me.signal == null ? '–' : String(me.signal), sigClass(me.signal));
       set('fbSpeed', me.speed == null ? '–' : me.speed + ' Mbit/s');
+    } else if (d.access && d.access.connected && d.access.conn === 'WLAN') {
+      set('fbSig', d.access.dbm != null ? fmtDbm(d.access.dbm) : '–', dbmClass(d.access.dbm));
+      set('fbSpeed', d.access.rate ? d.access.rate + ' Mbit/s' : '–');
     } else {
-      set('fbSig', 'nicht im WLAN'); set('fbSpeed', '–');
+      set('fbSig', d.access && d.access.conn === 'LAN' ? 'LAN-Kabel' : 'nicht im WLAN'); set('fbSpeed', '–');
     }
+    const apEl = $('fbAp'), apHtml = fbAccessHtml(d);
+    apEl.hidden = !apHtml; apEl.innerHTML = apHtml;
     const l = d.link || {};
     set('fbTraffic', fmtRate(l.rateDown) + ' / ' + fmtRate(l.rateUp));
   }
@@ -1906,6 +1920,35 @@ function fbDrops24() {
   const day = Date.now() - 864e5;
   return [...(fb.events || []), ...(fb.deviceLog || [])].filter((e) => e.kind === 'bad' && e.t > day).length;
 }
+const AP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path d="M2 9a14.5 14.5 0 0 1 20 0"/></svg>';
+const LAN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="11" rx="2"/><path d="M9 3v4M12 3v4M15 3v4M12 14v7"/></svg>';
+// Die Mesh-Übersicht ist genauer als die WLAN-Liste der Box, wenn das Gerät am Repeater oder am Kabel hängt.
+function fbAccessOverrides(d) { const a = d.access; return !!(a && a.connected && !a.fallback && !(a.role === 'box' && a.conn === 'WLAN')); }
+function dbmClass(v) { return v == null ? '' : v >= -60 ? 'good' : v >= -70 ? 'warn' : 'bad'; }
+function fmtDbm(v) { return String(v).replace('-', '−') + ' dBm'; }
+// Über welchen Zugangspunkt (Fritzbox oder Repeater) hängt dieser Rechner / dieses Gerät?
+function fbAccessHtml(d) {
+  const a = d && d.access;
+  if (!a) return '';
+  const who = (d.viewerIsOther ? 'Dieses Gerät' : 'Dieser Rechner') + (a.ip ? ' (' + esc(a.ip) + ')' : '');
+  if (!a.found || !a.connected) {
+    return `<div class="fbap none">${AP_SVG}<div><span class="apt">${who} ist in der Fritzbox gerade nicht als verbunden eingetragen.</span>${d.meshError ? `<span class="aps">${esc(d.meshError)}</span>` : ''}</div></div>`;
+  }
+  const lan = a.conn === 'LAN';
+  let title;
+  if (a.role === 'unknown' || !a.name) title = `${who} ist per <b>LAN-Kabel</b> verbunden`;
+  else title = `${who} ist verbunden über <b>${esc(a.name)}</b>` + (a.role === 'box' ? ' (direkt an der Fritzbox)' : a.role === 'repeater' ? ' (Repeater)' : '');
+  const parts = [];
+  if (a.model && a.model !== a.name) parts.push(esc(a.model));
+  if (lan) parts.push('LAN-Kabel' + (a.port ? ' an ' + esc(a.port.replace(/^LAN:/, 'LAN ')) : ''));
+  else parts.push('WLAN' + (a.band ? ' ' + esc(a.band) : '') + (a.channel ? ', Kanal ' + a.channel : ''));
+  if (a.dbm != null) parts.push(`Signal <span class="${dbmClass(a.dbm)}">${fmtDbm(a.dbm)}</span>`);
+  if (a.rate) parts.push(a.rate + ' Mbit/s');
+  if (a.role === 'repeater' && a.uplink) parts.push('Repeater hängt per ' + (a.uplink === 'LAN' ? 'LAN-Kabel' : 'WLAN' + (a.uplinkBand ? ' ' + esc(a.uplinkBand) : '')) + ' an der Fritzbox');
+  if (a.fallback) parts.push('ohne Mesh-Übersicht ermittelt');
+  return `<div class="fbap">${lan ? LAN_SVG : AP_SVG}<div><span class="apt">${title}</span><span class="aps">${parts.join(' · ')}</span></div></div>`;
+}
+
 function renderFbStrip() {
   const on = !!(fb && fb.ok);
   ['mFbStrip', 'dFbStrip'].forEach((id) => { $(id).hidden = !on; });
@@ -1924,12 +1967,15 @@ function renderFbStrip() {
     tiles.push(tile('Leitung ↓/↑', l.maxDown ? fmtKbit(l.maxDown / 1000) + ' / ' + fmtKbit(l.maxUp / 1000) : '–', '', 'Mbit/s'));
     tiles.push(tile('Zugang', esc(l.accessType || '–')));
   }
-  tiles.push(tile('WLAN-Signal', me && me.signal != null ? String(me.signal) : (me ? '–' : 'kein WLAN'), me ? sigClass(me.signal) : '', me && me.speed != null ? 'WLAN-Tempo ' + me.speed + ' Mbit/s' : ''));
+  const ac = d.access && d.access.connected ? d.access : null;
+  if (me && !fbAccessOverrides(d)) tiles.push(tile('WLAN-Signal', me.signal != null ? String(me.signal) : '–', sigClass(me.signal), me.speed != null ? 'WLAN-Tempo ' + me.speed + ' Mbit/s' : ''));
+  else if (ac && ac.conn === 'WLAN') tiles.push(tile('WLAN-Signal', ac.dbm != null ? fmtDbm(ac.dbm) : '–', dbmClass(ac.dbm), ac.rate ? 'WLAN-Tempo ' + ac.rate + ' Mbit/s' : ''));
+  else tiles.push(tile('WLAN-Signal', ac && ac.conn === 'LAN' ? 'LAN-Kabel' : 'kein WLAN', '', ac && ac.rate ? ac.rate + ' Mbit/s' : ''));
   tiles.push(tile('Verkehr ↓/↑', fmtRate(l.rateDown) + ' / ' + fmtRate(l.rateUp), '', 'Mbit/s'));
   const dr = fbDrops24();
   tiles.push(tile('Störungen 24 h', String(dr), dr ? 'bad' : 'good'));
   const model = (d.device && d.device.model) || d.model || 'Fritzbox';
-  const html = `<div class="fbh">${ROUTER_SVG}<span>${esc(model)}${d.demo ? ' · Beispieldaten' : ''}</span><button type="button" data-fbdetails>Details ›</button></div><div class="fbgrid6">${tiles.join('')}</div>`;
+  const html = `<div class="fbh">${ROUTER_SVG}<span>${esc(model)}${d.demo ? ' · Beispieldaten' : ''}</span><button type="button" data-fbdetails>Details ›</button></div>${fbAccessHtml(d)}<div class="fbgrid6">${tiles.join('')}</div>`;
   ['mFbStrip', 'dFbStrip'].forEach((id) => { $(id).innerHTML = html; });
 }
 document.addEventListener('click', (e) => {
