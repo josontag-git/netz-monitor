@@ -301,6 +301,19 @@ table { font-size: 14px; }
 .desk .hv + .hv { border-left: 1px solid var(--line); }
 
 
+/* ---- Fritzbox-Werte in der Hauptansicht (nur bei aktiver Verbindung) ---- */
+.fbstrip { margin: 0 0 12px; padding: 14px 14px 12px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); }
+.fbstrip .fbh { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.fbstrip .fbh svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+.fbstrip .fbh span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fbstrip .fbh button { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 4px 0; cursor: pointer; }
+.fbgrid6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
+.fbgrid6 > div { display: grid; gap: 2px; min-width: 0; }
+.fbgrid6 .v { font-size: 17px; }
+.fbgrid6 .fsub { color: var(--faint); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk .fbstrip { margin: -6px 0 18px; padding: 16px 24px 14px; }
+.desk .fbgrid6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.desk .fbgrid6 .v { font-size: 20px; }
 /* ---- Fritzbox verbinden ---- */
 .hbtns { display: flex; gap: 10px; align-items: center; }
 .obtn.fbon svg { color: var(--good); }
@@ -326,7 +339,7 @@ input[type=text], input[type=password], input[type=url] {
 .fbacct { margin: -4px 0 12px; }
 </style>
 
-<meta name="app-version" content="2026-12-06.115546">
+<meta name="app-version" content="2026-12-06.141521">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -356,6 +369,7 @@ input[type=text], input[type=password], input[type=url] {
     <p class="htime">Noch keine Messung</p>
   </section>
   <button class="fbmini" id="fbMini" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg><span id="fbMiniText">Fritzbox</span><span class="chev" aria-hidden="true">›</span></button>
+  <section class="fbstrip" id="mFbStrip" hidden aria-label="Fritzbox" aria-live="polite"></section>
 
   <section class="card chartcard" aria-label="Verlauf">
     <div class="legend" aria-hidden="true">
@@ -544,6 +558,7 @@ input[type=text], input[type=password], input[type=url] {
     <div class="hv" data-k="up"><span class="hk"><i style="background:var(--c-up)"></i>Upload</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
     <p class="htime">Noch keine Messung</p>
   </section>
+  <section class="fbstrip" id="dFbStrip" hidden aria-label="Fritzbox" aria-live="polite"></section>
 
   <div class="dgrid">
     <!-- Übersicht -->
@@ -978,6 +993,7 @@ function updatePill() {
   else if (e.ping < 60 && !e.loss) { text = 'Gute Verbindung'; cls = 'good'; }
   else if (e.ping < 150 && (e.loss || 0) < 20) { text = 'Mäßige Verbindung'; cls = 'warn'; }
   else { text = 'Schwache Verbindung'; cls = 'bad'; }
+  if (typeof fb !== 'undefined' && fb && fb.ok && fb.connection && fb.connection.status !== 'Connected' && !busy) { text = 'Leitung getrennt (Fritzbox)'; cls = 'bad'; }
   el.textContent = text;
   el.className = 'statuspill ' + cls;
   deskHeader();
@@ -1245,6 +1261,15 @@ function drawChart(data) {
   data.forEach((d, i) => { if (d.ping == null) flush(); else seg.push([x(i), yP(d.ping)]); });
   flush();
 
+  // Fritzbox meldet Internet getrennt: ebenfalls rot markieren
+  if (typeof fbHist !== 'undefined' && fbHist.length) {
+    const t0 = data[0].t, t1 = data[data.length - 1].t;
+    const xt = (t) => { let k = 0; while (k < data.length - 2 && data[k + 1].t < t) k++; const a = data[k], b2 = data[k + 1]; return x(k) + (b2.t > a.t ? (t - a.t) / (b2.t - a.t) : 0) * (x(k + 1) - x(k)); };
+    ctx.fillStyle = bad; ctx.globalAlpha = 0.28;
+    fbHist.forEach((p) => { if (!p.online && p.t >= t0 && p.t <= t1) ctx.fillRect(xt(p.t) - 2, top, 4, ph); });
+    ctx.globalAlpha = 1;
+  }
+
   // Download / Upload als Linien
   const series = (key, color, dash) => {
     ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash(dash); ctx.beginPath();
@@ -1286,7 +1311,7 @@ function showTip(clientX) {
   html += `<div class="sub">Jitter ${fmtMs(d.jitter)} · Verlust ${fmtPct(d.loss)}</div>`;
   html += row('--c-down', 'Download', fmtMbit(d.down));
   if (d.up != null || chartData.some((x) => x.up != null)) html += row('--c-up', 'Upload', fmtMbit(d.up));
-  if (d.sig != null) html += `<div class="sub" style="padding:0">WLAN-Signal ${d.sig}</div>`;
+  if (d.sig != null || d.fbOnline != null) html += `<div class="sub" style="padding:0">Fritzbox: ${d.fbOnline == null ? '' : d.fbOnline ? '<span class="good">online</span>' : '<span class="bad">Internet getrennt</span>'}${d.sig != null ? (d.fbOnline != null ? ' · ' : '') + 'WLAN-Signal ' + d.sig : ''}</div>`;
   tip.innerHTML = html;
   tip.hidden = false;
   const wrapW = cv.clientWidth, tw = tip.offsetWidth, hx = g.x(i);
@@ -1469,6 +1494,8 @@ function renderFritz() {
   }
   drawFritzChart();
   deskHeader();
+  updatePill();
+  drawChart();
 }
 
 function drawFritzChart() {
@@ -1845,6 +1872,7 @@ $('dDay').addEventListener('change', () => { desk.day = $('dDay').value; saveDes
 })();
 
 // ---- Fritzbox verbinden (Knopf, Anmeldedialog) ----------------------------
+const ROUTER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg>';
 function renderFbButtons() {
   const on = !!(fb && fb.ok);
   const btn = $('fbBtn');
@@ -1854,9 +1882,10 @@ function renderFbButtons() {
   $('dFritzLbl').textContent = 'Fritzbox';
   $('dFritz').title = on ? 'Fritzbox-Anmeldung ändern' : 'Fritzbox verbinden';
   $('dFritz').classList.toggle('fbon', on);
+  renderFbStrip();
   const mini = $('fbMini');
-  mini.hidden = !fbSeen;
-  if (!fbSeen) return;
+  mini.hidden = !fbSeen || on;
+  if (!fbSeen || on) return;
   let t;
   if (!fb) t = '<b>Fritzbox</b> · Programm nicht erreichbar';
   else if (fb.needLogin) t = '<b>Fritzbox</b> · nicht angemeldet, jetzt verbinden';
@@ -1871,6 +1900,43 @@ function renderFbButtons() {
   }
   $('fbMiniText').innerHTML = t;
 }
+
+function fbDrops24() {
+  if (!fb) return 0;
+  const day = Date.now() - 864e5;
+  return [...(fb.events || []), ...(fb.deviceLog || [])].filter((e) => e.kind === 'bad' && e.t > day).length;
+}
+function renderFbStrip() {
+  const on = !!(fb && fb.ok);
+  ['mFbStrip', 'dFbStrip'].forEach((id) => { $(id).hidden = !on; });
+  if (!on) return;
+  const d = fb, c = d.connection, l = d.link || {}, me = d.self;
+  const tile = (k, v, cls, sub) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span><span class="fsub">${sub || '&nbsp;'}</span></div>`;
+  const online = c && c.status === 'Connected';
+  const tiles = [];
+  tiles.push(tile('Internet laut Box', c ? (online ? 'Online' : ({ Connecting: 'Verbindet …', Disconnected: 'Getrennt' }[c.status] || esc(c.status))) : '–',
+    c ? (online ? 'good' : 'bad') : '', online && c.uptime != null ? 'seit ' + fmtDuration(c.uptime).replace(/ \d+ s$/, '') : ''));
+  if (d.dsl) {
+    tiles.push(tile('DSL-Sync ↓/↑', fmtKbit(d.dsl.down) + ' / ' + fmtKbit(d.dsl.up), '', 'Mbit/s', ''));
+    const snr = d.dsl.snrDown;
+    tiles.push(tile('Störabstand', snr == null ? '–' : (snr / 10).toFixed(1).replace('.', ',') + ' dB', snr == null ? '' : snr >= 60 ? 'good' : snr >= 40 ? 'warn' : 'bad'));
+  } else {
+    tiles.push(tile('Leitung ↓/↑', l.maxDown ? fmtKbit(l.maxDown / 1000) + ' / ' + fmtKbit(l.maxUp / 1000) : '–', '', 'Mbit/s'));
+    tiles.push(tile('Zugang', esc(l.accessType || '–')));
+  }
+  tiles.push(tile('WLAN-Signal', me && me.signal != null ? String(me.signal) : (me ? '–' : 'kein WLAN'), me ? sigClass(me.signal) : '', me && me.speed != null ? 'WLAN-Tempo ' + me.speed + ' Mbit/s' : ''));
+  tiles.push(tile('Verkehr ↓/↑', fmtRate(l.rateDown) + ' / ' + fmtRate(l.rateUp), '', 'Mbit/s'));
+  const dr = fbDrops24();
+  tiles.push(tile('Störungen 24 h', String(dr), dr ? 'bad' : 'good'));
+  const model = (d.device && d.device.model) || d.model || 'Fritzbox';
+  const html = `<div class="fbh">${ROUTER_SVG}<span>${esc(model)}${d.demo ? ' · Beispieldaten' : ''}</span><button type="button" data-fbdetails>Details ›</button></div><div class="fbgrid6">${tiles.join('')}</div>`;
+  ['mFbStrip', 'dFbStrip'].forEach((id) => { $(id).innerHTML = html; });
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-fbdetails]')) return;
+  if (isDesk) { const el = $('deskFritz'); if (el && !el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else showTab('fritz');
+});
 
 function fbMsg(html, cls) { const m = $('fbMsg'); m.innerHTML = html; m.className = cls || ''; }
 
