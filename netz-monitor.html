@@ -640,7 +640,7 @@ input[type=text], input[type=password], input[type=url] {
   <p class="hint" style="margin:0 0 14px">Holt WLAN-Signal, Leitungswerte und Abbrüche aus deiner Fritzbox. Dafür muss auf deinem Rechner das Programm <i>fritz_monitor.py</i> laufen (Paket „fritzbox-monitor“). Das Kennwort geht nur an dieses Programm und an die Fritzbox und wird nirgends gespeichert.</p>
   <form id="fbForm" class="form" autocomplete="on" novalidate>
     <label id="fbBridgeWrap">Adresse des Fritzbox-Programms
-      <input id="fbBridge" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://127.0.0.1:8765">
+      <input id="fbBridge" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://192.168.178.23:8765">
     </label>
     <label>Adresse der Fritzbox
       <input id="fbHost" type="text" spellcheck="false" autocapitalize="off" placeholder="fritz.box">
@@ -1344,7 +1344,9 @@ async function copyCsv() {
 // ---- Fritzbox (nur wenn über fritz_monitor.py gestartet) ------------------
 let fb = null, fbHist = [], fbSeen = false, fbFails = 0, fbTimer = null, fbSameOrigin = false;
 // Adresse des Fritzbox-Programms: leer, wenn diese Seite von ihm selbst kommt
-const fbBase = () => fbSameOrigin ? '' : String(settings.fbBridge || 'http://127.0.0.1:8765').trim().replace(/\/+$/, '');
+// Das Programm spricht nur http: https:// oder fehlendes Schema wird immer zu http:// korrigiert
+const fbHttp = (u) => 'http://' + String(u || '127.0.0.1:8765').trim().replace(/^[a-z]+:\/*/i, '').replace(/\/+$/, '');
+const fbBase = () => fbSameOrigin ? '' : fbHttp(settings.fbBridge);
 const fbIsLocal = (u) => /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(u);
 async function fbFetch(path, opts, timeout = 8000) {
   const ctrl = new AbortController();
@@ -1865,7 +1867,7 @@ function fbMsg(html, cls) { const m = $('fbMsg'); m.innerHTML = html; m.classNam
 
 function openFbDlg() {
   $('fbBridgeWrap').hidden = fbSameOrigin;
-  $('fbBridge').value = settings.fbBridge || 'http://127.0.0.1:8765';
+  $('fbBridge').value = fbHttp(settings.fbBridge);
   $('fbHost').value = settings.fbHost || 'fritz.box';
   $('fbUser').value = settings.fbUser || '';
   $('fbPass').value = '';
@@ -1879,7 +1881,8 @@ function openFbDlg() {
 }
 
 function bridgeHelp(base) {
-  const link = `<a href="${esc(base)}/" target="_blank" rel="noopener">${esc(base)}/</a>`;
+  const url = fbHttp(base || location.host) + '/';
+  const link = `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>`;
   if (location.protocol === 'https:' && !fbIsLocal(base)) {
     return 'Diese Web-App läuft über https und darf aus Sicherheitsgründen kein Gerät im Heimnetz über http ansprechen (so ist es vor allem auf iPhone und iPad). '
       + 'Öffne den Monitor stattdessen direkt vom Rechner: ' + link + ' – dort ist alles gleich, mit Fritzbox-Daten. '
@@ -1900,7 +1903,7 @@ async function fbLogin(ev) {
   const password = $('fbPass').value;
   if (!fbSameOrigin) {
     let b = $('fbBridge').value.trim() || 'http://127.0.0.1:8765';
-    if (!/^https?:\/\//i.test(b)) b = 'http://' + b;
+    b = fbHttp(b);
     if (!/:\d+(\/|$)/.test(b.replace(/^https?:\/\//i, ''))) b = b.replace(/\/+$/, '') + ':8765';
     settings.fbBridge = b.replace(/\/+$/, '');
     $('fbBridge').value = settings.fbBridge;
