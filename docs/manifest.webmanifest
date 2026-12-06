@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Netz-Monitor",
-  "short_name": "Netz-Monitor",
+  "name": "CheckMySpeed",
+  "short_name": "CheckMySpeed",
   "description": "Fortlaufende Messung der Internetverbindung mit Protokoll und CSV-Export.",
   "lang": "de",
   "start_url": "./",

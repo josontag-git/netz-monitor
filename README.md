@@ -1,4 +1,4 @@
-# Netz-Monitor
+# CheckMySpeed
 
 Fortlaufende Messung der Internetverbindung (Ping, Jitter, Paketverlust, Download/Upload) mit Protokoll und CSV-Export. Als Web-App (PWA) installierbar.
 
