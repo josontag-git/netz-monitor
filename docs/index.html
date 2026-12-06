@@ -300,9 +300,33 @@ table { font-size: 14px; }
 .desk .htime { font-size: 13px; }
 .desk .hv + .hv { border-left: 1px solid var(--line); }
 
+
+/* ---- Fritzbox verbinden ---- */
+.hbtns { display: flex; gap: 10px; align-items: center; }
+.obtn.fbon svg { color: var(--good); }
+.iconbtn.fbon { border-color: color-mix(in srgb, var(--good) 60%, transparent); color: var(--good); }
+input[type=text], input[type=password], input[type=url] {
+  color: var(--text); background: #15191c; border: 1px solid var(--line-2); border-radius: 12px;
+  padding: 10px 12px; min-height: 44px; width: 100%; font: inherit;
+}
+.fbmini {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 12px 0; text-align: left;
+  background: var(--card-bg, var(--surface)); border: 1px solid var(--card-border, var(--line)); border-radius: 16px;
+  padding: 12px 14px; color: var(--text); font-size: 14px; min-height: 48px;
+}
+.fbmini svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+.fbmini span { flex: 1; min-width: 0; }
+.fbmini b { font-weight: 600; }
+.fbmini .chev { color: var(--muted); flex: none; }
+#fbDlg { width: min(460px, calc(100vw - 32px)); }
+#fbDlg .form { display: grid; gap: 14px; }
+#fbMsg { margin: 0; font-size: 13px; line-height: 1.5; }
+#fbMsg a { color: var(--accent); }
+#fbMsg.bad { color: var(--bad); } #fbMsg.good { color: var(--good); }
+.fbacct { margin: -4px 0 12px; }
 </style>
 
-<meta name="app-version" content="2026-12-04.225321">
+<meta name="app-version" content="2026-12-06.113451">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -317,9 +341,12 @@ table { font-size: 14px; }
 <div class="wrap" id="tab-measure" role="tabpanel" aria-labelledby="tb-measure">
   <header class="apphead">
     <h1>Netz-Monitor</h1>
+    <div class="hbtns">
+    <button class="iconbtn" id="fbBtn" aria-label="Fritzbox verbinden" title="Fritzbox verbinden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg></button>
     <button class="iconbtn" id="helpBtn" aria-label="Was wird gemessen?">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a3 3 0 0 1 5.6 1.2c0 2-2.8 2.5-2.8 4.3"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg>
     </button>
+    </div>
   </header>
 
   <section class="hero" aria-label="Aktuelle Messwerte" aria-live="polite">
@@ -328,6 +355,7 @@ table { font-size: 14px; }
     <div class="hv" data-k="up"><span class="hk"><i style="background:var(--c-up)"></i>Upload</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
     <p class="htime">Noch keine Messung</p>
   </section>
+  <button class="fbmini" id="fbMini" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg><span id="fbMiniText">Fritzbox</span><span class="chev" aria-hidden="true">›</span></button>
 
   <section class="card chartcard" aria-label="Verlauf">
     <div class="legend" aria-hidden="true">
@@ -383,6 +411,7 @@ table { font-size: 14px; }
     <span id="fbState" class="statuspill">–</span>
   </header>
   <p id="fbModel" class="hint" style="margin:-8px 0 12px"></p>
+  <div class="btnrow fbacct"><button id="fbAcct">Anmeldung ändern</button></div>
   <p id="fbError" class="bad" hidden></p>
 
   <section class="card chartcard" aria-label="WLAN-Signal">
@@ -521,6 +550,7 @@ table { font-size: 14px; }
     <section class="dcard" aria-label="Übersicht">
       <div class="dactions">
         <button class="obtn" id="dSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><circle cx="12" cy="12" r="3"/></svg>Einstellungen</button>
+        <button class="obtn" id="dFritz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg><span id="dFritzLbl">Fritzbox</span></button>
         <button class="obtn" id="dNow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Jetzt messen</button>
         <button class="wbtn" id="dToggle">▶ Start</button>
       </div>
@@ -610,6 +640,34 @@ table { font-size: 14px; }
   </div>
 </div>
 
+<dialog id="fbDlg" aria-labelledby="fbTitle">
+  <div class="row" style="margin-bottom:10px"><h2 id="fbTitle" style="margin:0">Fritzbox verbinden</h2>
+    <button class="iconbtn" id="fbClose" aria-label="Schließen" style="width:40px;height:40px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <p class="hint" style="margin:0 0 14px">Holt WLAN-Signal, Leitungswerte und Abbrüche aus deiner Fritzbox. Dafür muss auf deinem Rechner das Programm <i>fritz_monitor.py</i> laufen (Paket „fritzbox-monitor“). Das Kennwort geht nur an dieses Programm und an die Fritzbox und wird nirgends gespeichert.</p>
+  <form id="fbForm" class="form" autocomplete="on" novalidate>
+    <label id="fbBridgeWrap">Adresse des Fritzbox-Programms
+      <input id="fbBridge" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://127.0.0.1:8765">
+    </label>
+    <label>Adresse der Fritzbox
+      <input id="fbHost" type="text" spellcheck="false" autocapitalize="off" placeholder="fritz.box">
+    </label>
+    <label>Benutzername <span class="hint" style="margin:0">(Fritzbox: System → FRITZ!Box-Benutzer)</span>
+      <input id="fbUser" type="text" name="username" autocomplete="username" spellcheck="false" autocapitalize="off">
+    </label>
+    <label>Kennwort
+      <input id="fbPass" type="password" name="password" autocomplete="current-password">
+    </label>
+    <p id="fbMsg" role="status" aria-live="polite"></p>
+    <div class="btnrow">
+      <button type="submit" class="wbtn" id="fbGo">Verbinden</button>
+      <button type="button" id="fbOut" hidden>Abmelden</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="setDlg" aria-labelledby="setTitle">
   <div class="row" style="margin-bottom:12px"><h2 id="setTitle" style="margin:0">Einstellungen</h2>
     <button class="iconbtn" id="setClose" aria-label="Schließen" style="width:40px;height:40px">
@@ -634,7 +692,7 @@ table { font-size: 14px; }
     <li><b>Anzeige unten:</b> Grün ist gut, Rot schlecht. Mit Ping / Download / Upload wechselt die Anzeige; Ø und MAX gelten für den gewählten Wert.</li>
     <li><b>Netz:</b> Was der Browser meldet. Chrome und Edge melden nur die geschätzte Qualität (z. B. „4g“), Firefox und Safari nichts.</li>
     <li><b>Nicht messbar im Browser:</b> WLAN-Signalstärke, Name des WLANs, Kanal und Frequenzband.</li>
-    <li><b>Fritzbox-Daten:</b> Wird der Monitor über das Skript <i>fritz_monitor.py</i> gestartet, erscheint unten der Reiter „Fritzbox“ mit WLAN-Signal, Leitungswerten und Abbrüchen. Jede Messung bekommt dann auch das WLAN-Signal dieses Rechners dazu.</li>
+    <li><b>Fritzbox-Daten:</b> Über den Fritzbox-Knopf oben (Router-Symbol) meldest du dich an der Fritzbox an; dafür muss auf dem Rechner das Programm <i>fritz_monitor.py</i> laufen. Danach erscheint unten der Reiter „Fritzbox“ mit WLAN-Signal, Leitungswerten und Abbrüchen. Jede Messung bekommt dann auch das WLAN-Signal dieses Rechners dazu.</li>
     <li><b>Hintergrund:</b> Den Tab offen lassen. Liegt er länger im Hintergrund, bremsen Browser die Messung auf etwa einmal pro Minute; im Ruhezustand des Rechners ruht sie ganz. Lücken werden im Protokoll markiert.</li>
     <li><b>Speicher:</b> Das Protokoll bleibt in diesem Browser auf diesem Rechner gespeichert, auch nach dem Schließen.</li>
   </ul>
@@ -1293,7 +1351,17 @@ async function copyCsv() {
 }
 
 // ---- Fritzbox (nur wenn über fritz_monitor.py gestartet) ------------------
-let fb = null, fbHist = [], fbSeen = false, fbFails = 0;
+let fb = null, fbHist = [], fbSeen = false, fbFails = 0, fbTimer = null, fbSameOrigin = false;
+// Adresse des Fritzbox-Programms: leer, wenn diese Seite von ihm selbst kommt
+const fbBase = () => fbSameOrigin ? '' : String(settings.fbBridge || 'http://127.0.0.1:8765').trim().replace(/\/+$/, '');
+const fbIsLocal = (u) => /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(u);
+async function fbFetch(path, opts, timeout = 8000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeout);
+  try { return await fetch(fbBase() + path, { cache: 'no-store', ...opts, signal: ctrl.signal }); }
+  finally { clearTimeout(t); }
+}
+function fritzPollNow() { clearTimeout(fbTimer); fritzPoll(); }
 const FB_HIST_MAX = 8640;
 const sigClass = (v) => v == null ? '' : v >= 50 ? 'good' : v >= 30 ? 'warn' : 'bad';
 const fmtRate = (bytesPerSec) => bytesPerSec == null ? '–' : fmtNum((bytesPerSec * 8) / 1e6);
@@ -1303,7 +1371,7 @@ async function fritzPoll() {
   let wait = 10000;
   try {
     const since = fbHist.length ? fbHist[fbHist.length - 1].t : 0;
-    const res = await fetch('/api/fritz?since=' + since, { cache: 'no-store' });
+    const res = await fbFetch('/api/fritz?since=' + since);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
     if (!fbSeen) { fbSeen = true; $('tb-fritz').hidden = false; $('deskFritz').hidden = !isDesk; if (initialTab === 'fritz') showTab('fritz'); }
@@ -1316,15 +1384,17 @@ async function fritzPoll() {
     wait = Math.max(5, d.interval || 10) * 1000;
     renderFritz();
   } catch (e) {
-    if (!fbSeen) return; // Seite läuft ohne Skript: Reiter bleibt verborgen
+    if (!fbSeen) { renderFbButtons(); return; } // kein Fritzbox-Programm erreichbar: Reiter bleibt verborgen
     fbFails++;
     const el = $('fbError');
     el.hidden = false;
-    el.textContent = 'Keine Verbindung zum Fritzbox-Skript. Läuft das Fenster mit fritz_monitor.py noch?';
+    el.textContent = 'Keine Verbindung zum Fritzbox-Programm. Läuft das Fenster mit fritz_monitor.py noch?';
+    fb = null; renderFbButtons();
     $('fbState').textContent = 'getrennt'; $('fbState').className = 'statuspill bad';
     wait = Math.min(60000, 5000 * fbFails);
   }
-  setTimeout(fritzPoll, wait);
+  clearTimeout(fbTimer);
+  fbTimer = setTimeout(fritzPoll, wait);
 }
 
 function renderFritz() {
@@ -1333,8 +1403,17 @@ function renderFritz() {
   const set = (id, text, cls) => { const el = $(id); el.textContent = text; el.className = 'v ' + (cls || ''); };
   $('fbModel').textContent = ((d.device && d.device.model) || d.model || '') + (d.demo ? ' · Beispieldaten' : '');
   const err = $('fbError');
-  if (!d.ok) {
-    err.hidden = false; err.textContent = d.error || 'Fritzbox nicht erreichbar';
+  renderFbButtons();
+  const base = fbBase();
+  document.querySelectorAll('a[href$="fritz-verlauf.csv"]').forEach((a) => { a.href = base + '/fritz-verlauf.csv'; });
+  document.querySelectorAll('a[href$="fritz-ereignisse.csv"]').forEach((a) => { a.href = base + '/fritz-ereignisse.csv'; });
+  if (d.needLogin || d.loading) {
+    err.hidden = false;
+    err.className = d.loading ? 'hint' : 'bad';
+    err.textContent = d.loading ? 'Angemeldet, Daten werden geholt …' : 'Nicht an der Fritzbox angemeldet. Über „Anmeldung ändern“ oder den Fritzbox-Knopf verbinden.';
+    $('fbState').textContent = d.loading ? 'verbindet …' : 'nicht angemeldet'; $('fbState').className = 'statuspill';
+  } else if (!d.ok) {
+    err.hidden = false; err.className = 'bad'; err.textContent = d.error || 'Fritzbox nicht erreichbar';
     $('fbState').textContent = 'Störung'; $('fbState').className = 'statuspill bad';
   } else {
     err.hidden = true;
@@ -1517,8 +1596,8 @@ function deskHeader() {
   $('dLast').textContent = e ? (new Date(e.t).toDateString() === new Date().toDateString() ? new Date(e.t).toLocaleTimeString('de-DE') : fmtTime(e.t)) : '–';
   $('dInterval').textContent = fmtDuration(intervalSec());
   $('dTarget').textContent = target.name.replace('-Testserver', '');
-  $('dBox').textContent = fb ? (fb.ok ? ((fb.device && fb.device.model) || fb.model || 'verbunden') : 'Störung') : 'nicht verbunden';
-  $('dBox').className = 'vv ' + (fb ? (fb.ok ? '' : 'bad') : 'muted');
+  $('dBox').textContent = fb ? (fb.ok ? ((fb.device && fb.device.model) || fb.model || 'verbunden') : fb.needLogin ? 'nicht angemeldet' : fb.loading ? 'verbindet …' : 'Störung') : 'nicht verbunden';
+  $('dBox').className = 'vv ' + (fb ? (fb.ok || fb.needLogin || fb.loading ? '' : 'bad') : 'muted');
   const tg = $('dToggle');
   tg.textContent = running ? '❚❚ Pause' : '▶ Start';
   tg.classList.toggle('running', running);
@@ -1763,6 +1842,134 @@ $('dDay').addEventListener('change', () => { desk.day = $('dDay').value; saveDes
   cv.addEventListener('pointerleave', () => { trendSel = null; drawTrend(); });
 })();
 
+// ---- Fritzbox verbinden (Knopf, Anmeldedialog) ----------------------------
+function renderFbButtons() {
+  const on = !!(fb && fb.ok);
+  const btn = $('fbBtn');
+  btn.classList.toggle('fbon', on);
+  btn.title = btn.ariaLabel = on ? 'Fritzbox-Daten anzeigen' : 'Fritzbox verbinden';
+  btn.setAttribute('aria-label', btn.title);
+  $('dFritzLbl').textContent = 'Fritzbox';
+  $('dFritz').title = on ? 'Fritzbox-Anmeldung ändern' : 'Fritzbox verbinden';
+  $('dFritz').classList.toggle('fbon', on);
+  const mini = $('fbMini');
+  mini.hidden = !fbSeen;
+  if (!fbSeen) return;
+  let t;
+  if (!fb) t = '<b>Fritzbox</b> · Programm nicht erreichbar';
+  else if (fb.needLogin) t = '<b>Fritzbox</b> · nicht angemeldet, jetzt verbinden';
+  else if (fb.loading) t = '<b>Fritzbox</b> · verbindet …';
+  else if (!fb.ok) t = '<b>Fritzbox</b> · <span class="bad">' + esc(fb.error || 'Störung') + '</span>';
+  else {
+    const c = fb.connection, parts = [];
+    parts.push(c && c.status === 'Connected' ? '<span class="good">Online</span>' : '<span class="bad">Internet getrennt</span>');
+    if (fb.self && fb.self.signal != null) parts.push('WLAN-Signal <span class="' + sigClass(fb.self.signal) + '">' + fb.self.signal + '</span>');
+    if (fb.dsl) parts.push('DSL ' + fmtKbit(fb.dsl.down) + '/' + fmtKbit(fb.dsl.up) + ' Mbit/s');
+    t = '<b>Fritzbox</b> · ' + parts.join(' · ');
+  }
+  $('fbMiniText').innerHTML = t;
+}
+
+function fbMsg(html, cls) { const m = $('fbMsg'); m.innerHTML = html; m.className = cls || ''; }
+
+function openFbDlg() {
+  $('fbBridgeWrap').hidden = fbSameOrigin;
+  $('fbBridge').value = settings.fbBridge || 'http://127.0.0.1:8765';
+  $('fbHost').value = settings.fbHost || 'fritz.box';
+  $('fbUser').value = settings.fbUser || '';
+  $('fbPass').value = '';
+  $('fbOut').hidden = !(fb && fb.loggedIn);
+  if (fb && fb.ok) fbMsg('Verbunden mit ' + esc((fb.device && fb.device.model) || fb.model || 'Fritzbox') + (fb.user ? ' als „' + esc(fb.user) + '“' : '') + '. Hier kannst du dich neu anmelden oder abmelden.', 'good');
+  else if (fb && fb.needLogin) fbMsg('Das Fritzbox-Programm läuft. Bitte anmelden.');
+  else fbMsg('');
+  const d = $('fbDlg');
+  d.showModal ? d.showModal() : d.setAttribute('open', '');
+  setTimeout(() => ($('fbUser').value ? $('fbPass') : $('fbUser')).focus(), 50);
+}
+
+function bridgeHelp(base) {
+  const link = `<a href="${esc(base)}/" target="_blank" rel="noopener">${esc(base)}/</a>`;
+  if (location.protocol === 'https:' && !fbIsLocal(base)) {
+    return 'Diese Web-App läuft über https und darf aus Sicherheitsgründen kein Gerät im Heimnetz über http ansprechen (so ist es vor allem auf iPhone und iPad). '
+      + 'Öffne den Monitor stattdessen direkt vom Rechner: ' + link + ' – dort ist alles gleich, mit Fritzbox-Daten. '
+      + 'Dafür das Programm mit „j“ bei „vom Handy erreichbar“ starten.';
+  }
+  const start = 'Läuft das Programm? Auf dem Rechner „Start (Windows).bat“ bzw. „Start (Mac).command“ aus dem Paket fritzbox-monitor starten und erneut verbinden.';
+  if (location.protocol === 'https:') {
+    return 'Keine Verbindung zum Fritzbox-Programm unter ' + esc(base) + '. Zwei mögliche Gründe:<br>1. Der Browser hat den Zugriff auf Geräte im lokalen Netzwerk nicht erlaubt. Beim Verbinden „Zulassen“ wählen, oder über das Schloss-Symbol neben der Adresse in den Website-Einstellungen „Lokales Netzwerk“ erlauben.<br>2. ' + start
+      + '<br>Klappt es nicht (z. B. in Safari), den Monitor direkt vom Programm öffnen: ' + link;
+  }
+  return 'Keine Verbindung zum Fritzbox-Programm unter ' + esc(base || location.origin) + '. ' + start;
+}
+
+async function fbLogin(ev) {
+  ev.preventDefault();
+  const host = $('fbHost').value.trim() || 'fritz.box';
+  const user = $('fbUser').value.trim();
+  const password = $('fbPass').value;
+  if (!fbSameOrigin) {
+    let b = $('fbBridge').value.trim() || 'http://127.0.0.1:8765';
+    if (!/^https?:\/\//i.test(b)) b = 'http://' + b;
+    if (!/:\d+(\/|$)/.test(b.replace(/^https?:\/\//i, ''))) b = b.replace(/\/+$/, '') + ':8765';
+    settings.fbBridge = b.replace(/\/+$/, '');
+    $('fbBridge').value = settings.fbBridge;
+  }
+  settings.fbHost = host; settings.fbUser = user; save(LS_SET, settings);
+  if (!password) { fbMsg('Bitte das Kennwort eingeben.', 'bad'); $('fbPass').focus(); return; }
+  $('fbGo').disabled = true; fbMsg('Verbinde mit der Fritzbox …');
+  let d = null;
+  try {
+    const res = await fbFetch('/api/fritz/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ host, user, password }) }, 25000);
+    d = await res.json();
+  } catch {
+    fbMsg(bridgeHelp(fbBase()), 'bad');
+  } finally {
+    $('fbPass').value = '';
+    $('fbGo').disabled = false;
+  }
+  if (!d) return;
+  if (d.ok) {
+    settings.fbAuto = true; save(LS_SET, settings);
+    fbMsg('Verbunden mit ' + esc(d.model || 'Fritzbox') + (d.demo ? ' (Beispieldaten)' : '') + '.', 'good');
+    fbHist = []; fbFails = 0;
+    fritzPollNow();
+    setTimeout(() => { $('fbDlg').close(); if (!isDesk) showTab('fritz'); }, 700);
+  } else {
+    fbMsg(esc(d.error || 'Anmeldung fehlgeschlagen.'), 'bad');
+    (d.code === 'auth' ? $('fbPass') : $('fbHost')).focus();
+  }
+}
+
+async function fbLogout() {
+  try { await fbFetch('/api/fritz/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch {}
+  settings.fbAuto = false; save(LS_SET, settings);
+  fbMsg('Abgemeldet.');
+  $('fbOut').hidden = true;
+  fritzPollNow();
+}
+
+async function fritzInit() {
+  // 1) Seite kommt vom Fritzbox-Programm selbst (127.0.0.1 oder Rechner-IP im WLAN)
+  if (location.protocol.startsWith('http') && !/github\.io$/i.test(location.hostname)) {
+    try {
+      const r = await fetch('/api/fritz/ping', { cache: 'no-store' });
+      if (r.ok && (await r.json()).bridge) { fbSameOrigin = true; return fritzPoll(); }
+    } catch {}
+  }
+  // 2) Web-App oder Datei: nur wenn schon einmal verbunden, still im Hintergrund versuchen
+  if (settings.fbAuto) fritzPoll();
+  else renderFbButtons();
+}
+
+$('fbBtn').addEventListener('click', () => (fb && fb.ok && !isDesk ? showTab('fritz') : openFbDlg()));
+$('dFritz').addEventListener('click', openFbDlg);
+$('fbAcct').addEventListener('click', openFbDlg);
+$('fbMini').addEventListener('click', () => (fb && fb.ok ? showTab('fritz') : openFbDlg()));
+$('fbForm').addEventListener('submit', fbLogin);
+$('fbOut').addEventListener('click', fbLogout);
+$('fbClose').addEventListener('click', () => $('fbDlg').close());
+$('fbDlg').addEventListener('click', (e) => { if (e.target === $('fbDlg')) $('fbDlg').close(); });
+
 // ---- Reiter ---------------------------------------------------------------
 function showTab(name) {
   if (name === 'fritz' && !fbSeen) name = 'measure';
@@ -1839,7 +2046,7 @@ $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help
 window.addEventListener('resize', () => { drawChart(); renderCurrent(); if (fb) drawFritzChart(); renderDesk(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawChart(); renderCurrent(); renderDesk(); });
 
-if (location.protocol.startsWith('http') && ['127.0.0.1', 'localhost'].includes(location.hostname)) fritzPoll();
+fritzInit();
 
 const initialTab = settings.tab;
 bindSettings();
