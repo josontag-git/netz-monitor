@@ -1380,8 +1380,16 @@ let fb = null, fbHist = [], fbSeen = false, fbFails = 0, fbTimer = null, fbSameO
 // Adresse des Fritzbox-Programms: leer, wenn diese Seite von ihm selbst kommt
 // Das Programm spricht nur http: https:// oder fehlendes Schema wird immer zu http:// korrigiert
 const fbHttp = (u) => 'http://' + String(u || '127.0.0.1:8765').trim().replace(/^[a-z]+:\/*/i, '').replace(/\/+$/, '');
-const fbBase = () => fbSameOrigin ? '' : fbHttp(settings.fbBridge);
 const fbIsLocal = (u) => /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(u);
+// Eine https-Seite (Web-App) darf Geräte im Heimnetz nur über https ansprechen.
+// Das Programm bietet dafür ab Version 2.2 https auf dem nächsten Port an (8765 → 8766).
+function fbApiUrl(u) {
+  const h = fbHttp(u);
+  if (location.protocol !== 'https:' || fbIsLocal(h)) return h;
+  const m = h.match(/^http:\/\/(.+?)(?::(\d+))?$/);
+  return 'https://' + m[1] + ':' + ((+m[2] || 8765) + 1);
+}
+const fbBase = () => fbSameOrigin ? '' : fbApiUrl(settings.fbBridge);
 async function fbFetch(path, opts, timeout = 8000) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeout);
@@ -1993,12 +2001,15 @@ function openFbDlg() {
 }
 
 function bridgeHelp(base) {
-  const url = fbHttp(base || location.host) + '/';
+  const httpBase = fbSameOrigin ? location.origin : fbHttp(settings.fbBridge);
+  const url = httpBase + '/';
   const link = `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>`;
-  if (location.protocol === 'https:' && !fbIsLocal(base)) {
-    return 'Diese Web-App läuft über https und darf aus Sicherheitsgründen kein Gerät im Heimnetz über http ansprechen (so ist es vor allem auf iPhone und iPad). '
-      + 'Öffne den Monitor stattdessen direkt vom Rechner: ' + link + ' – dort ist alles gleich, mit Fritzbox-Daten. '
-      + 'Dafür das Programm mit „j“ bei „vom Handy erreichbar“ starten.';
+  if (/^https:/i.test(base || '')) {
+    const setup = httpBase + '/iphone';
+    return 'Keine sichere Verbindung zum Fritzbox-Programm (' + esc(base) + '). Auf iPhone und iPad ist dafür <b>einmalig</b> ein Schritt nötig: '
+      + 'Öffne in <b>Safari</b> die Adresse <a href="' + esc(setup) + '" target="_blank" rel="noopener">' + esc(setup) + '</a> '
+      + 'und installiere dort in drei Schritten das Heimnetz-Zertifikat des Programms. Danach hier erneut verbinden.'
+      + '<br>Außerdem: Das Programm muss ab Version 2.2 laufen und mit „j“ bei „vom Handy erreichbar“ gestartet sein.';
   }
   const start = 'Läuft das Programm? Auf dem Rechner „Start (Windows).bat“ bzw. „Start (Mac).command“ aus dem Paket fritzbox-monitor starten und erneut verbinden.';
   if (location.protocol === 'https:') {
