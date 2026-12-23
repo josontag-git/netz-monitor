@@ -1,0 +1,39 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && auth.token.email === 'ADMIN_EMAIL' && auth.token.email_verified === true",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['mail', 'name', 'at'])",
+        "mail": { ".validate": "newData.val() === auth.token.email" },
+        "name": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "at": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "approved": {
+      ".read": "auth != null && auth.token.email === 'ADMIN_EMAIL' && auth.token.email_verified === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.token.email === 'ADMIN_EMAIL' && auth.token.email_verified === true",
+        ".validate": "newData.isBoolean()"
+      }
+    },
+    "app": {
+      ".read": "auth != null && (root.child('approved').child(auth.uid).val() === true || (auth.token.email === 'ADMIN_EMAIL' && auth.token.email_verified === true))",
+      "cfg": {
+        ".write": "auth != null && (root.child('approved').child(auth.uid).val() === true || (auth.token.email === 'ADMIN_EMAIL' && auth.token.email_verified === true))"
+      },
+      "d": {
+        "$did": {
+          ".write": "auth != null && (root.child('approved').child(auth.uid).val() === true || (auth.token.email === 'ADMIN_EMAIL' && auth.token.email_verified === true)) && newData.child('o').val() === auth.uid && (!data.exists() || data.child('o').val() === auth.uid)"
+        }
+      },
+      "m": {
+        "$did": {
+          ".write": "auth != null && (root.child('approved').child(auth.uid).val() === true || (auth.token.email === 'ADMIN_EMAIL' && auth.token.email_verified === true)) && newData.parent().parent().child('d').child($did).child('o').val() === auth.uid"
+        }
+      }
+    }
+  }
+}
