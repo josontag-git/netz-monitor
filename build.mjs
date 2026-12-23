@@ -7,9 +7,8 @@ import { fileURLToPath } from 'node:url';
 const dir = dirname(fileURLToPath(import.meta.url));
 let src = readFileSync(join(dir, 'netz-monitor.html'), 'utf8');
 
-const d = new Date();
-const p = (n) => String(n).padStart(2, '0');
-const version = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+// Version = Bauzeit in deutscher Zeit, egal in welcher Zeitzone gebaut wird (JJJJ-MM-TT.hhmmss)
+const version = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Berlin' }).replace(' ', '.').replaceAll(':', '');
 
 const head = `
 <link rel="manifest" href="manifest.webmanifest">
