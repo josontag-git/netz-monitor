@@ -5,14 +5,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dir = dirname(fileURLToPath(import.meta.url));
-const src = readFileSync(join(dir, 'netz-monitor.html'), 'utf8');
+let src = readFileSync(join(dir, 'netz-monitor.html'), 'utf8');
 
 const d = new Date();
 const p = (n) => String(n).padStart(2, '0');
 const version = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
 
 const head = `
-<meta name="app-version" content="${version}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,13 +27,6 @@ const body = `
 (() => {
   const current = document.querySelector('meta[name="app-version"]').content;
   const banner = document.getElementById('pwaUpdate');
-  const info = document.getElementById('targetInfo');
-  if (info) {
-    const v = document.createElement('p');
-    v.className = 'hint'; v.style.margin = '0';
-    v.textContent = 'App-Version: ' + current;
-    info.after(v);
-  }
   banner.addEventListener('click', () => location.reload());
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
   let reg = null;
@@ -53,6 +45,11 @@ const body = `
 })();
 </script>
 `;
+
+// Version auch in die Quelle schreiben, damit Kopien ohne Web-App sie im Footer zeigen
+if (!/<meta name="app-version" content="[^"]*">/.test(src)) throw new Error('netz-monitor.html: app-version fehlt');
+src = src.replace(/<meta name="app-version" content="[^"]*">/, `<meta name="app-version" content="${version}">`);
+writeFileSync(join(dir, 'netz-monitor.html'), src);
 
 if (!src.includes('</head>') || !src.includes('</body>')) throw new Error('netz-monitor.html: <head> oder <body> fehlt');
 let html = src
