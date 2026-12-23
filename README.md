@@ -11,7 +11,7 @@ Adresse in **Safari** öffnen → **Teilen** → **Zum Home-Bildschirm** → Hin
 - **Messen:** Standort auswählen (anlegen über „+ Neuer Standort …“), das Gerät wird an der Browserkennung erkannt.
 - **Reporting:** Filter nach Zeitraum, Standort, Gerät und Uhrzeit, Vergleich, Verlauf und Liste auffälliger Messungen.
 - **Einstellungen:** Soll-Download und Soll-Upload, Standorte, Gerätename, Messintervall und Testgrößen.
-- **Geräte abgleichen:** Messungen, Standorte, Soll-Werte und Gerätenamen laufen über eine eigene Firebase Realtime Database zusammen. Einrichtung samt Regeln steht in der App unter Einstellungen. Adresse und Code liegen nur auf den Geräten, nie in diesem Repository. Ohne Abgleich geht es per CSV.
+- **Geräte abgleichen:** Messungen, Standorte, Soll-Werte und Gerätenamen laufen in Echtzeit über eine eigene Firebase Realtime Database zusammen (Server-Sent Events, ersatzweise Abfrage jede Minute). Einrichtung samt Regeln steht in der App unter Einstellungen. Adresse und Code liegen nur auf den Geräten, nie in diesem Repository. Ohne Abgleich geht es per CSV.
 - **Version:** steht im Footer; „Neue Version laden“ in den Einstellungen holt ein Update sofort.
 
 ## Aufbau
