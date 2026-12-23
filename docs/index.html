@@ -234,8 +234,6 @@ body.isdesk #tab-fritz > .apphead { margin-top: 10px; }
 body.isdesk #tab-fritz h1 { font-size: 22px; }
 body.isdesk #tab-fritz > section { margin: 0; background: var(--card-d); border-color: #1a1f23; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
 body.isdesk #tab-fritz > section:nth-of-type(4) { grid-column: span 2; }
-#setDlg { width: min(480px, calc(100vw - 32px)); }
-#setDlg .card { background: transparent; border: 0; padding: 0; }
 
 /* ===== Gemeinsames Design für Handy und Desktop (überschreibt Einzelwerte oben) ===== */
 :root { --card-bg: #0a0c0e; --card-border: #1a1f23; --btn-border: #454f55; --tip-bg: #0f1316; --tip-border: #3a4349;
@@ -272,7 +270,6 @@ select, input[type=number], .datepick input { border-radius: 12px; background: #
 .dtop h1 { font-size: 26px; }
 table { font-size: 14px; }
 .btnrow button { min-height: 38px; padding: 6px 14px; font-size: 13px; }
-#setDlg .card { background: transparent; border: 0; padding: 0; box-shadow: none; }
 /* Erklär-Blasen an Fachbegriffen */
 .gl { text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--muted) 70%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: help; -webkit-tap-highlight-color: transparent; }
 .gl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
@@ -345,9 +342,56 @@ input[type=text], input[type=password], input[type=url] {
 #fbMsg a { color: var(--accent); }
 #fbMsg.bad { color: var(--bad); } #fbMsg.good { color: var(--good); }
 .fbacct { margin: -4px 0 12px; }
+/* ---- Standort, Soll-Werte, Reporting ---- */
+.hs { font-size: 12px; font-weight: 600; color: var(--muted); min-height: 16px; }
+.hs.good { color: var(--good); } .hs.bad { color: var(--bad); }
+.desk .hs { font-size: 14px; }
+.locbar { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; align-items: center; margin: 0 0 12px; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); }
+.locbar > div { display: grid; gap: 4px; min-width: 0; }
+.locbar .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk .locbar { grid-template-columns: 320px minmax(0, 1fr); gap: 24px; margin-bottom: 18px; padding: 14px 24px; }
+.tabbar button { min-width: 0; }
+.dnav { display: flex; gap: 26px; margin: 0 auto 0 40px; }
+.dnav button { border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 17px; font-weight: 600; padding: 6px 0; min-height: 40px; }
+.dnav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--mag); }
+body.isdesk #deskReport > .wrap, body.isdesk #deskSettings > .wrap { display: block !important; padding: 0; max-width: none; }
+body.isdesk #deskSettings > .wrap { max-width: 1100px; margin: 0; }
+body.isdesk #deskReport .apphead, body.isdesk #deskSettings .apphead { display: none; }
+.setgrid, .rgrid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.setgrid > .card, .rgrid > .card { margin: 0; }
+.setgrid h2, .rgrid h2 { margin: 0; }
+.setgrid .hint { margin: 0; }
+@media (min-width: 1280px) {
+  .setgrid, .rgrid { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rgrid .rspan { grid-column: 1 / -1; }
+}
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.loclist { list-style: none; margin: 0; padding: 0; display: grid; }
+.loclist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.loclist li > span { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.loclist small { display: block; color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1.5px solid var(--btn-border); border-radius: 999px; background: transparent; color: var(--text); padding: 6px 14px; min-height: 38px; font-size: 14px; font-weight: 600; }
+.chips button[aria-pressed="true"] { background: var(--pill); color: var(--pill-text); border-color: var(--pill); }
+#locDlg { width: min(440px, calc(100vw - 32px)); }
+.rfilter { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rfilter .full { grid-column: 1 / -1; }
+.rfilter input[type=date] { appearance: none; -webkit-appearance: none; color-scheme: dark; color: var(--text); background: #15191c; border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; min-height: 44px; width: 100%; min-width: 0; text-align: left; }
+@media (min-width: 900px) { .rfilter { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.rkpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+@media (min-width: 900px) { .rkpi { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.rkpi > div { display: grid; gap: 2px; min-width: 0; align-content: start; }
+.rkpi .v { font-size: 22px; } .rkpi small { color: var(--muted); font-size: 12px; }
+.rgrid .tablewrap { max-height: 460px; }
+.rgrid td button.lnk { border: 0; background: none; padding: 0; color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 4px; min-height: 28px; }
+.pb { display: inline-block; border: 1px solid color-mix(in srgb, var(--bad) 55%, transparent); color: var(--text); border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; }
+.lsub { display: block; color: var(--muted); }
+/* ab 16 px zoomt iOS beim Antippen eines Feldes nicht hinein */
+@media (max-width: 899px) { select, input[type=number], input[type=text], .rfilter input[type=date] { font-size: 16px; } }
+.rtip { max-width: calc(100% - 8px); }
 </style>
 
-<meta name="app-version" content="2026-12-07.202857">
+<meta name="app-version" content="2026-12-23.121031">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -375,6 +419,10 @@ input[type=text], input[type=password], input[type=url] {
     <div class="hv" data-k="ping"><span class="hk"><i style="background:var(--accent)"></i>Ping</span><span class="hn"><b>–</b><small>ms</small></span></div>
     <div class="hv" data-k="up"><span class="hk"><i style="background:var(--c-up)"></i>Upload</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
     <p class="htime">Noch keine Messung</p>
+  </section>
+  <section class="locbar" aria-label="Standort und Gerät">
+    <div><span class="k">Standort</span><select class="locsel" aria-label="Standort wählen"></select></div>
+    <div><span class="k">Gerät</span><span class="v devname">–</span></div>
   </section>
   <button class="fbmini" id="fbMini" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg><span id="fbMiniText">Fritzbox</span><span class="chev" aria-hidden="true">›</span></button>
   <section class="fbstrip" id="mFbStrip" hidden aria-label="Fritzbox" aria-live="polite"></section>
@@ -496,7 +544,7 @@ input[type=text], input[type=password], input[type=url] {
     <textarea id="csvBox" hidden readonly aria-label="CSV-Daten"></textarea>
     <div class="tablewrap rows">
       <table>
-        <thead><tr><th>Zeit</th><th>Ergebnis</th><th>Ping</th><th>Jitter</th><th>Verlust</th><th>Down</th><th>Up</th><th>Netz</th></tr></thead>
+        <thead><tr><th>Zeit</th><th>Ergebnis</th><th>Standort</th><th>Ping</th><th>Jitter</th><th>Verlust</th><th>Down</th><th>Up</th><th>Netz</th></tr></thead>
         <tbody id="log"></tbody>
       </table>
     </div>
@@ -506,7 +554,47 @@ input[type=text], input[type=password], input[type=url] {
 <!-- ===================== Einstellungen ===================== -->
 <div class="wrap" id="tab-settings" role="tabpanel" aria-labelledby="tb-settings" hidden>
   <header class="apphead"><h1>Einstellungen</h1></header>
+  <div class="setgrid">
   <section class="card form">
+    <h2>Soll-Geschwindigkeit</h2>
+    <p class="hint">Was laut Vertrag ankommen soll. Das Reporting markiert Messungen, die darunter liegen.</p>
+    <div class="two">
+      <label>Soll-Download <input id="sollDown" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="z. B. 100" aria-label="Soll-Download in Mbit/s"></label>
+      <label>Soll-Upload <input id="sollUp" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="z. B. 50" aria-label="Soll-Upload in Mbit/s"></label>
+    </div>
+    <p class="hint">Angaben in Mbit/s. Leer lassen, wenn kein Soll geprüft werden soll.</p>
+    <label>Als zu langsam werten
+      <select id="sollPct">
+        <option value="100">unter 100 % vom Soll</option>
+        <option value="90">unter 90 % vom Soll</option>
+        <option value="80" selected>unter 80 % vom Soll</option>
+        <option value="70">unter 70 % vom Soll</option>
+        <option value="50">unter 50 % vom Soll</option>
+      </select>
+    </label>
+    <p class="hint warn" id="sollHint" hidden></p>
+    <div class="btnrow" id="sollFixRow" hidden><button type="button" id="sollFix">Testgröße anpassen</button></div>
+  </section>
+
+  <section class="card form">
+    <h2>Standorte</h2>
+    <p class="hint">Einmal anlegen, danach beim Messen auswählen. Jede Messung merkt sich ihren Standort.</p>
+    <ul class="loclist" id="locList"></ul>
+    <div class="btnrow"><button type="button" id="locAdd">Standort hinzufügen</button></div>
+  </section>
+
+  <section class="card form">
+    <h2>Dieses Gerät</h2>
+    <p class="hint" id="devInfo"></p>
+    <label>Eigener Gerätename (optional)
+      <input id="devName" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="hint">Hilfreich, wenn du zum Beispiel zwei iPhones hast. Den in iOS oder Windows vergebenen Namen darf ein Browser nicht auslesen.</p>
+    <div class="btnrow" id="devFbRow" hidden><button type="button" id="devFb"></button></div>
+  </section>
+
+  <section class="card form">
+    <h2>Messung</h2>
     <label>Intervall
       <select id="interval">
         <option value="5">5 Sekunden</option>
@@ -527,6 +615,8 @@ input[type=text], input[type=password], input[type=url] {
         <option value="250000">klein (0,25 MB)</option>
         <option value="1000000" selected>mittel (1 MB)</option>
         <option value="5000000">groß (5 MB)</option>
+        <option value="10000000">sehr groß (10 MB)</option>
+        <option value="25000000">maximal (25 MB)</option>
       </select>
     </label>
     <label>Upload-Test
@@ -534,6 +624,8 @@ input[type=text], input[type=password], input[type=url] {
         <option value="0" selected>aus</option>
         <option value="250000">klein (0,25 MB)</option>
         <option value="1000000">mittel (1 MB)</option>
+        <option value="5000000">groß (5 MB)</option>
+        <option value="10000000">sehr groß (10 MB)</option>
       </select>
     </label>
     <label>Pings pro Messung
@@ -544,15 +636,88 @@ input[type=text], input[type=password], input[type=url] {
       </select>
     </label>
     <label class="check"><input id="wakeLock" type="checkbox" checked> Bildschirm während der Messung anlassen</label>
-    <p class="hint" style="margin:0">1 MB alle 10 Sekunden sind etwa 360 MB pro Stunde.</p>
+    <p class="hint" style="margin:0" id="usageInfo"></p>
     <p class="hint" style="margin:0" id="targetInfo">Messziel wird ermittelt …</p>
   </section>
+  </div>
+</div>
+
+<!-- ===================== Reporting ===================== -->
+<div class="wrap wide" id="tab-report" role="tabpanel" aria-labelledby="tb-report" hidden>
+  <header class="apphead"><h1>Reporting</h1></header>
+  <div class="rgrid">
+    <section class="card rspan" aria-label="Filter">
+      <div class="rfilter">
+        <div class="chips full" id="rPeriod" role="group" aria-label="Zeitraum">
+          <button data-p="1">Heute</button><button data-p="7">7 Tage</button><button data-p="30">30 Tage</button><button data-p="all">Alles</button>
+        </div>
+        <label>Von <input type="date" id="rFrom"></label>
+        <label>Bis <input type="date" id="rTo"></label>
+        <label>Standort <select id="rLoc"></select></label>
+        <label>Gerät <select id="rDev"></select></label>
+        <label>Uhrzeit <select id="rHours"></select></label>
+      </div>
+      <div class="row" style="margin-top:12px"><span class="muted" id="rCount" aria-live="polite"></span><div class="btnrow"><button type="button" id="rReset">Filter zurücksetzen</button></div></div>
+    </section>
+
+    <section class="card rspan" aria-label="Kennzahlen"><div class="rkpi" id="rKpi"></div></section>
+
+    <section class="card" aria-label="Vergleich">
+      <h2>Wo treten Probleme auf?</h2>
+      <div class="mtabs" id="rDim" role="group" aria-label="Vergleichen nach" style="margin:8px 0 0">
+        <button data-d="loc">Standort</button><button data-d="dev">Gerät</button><button data-d="hour">Uhrzeit</button><button data-d="day">Tag</button>
+      </div>
+      <p class="hint" id="rInsight"></p>
+      <div class="tablewrap"><table>
+        <thead><tr><th id="rDimHead">Standort</th><th>Auffällig</th><th>Messungen</th><th>Ø Download</th><th>Ø Upload</th><th>Ø Ping</th><th>Offline</th></tr></thead>
+        <tbody id="rGroups"></tbody>
+      </table></div>
+      <p class="hint">Eine Zeile antippen, um danach zu filtern.</p>
+    </section>
+
+    <section class="card" aria-label="Verlauf">
+      <h2>Verlauf im Zeitraum</h2>
+      <div class="mtabs" id="rMetric" role="group" aria-label="Messwert" style="margin:8px 0 12px">
+        <button data-m="down">Download</button><button data-m="up">Upload</button><button data-m="ping">Ping</button>
+      </div>
+      <div class="chartwrap"><canvas id="rChart" height="260" aria-label="Verlauf der gefilterten Messungen. Die Zahlen stehen auch im Vergleich nach Tag und Uhrzeit."></canvas><div id="rTip" class="tip rtip" hidden></div></div>
+      <p class="hint" id="rChartInfo"></p>
+    </section>
+
+    <section class="card rspan" aria-label="Einzelne Messungen">
+      <div class="row"><h2>Einzelne Messungen</h2>
+        <label style="min-width:210px"><span class="sr">Anzeigen</span><select id="rProb" aria-label="Welche Messungen anzeigen">
+          <option value="any">Nur auffällige</option><option value="all">Alle</option><option value="offline">Kein Internet</option><option value="down">Download unter Soll</option><option value="up">Upload unter Soll</option><option value="ping">Hoher Ping</option><option value="loss">Paketverlust</option><option value="test">Test fehlgeschlagen</option>
+        </select></label></div>
+      <div class="tablewrap rows"><table>
+        <thead><tr><th>Zeit</th><th>Auffällig</th><th>Standort</th><th>Gerät</th><th>Download</th><th>Upload</th><th>Ping</th><th>Verlust</th></tr></thead>
+        <tbody id="rRows"></tbody>
+      </table></div>
+      <p class="hint" id="rRowsInfo"></p>
+      <div class="btnrow" style="margin-top:8px"><button type="button" id="rMore" hidden>Mehr anzeigen</button></div>
+    </section>
+
+    <section class="card rspan" aria-label="Daten">
+      <h2>Mehrere Geräte auswerten</h2>
+      <p class="hint">Jedes Gerät speichert seine Messungen nur bei sich. Um Geräte zu vergleichen, auf dem anderen Gerät unter „Protokoll“ die CSV herunterladen und hier einlesen.</p>
+      <div class="btnrow" style="margin-top:12px">
+        <button type="button" id="rImport">CSV einlesen</button>
+        <button type="button" id="rExport">Auswahl als CSV</button>
+        <button type="button" id="rImpClear" class="danger" hidden>Eingelesene entfernen</button>
+      </div>
+      <input type="file" id="rFile" accept=".csv,text/csv,text/plain" multiple hidden>
+      <p class="hint" id="rImpInfo" role="status"></p>
+    </section>
+  </div>
 </div>
 
 <!-- ===================== Desktop-Dashboard (ab 1280 px Breite) ===================== -->
 <div id="desk" class="desk" aria-label="Dashboard">
   <header class="dtop">
     <h1>CheckMySpeed</h1>
+    <nav class="dnav" role="tablist" aria-label="Bereiche">
+      <button role="tab" data-v="main" aria-selected="true">Messen</button><button role="tab" data-v="report" aria-selected="false">Reporting</button><button role="tab" data-v="settings" aria-selected="false">Einstellungen</button>
+    </nav>
     <div class="dtop-r">
       <span id="dDate" class="ddate"></span>
       <button class="iconbtn" id="dHelp" aria-label="Was wird gemessen?">
@@ -561,11 +726,16 @@ input[type=text], input[type=password], input[type=url] {
     </div>
   </header>
 
+  <div id="deskMain">
   <section class="hero" aria-label="Aktuelle Messwerte" aria-live="polite">
     <div class="hv" data-k="down"><span class="hk"><i style="background:var(--c-down)"></i>Download</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
     <div class="hv" data-k="ping"><span class="hk"><i style="background:var(--accent)"></i>Ping</span><span class="hn"><b>–</b><small>ms</small></span></div>
     <div class="hv" data-k="up"><span class="hk"><i style="background:var(--c-up)"></i>Upload</span><span class="hn"><b>–</b><small>Mbit/s</small></span></div>
     <p class="htime">Noch keine Messung</p>
+  </section>
+  <section class="locbar" aria-label="Standort und Gerät">
+    <div><span class="k">Standort</span><select class="locsel" aria-label="Standort wählen"></select></div>
+    <div><span class="k">Gerät</span><span class="v devname">–</span></div>
   </section>
   <section class="fbstrip" id="dFbStrip" hidden aria-label="Fritzbox" aria-live="polite"></section>
 
@@ -662,7 +832,19 @@ input[type=text], input[type=password], input[type=url] {
 
     <div id="deskFritz" class="span2" hidden></div>
   </div>
+  </div>
+  <div id="deskReport" hidden></div>
+  <div id="deskSettings" hidden></div>
 </div>
+
+<dialog id="locDlg" aria-labelledby="locTitle">
+  <form id="locForm" class="form" novalidate>
+    <h2 id="locTitle" style="margin:0">Neuer Standort</h2>
+    <div class="chips" id="locSug"></div>
+    <label>Name <input id="locName" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Wohnzimmer"></label>
+    <div class="btnrow"><button type="submit" class="wbtn">Speichern</button><button type="button" id="locCancel">Abbrechen</button></div>
+  </form>
+</dialog>
 
 <dialog id="fbDlg" aria-labelledby="fbTitle">
   <div class="row" style="margin-bottom:10px"><h2 id="fbTitle" style="margin:0">Fritzbox verbinden</h2>
@@ -692,15 +874,6 @@ input[type=text], input[type=password], input[type=url] {
   </form>
 </dialog>
 
-<dialog id="setDlg" aria-labelledby="setTitle">
-  <div class="row" style="margin-bottom:12px"><h2 id="setTitle" style="margin:0">Einstellungen</h2>
-    <button class="iconbtn" id="setClose" aria-label="Schließen" style="width:40px;height:40px">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <div id="setDlgBody"></div>
-</dialog>
-
 <dialog id="help" aria-labelledby="helpTitle">
   <div class="row" style="margin-bottom:12px"><h2 id="helpTitle" style="margin:0">Was wird gemessen?</h2>
     <button class="iconbtn" id="helpClose" aria-label="Schließen" style="width:40px;height:40px">
@@ -717,6 +890,8 @@ input[type=text], input[type=password], input[type=url] {
     <li><b>Netz:</b> Was der Browser meldet. Chrome und Edge melden nur die geschätzte Qualität (z. B. „4g“), Firefox und Safari nichts.</li>
     <li><b>Nicht messbar im Browser:</b> WLAN-Signalstärke, Name des WLANs, Kanal und Frequenzband.</li>
     <li><b>Fritzbox-Daten:</b> Über den Fritzbox-Knopf oben (Router-Symbol) meldest du dich an der Fritzbox an; dafür muss auf dem Rechner das Programm <i>fritz_monitor.py</i> laufen. Danach erscheint unten der Reiter „Fritzbox“ mit WLAN-Signal, Leitungswerten und Abbrüchen. Jede Messung bekommt dann auch das WLAN-Signal dieses Rechners dazu.</li>
+    <li><b>Standort und Gerät:</b> Den Standort vor dem Messen auswählen, er wird bei jeder Messung mitgespeichert. Das Gerät erkennt die App an der Browserkennung; unter Einstellungen kannst du ihm einen eigenen Namen geben.</li>
+    <li><b>Reporting:</b> Auffällig ist eine Messung ohne Internet, mit Paketverlust, mit einem Ping ab 150 ms, mit fehlgeschlagenem Test oder mit Download bzw. Upload unter dem eingestellten Soll.</li>
     <li><b>Hintergrund:</b> Den Tab offen lassen. Liegt er länger im Hintergrund, bremsen Browser die Messung auf etwa einmal pro Minute; im Ruhezustand des Rechners ruht sie ganz. Lücken werden im Protokoll markiert.</li>
     <li><b>Speicher:</b> Das Protokoll bleibt in diesem Browser auf diesem Rechner gespeichert, auch nach dem Schließen.</li>
   </ul>
@@ -726,12 +901,14 @@ input[type=text], input[type=password], input[type=url] {
   <nav role="tablist" aria-label="Bereiche">
     <button role="tab" id="tb-measure" data-tab="measure" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 13 3.5-4"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor"/></svg>Messen</button>
-    <button role="tab" id="tb-fritz" data-tab="fritz" aria-selected="false" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg>Fritzbox</button>
-    <button role="tab" id="tb-log" data-tab="log" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Protokoll</button>
+    <button role="tab" id="tb-report" data-tab="report" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-4M12 16V6M17 16v-7"/></svg>Reporting</button>
     <button role="tab" id="tb-settings" data-tab="settings" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><circle cx="12" cy="12" r="3"/></svg>Einstellungen</button>
+    <button role="tab" id="tb-log" data-tab="log" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Protokoll</button>
+    <button role="tab" id="tb-fritz" data-tab="fritz" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></svg>Fritzbox</button>
   </nav>
 </div>
 
@@ -751,22 +928,25 @@ const LOCAL_FILES = { 250000: 'nm/dl-250k.png', 1000000: 'nm/dl-1m.png', 5000000
 const LOCAL = {
   name: 'Server dieser Seite',
   ping: () => 'nm/ping.txt',
-  down: (b) => LOCAL_FILES[b] || LOCAL_FILES[1000000],
+  down: (b) => LOCAL_FILES[b] || LOCAL_FILES[b > 5000000 ? 5000000 : 1000000],
   up: null,
 };
 const PING_TIMEOUT = 3000;
 const XFER_TIMEOUT = 20000;
+const xferTimeout = (bytes) => bytes > 5000000 ? 60000 : XFER_TIMEOUT;
 const MAX_ENTRIES = 20000;
 const MAX_RENDER = 500;
 const LS_LOG = 'nm.log.v1';
 const LS_SET = 'nm.settings.v1';
+const LS_IMP = 'nm.import.v1'; // eingelesene Messungen anderer Geräte
 
 // ---- Zustand --------------------------------------------------------------
 const $ = (id) => document.getElementById(id);
 let log = load(LS_LOG, []);
 if (!Array.isArray(log)) log = [];
 let settings = Object.assign(
-  { interval: '10', customSec: 20, dlSize: '1000000', ulSize: '0', pingCount: '5', wakeLock: true, running: false, gauge: 'ping', tab: 'measure' },
+  { interval: '10', customSec: 20, dlSize: '1000000', ulSize: '0', pingCount: '5', wakeLock: true, running: false, gauge: 'ping', tab: 'measure',
+    locs: [], loc: '', devName: '', devId: '', sollDown: null, sollUp: null, sollPct: 80 },
   load(LS_SET, {})
 );
 let running = false, timer = null, nextAt = 0, busy = false, wakeLock = null, tickTimer = null;
@@ -777,6 +957,26 @@ function load(key, fallback) {
 }
 function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { console.warn('Speichern fehlgeschlagen', e); }
+}
+// Leere Felder weglassen und Zahlen runden, damit viele Messungen in den Browser-Speicher passen
+function compact(e) {
+  const o = {};
+  for (const k in e) {
+    const v = e[k];
+    if (v == null || v === '') continue;
+    o[k] = typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 100) / 100 : v;
+  }
+  return o;
+}
+function store(key, list) {
+  try { localStorage.setItem(key, JSON.stringify(list.map(compact))); return true; } catch { return false; }
+}
+// Ist der Speicher voll, fallen die ältesten Messungen weg, damit neue weiter gesichert werden
+function saveLog() {
+  while (!store(LS_LOG, log)) {
+    if (log.length < 50) { console.warn('Speichern fehlgeschlagen'); return; }
+    log.splice(0, Math.ceil(log.length / 10));
+  }
 }
 function intervalSec() {
   if (settings.interval === 'custom') return Math.max(2, Math.min(86400, Number(settings.customSec) || 20));
@@ -804,6 +1004,7 @@ function renderTarget() {
     up.value = '0'; up.disabled = true;
     up.closest('label').title = 'Upload-Test ist auf dieser Seite nicht möglich';
   }
+  renderSettings();
   $('targetInfo').textContent = 'Messziel: ' + target.name + (target.up ? '' : ' (ohne Upload-Test)') + '.';
   if (typeof renderHero === 'function') renderHero();
 }
@@ -840,14 +1041,14 @@ async function measurePing(count) {
 }
 
 async function measureDown(bytes) {
-  const r = await timedFetch(target.down(bytes), {}, XFER_TIMEOUT);
+  const r = await timedFetch(target.down(bytes), {}, xferTimeout(bytes));
   return (r.bytes * 8) / (r.ms / 1000) / 1e6;
 }
 
 async function measureUp(bytes) {
   const payload = new Uint8Array(bytes);
   crypto.getRandomValues(payload.subarray(0, Math.min(bytes, 65536)));
-  const r = await timedFetch(target.up(), { method: 'POST', body: payload, headers: { 'Content-Type': 'text/plain' } }, XFER_TIMEOUT);
+  const r = await timedFetch(target.up(), { method: 'POST', body: payload, headers: { 'Content-Type': 'text/plain' } }, xferTimeout(bytes));
   return (bytes * 8) / (r.ms / 1000) / 1e6;
 }
 
@@ -867,7 +1068,7 @@ async function runMeasurement(manual) {
   await targetReady;
   updatePill();
   updateNextInfo();
-  const entry = { t: Date.now(), online: navigator.onLine, ping: null, jitter: null, loss: null, down: null, up: null, ...connInfo(), note: '' };
+  const entry = { t: Date.now(), online: navigator.onLine, ping: null, jitter: null, loss: null, down: null, up: null, ...connInfo(), note: '', loc: settings.loc, sys: device.sys };
 
   const last = log[log.length - 1];
   if (last && !last.gap && !last.paused && running) {
@@ -900,7 +1101,7 @@ async function runMeasurement(manual) {
   if (!running && !manual) { updatePill(); return; }
   log.push(entry);
   if (log.length > MAX_ENTRIES) log.splice(0, log.length - MAX_ENTRIES);
-  save(LS_LOG, log);
+  saveLog();
   renderLog();
   renderCurrent(entry);
   updateNextInfo();
@@ -941,7 +1142,7 @@ function pause() {
   $('toggle').classList.remove('running');
   $('nextInfo').textContent = '';
   const last = log[log.length - 1];
-  if (last && !last.paused) { log.push({ t: Date.now(), paused: true, note: 'Pausiert' }); save(LS_LOG, log); renderLog(); }
+  if (last && !last.paused) { log.push({ t: Date.now(), paused: true, note: 'Pausiert' }); saveLog(); renderLog(); }
   releaseWakeLock();
   updatePill();
 }
@@ -1035,6 +1236,12 @@ function renderHero() {
       else if (v != null) { text = k === 'ping' ? String(Math.round(v)) : fmtNum(v); cls = k === 'ping' ? pingClass(v) : ''; }
       b.textContent = text; b.className = cls;
       el.classList.toggle('off', off);
+      let hs = el.querySelector('.hs');
+      if (!hs) { hs = document.createElement('span'); hs.className = 'hs'; el.appendChild(hs); }
+      const soll = sollOf(k);
+      hs.hidden = !(sollOf('down') || sollOf('up'));
+      hs.textContent = !soll ? '' : v != null ? Math.round((v / soll) * 100) + ' % vom Soll' : 'Soll ' + fmtNum(soll);
+      hs.className = 'hs ' + (soll && v != null ? (tooSlow(k, v) ? 'bad' : 'good') : '');
     });
     const t = h.querySelector('.htime');
     if (busy) t.textContent = 'Messung läuft …';
@@ -1164,11 +1371,11 @@ function renderLog() {
   const startIdx = Math.max(0, log.length - MAX_RENDER);
   for (let i = log.length - 1; i >= startIdx; i--) {
     const e = log[i];
-    if (e.gap || e.paused) { rows.push(`<tr><td>${fmtTime(e.t)}</td><td>${resCell(e)}</td><td colspan="6" class="muted">${esc(e.note)}</td></tr>`); continue; }
+    if (e.gap || e.paused) { rows.push(`<tr><td>${fmtTime(e.t)}</td><td>${resCell(e)}</td><td colspan="7" class="muted">${esc(e.note)}</td></tr>`); continue; }
     const status = resCell(e);
-    rows.push(`<tr><td>${fmtTime(e.t)}</td><td>${status}</td><td class="${pingClass(e.ping)}">${fmtMs(e.ping)}</td><td>${fmtMs(e.jitter)}</td><td class="${lossClass(e.loss)}">${fmtPct(e.loss)}</td><td>${fmtMbit(e.down)}</td><td>${fmtMbit(e.up)}</td><td>${esc(netLabel(e))}</td></tr>`);
+    rows.push(`<tr><td>${fmtTime(e.t)}</td><td>${status}</td><td>${esc(e.loc || '–')}</td><td class="${pingClass(e.ping)}">${fmtMs(e.ping)}</td><td>${fmtMs(e.jitter)}</td><td class="${lossClass(e.loss)}">${fmtPct(e.loss)}</td><td>${fmtMbit(e.down)}</td><td>${fmtMbit(e.up)}</td><td>${esc(netLabel(e))}</td></tr>`);
   }
-  $('log').innerHTML = rows.join('') || '<tr><td colspan="8" class="hint">Noch keine Messungen. Unter „Messen“ auf Start drücken.</td></tr>';
+  $('log').innerHTML = rows.join('') || '<tr><td colspan="9" class="hint">Noch keine Messungen. Unter „Messen“ auf Start drücken.</td></tr>';
 
   if (measures.length) {
     const pings = measures.map((m) => m.ping).filter((v) => v != null);
@@ -1185,6 +1392,7 @@ function renderLog() {
   }
   drawChart(measures.slice(-120));
   renderDesk();
+  renderReport();
 }
 
 // ---- Verlaufsgrafik: Ping als Fläche, Download/Upload als Linien ----------
@@ -1341,13 +1549,15 @@ function hideTip() {
 })();
 
 // ---- Export ---------------------------------------------------------------
-function buildCsv() {
+function buildCsv(list = log) {
   const num = (v, d = 1) => v == null ? '' : v.toFixed(d).replace('.', ',');
-  const lines = ['Zeitpunkt;Status;Ping (ms);Jitter (ms);Paketverlust (%);Download (Mbit/s);Upload (Mbit/s);Netztyp;Effektiver Typ;Browser-Schätzung Downlink (Mbit/s);Browser-Schätzung RTT (ms);WLAN-Signal (Fritzbox);Internet laut Fritzbox;Hinweis'];
-  for (const e of log) {
+  const txt = (v) => String(v ?? '').replace(/[;\r\n]+/g, ',');
+  const lines = ['Zeitpunkt;Status;Ping (ms);Jitter (ms);Paketverlust (%);Download (Mbit/s);Upload (Mbit/s);Netztyp;Effektiver Typ;Browser-Schätzung Downlink (Mbit/s);Browser-Schätzung RTT (ms);WLAN-Signal (Fritzbox);Internet laut Fritzbox;Hinweis;Standort;Gerät;System/Browser;Soll-Download (Mbit/s);Soll-Upload (Mbit/s);Geräte-ID'];
+  for (const e of list) {
     const ts = new Date(e.t).toLocaleString('de-DE');
-    if (e.gap || e.paused) { lines.push([ts, e.paused ? 'pausiert' : 'Lücke', '', '', '', '', '', '', '', '', '', '', '', e.note].join(';')); continue; }
-    lines.push([ts, e.online ? 'online' : 'offline', num(e.ping, 0), num(e.jitter, 0), num(e.loss, 0), num(e.down), num(e.up), e.type, e.eff, num(e.estDown), e.estRtt ?? '', e.sig ?? '', e.fbOnline == null ? '' : (e.fbOnline ? 'online' : 'offline'), (e.note || '').replace(/;/g, ',')].join(';'));
+    const dev = [txt(e.loc), txt(devName(e)), txt(e.sys), num(sollOf('down')), num(sollOf('up')), txt(devKey(e))];
+    if (e.gap || e.paused) { lines.push([ts, e.paused ? 'pausiert' : 'Lücke', '', '', '', '', '', '', '', '', '', '', '', txt(e.note), ...dev].join(';')); continue; }
+    lines.push([ts, e.online ? 'online' : 'offline', num(e.ping, 0), num(e.jitter, 0), num(e.loss, 0), num(e.down), num(e.up), txt(e.type), txt(e.eff), num(e.estDown), e.estRtt ?? '', e.sig ?? '', e.fbOnline == null ? '' : (e.fbOnline ? 'online' : 'offline'), txt(e.note), ...dev].join(';'));
   }
   return lines.join('\r\n');
 }
@@ -1355,12 +1565,13 @@ let dlApi = null;
 if (window.claude && typeof window.claude.use === 'function') {
   window.claude.use('downloads').then((d) => { dlApi = d; }).catch(() => {});
 }
-function exportCsv() {
-  const blob = new Blob(['﻿' + buildCsv()], { type: 'text/csv;charset=utf-8' });
-  const filename = 'checkmyspeed_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv';
+const exportCsv = () => saveCsv(buildCsv(), devLabel().replace(/[^\wäöüÄÖÜß-]+/g, '-'));
+function saveCsv(text, tag) {
+  const blob = new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' });
+  const filename = 'checkmyspeed_' + tag + '_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv';
   if (window.claude) {
-    if (!dlApi) { copyCsv(); return; }
-    dlApi.save({ filename, data: blob }).catch((e) => { if (!e || e.code !== 'declined') copyCsv(); });
+    if (!dlApi) { copyCsv(text); return; }
+    dlApi.save({ filename, data: blob }).catch((e) => { if (!e || e.code !== 'declined') copyCsv(text); });
     return;
   }
   const a = document.createElement('a');
@@ -1369,8 +1580,7 @@ function exportCsv() {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-async function copyCsv() {
-  const text = buildCsv();
+async function copyCsv(text = buildCsv()) {
   const btn = $('copyCsv');
   try {
     await navigator.clipboard.writeText(text);
@@ -1622,20 +1832,33 @@ function outagesSince(from) {
 function setDesk(on) {
   isDesk = on;
   document.body.classList.toggle('isdesk', on);
-  const fr = $('tab-fritz'), st = $('tab-settings').querySelector('section') || $('setDlgBody').querySelector('section');
+  const fr = $('tab-fritz'), rp = $('tab-report'), st = $('tab-settings');
   if (on) {
     $('deskFritz').appendChild(fr);
     $('deskFritz').hidden = !fbSeen;
-    $('setDlgBody').appendChild(st);
-    renderDesk();
+    $('deskReport').appendChild(rp);
+    $('deskSettings').appendChild(st);
+    setDeskView(settings.tab === 'report' || settings.tab === 'settings' ? settings.tab : 'main');
     if (fb) { renderFritz(); }
   } else {
     $('tab-log').before(fr);
-    $('tab-settings').appendChild(st);
+    $('desk').before(st, rp);
     showTab(settings.tab);
     renderLog(); renderCurrent();
     if (fb) drawFritzChart();
   }
+}
+
+function setDeskView(v) {
+  $('deskMain').hidden = v !== 'main';
+  $('deskReport').hidden = v !== 'report';
+  $('deskSettings').hidden = v !== 'settings';
+  document.querySelectorAll('.dnav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  settings.tab = v === 'main' ? 'measure' : v; save(LS_SET, settings);
+  window.scrollTo(0, 0);
+  renderDesk();
+  if (v === 'report') renderReport();
+  if (v === 'settings') renderSettings();
 }
 
 function deskHeader() {
@@ -1848,7 +2071,7 @@ function renderDeskLog() {
   const res = resCell;
   $('dLog').innerHTML = shown.map((e) => (e.gap || e.paused)
     ? `<tr><td>${fmtTime(e.t)}</td><td>${res(e)}</td><td colspan="5" class="muted">${esc(e.note || '')}</td></tr>`
-    : `<tr><td>${fmtTime(e.t)}</td><td>${res(e)}</td><td class="${pingClass(e.ping)}">${fmtMs(e.ping)}</td><td>${fmtMs(e.jitter)}</td><td class="${lossClass(e.loss)}">${fmtPct(e.loss)}</td><td>${fmtMbit(e.down)}</td><td title="${esc(netLabel(e))}">${fmtMbit(e.up)}</td></tr>`
+    : `<tr><td>${fmtTime(e.t)}${e.loc ? `<small class="lsub">${esc(e.loc)}</small>` : ''}</td><td>${res(e)}</td><td class="${pingClass(e.ping)}">${fmtMs(e.ping)}</td><td>${fmtMs(e.jitter)}</td><td class="${lossClass(e.loss)}">${fmtPct(e.loss)}</td><td>${fmtMbit(e.down)}</td><td title="${esc(netLabel(e))}">${fmtMbit(e.up)}</td></tr>`
   ).join('') || `<tr><td colspan="7" class="muted">${desk.day ? 'Keine Messungen an diesem Tag.' : 'Noch keine Messungen. Oben auf Start drücken.'}</td></tr>`;
   $('dLogInfo').textContent = (desk.day ? 'Tag ' + new Date(desk.day + 'T12:00:00').toLocaleDateString('de-DE') + ': ' : 'Alle Tage: ')
     + list.filter((e) => !e.gap && !e.paused).length + ' Messungen' + (list.length > MAX_RENDER ? ` · angezeigt die letzten ${MAX_RENDER}, CSV enthält alle` : '');
@@ -1864,10 +2087,8 @@ $('dCopy').addEventListener('click', async () => {
   setTimeout(() => { $('dCopy').textContent = 'Kopieren'; }, 3000);
 });
 $('dHelp').addEventListener('click', () => $('helpBtn').click());
-$('dSettings').addEventListener('click', () => $('setDlg').showModal());
-$('setClose').addEventListener('click', () => $('setDlg').close());
-$('setDlg').addEventListener('click', (e) => { if (e.target === $('setDlg')) $('setDlg').close(); });
-$('setDlg').addEventListener('close', () => renderDesk());
+$('dSettings').addEventListener('click', () => setDeskView('settings'));
+document.querySelectorAll('.dnav button').forEach((b) => b.addEventListener('click', () => setDeskView(b.dataset.v)));
 document.querySelectorAll('.rng').forEach((g) => g.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   if (g.dataset.for === 'trend') { desk.trendRange = b.dataset.r; trendSel = null; } else desk.qualRange = b.dataset.r;
   saveDesk(); renderDesk();
@@ -1905,6 +2126,7 @@ function renderFbButtons() {
   $('dFritz').title = on ? 'Fritzbox-Anmeldung ändern' : 'Fritzbox verbinden';
   $('dFritz').classList.toggle('fbon', on);
   renderFbStrip();
+  renderDevice();
   const mini = $('fbMini');
   mini.hidden = !fbSeen || on;
   if (!fbSeen || on) return;
@@ -2099,7 +2321,8 @@ $('fbDlg').addEventListener('click', (e) => { if (e.target === $('fbDlg')) $('fb
 // ---- Reiter ---------------------------------------------------------------
 function showTab(name) {
   if (name === 'fritz' && !fbSeen) name = 'measure';
-  ['measure', 'fritz', 'log', 'settings'].forEach((t) => {
+  if (isDesk) return;
+  ['measure', 'report', 'settings', 'log', 'fritz'].forEach((t) => {
     $('tab-' + t).hidden = t !== name;
     $('tb-' + t).setAttribute('aria-selected', String(t === name));
   });
@@ -2107,6 +2330,8 @@ function showTab(name) {
   window.scrollTo(0, 0);
   if (name === 'measure') { drawChart(); renderCurrent(); }
   if (name === 'fritz') drawFritzChart();
+  if (name === 'report') renderReport();
+  if (name === 'settings') renderSettings();
 }
 document.querySelectorAll('.tabbar button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
@@ -2136,6 +2361,7 @@ function bindSettings() {
   };
   ['interval', 'customSec', 'dlSize', 'ulSize', 'pingCount', 'wakeLock'].forEach((id) => $(id).addEventListener('change', onChange));
 ['dlSize', 'ulSize'].forEach((id) => $(id).addEventListener('change', () => renderHero()));
+['interval', 'customSec', 'dlSize', 'ulSize'].forEach((id) => $(id).addEventListener('change', renderSettings));
 }
 
 let clearArmed = null;
@@ -2149,7 +2375,7 @@ function clearHandler(btn) {
   }
   clearTimeout(clearArmed); clearArmed = null;
   ['clear', 'dClear'].forEach((id) => { $(id).textContent = 'Löschen'; $(id).classList.remove('arm'); });
-  log = []; save(LS_LOG, log); renderLog();
+  log = []; saveLog(); renderLog();
   ['sJitter', 'sLoss', 'sType'].forEach((id) => { $(id).textContent = '–'; $(id).className = 'v'; });
   renderCurrent();
 }
@@ -2162,15 +2388,479 @@ $('nowBtn').addEventListener('click', () => {
 });
 $('export').addEventListener('click', exportCsv);
 $('export2').addEventListener('click', exportCsv);
-$('copyCsv').addEventListener('click', copyCsv);
+$('copyCsv').addEventListener('click', () => copyCsv());
 [['gmPing', 'ping'], ['gmDown', 'down'], ['gmUp', 'up']].forEach(([id, m]) => $(id).addEventListener('click', () => {
   settings.gauge = m; save(LS_SET, settings); renderCurrent();
 }));
 $('helpBtn').addEventListener('click', () => { const d = $('help'); d.showModal ? d.showModal() : d.setAttribute('open', ''); });
 $('helpClose').addEventListener('click', () => { const d = $('help'); d.close ? d.close() : d.removeAttribute('open'); });
 $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').close(); });
-window.addEventListener('resize', () => { drawChart(); renderCurrent(); if (fb) drawFritzChart(); renderDesk(); });
+window.addEventListener('resize', () => { drawChart(); renderCurrent(); if (fb) drawFritzChart(); renderDesk(); drawReportChart(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawChart(); renderCurrent(); renderDesk(); });
+
+// ---- Gerät (aus der Browserkennung) ---------------------------------------
+// hi: genauere Angaben, die Chrome, Edge und Samsung Internet auf Nachfrage liefern
+function detectDevice(ua, touch, hi = {}) {
+  const get = (re) => { const m = ua.match(re); return m ? m[1].replace(/_/g, '.') : ''; };
+  const short = (v) => String(v || '').split('.').slice(0, 2).join('.').replace(/\.0$/, '');
+  let br = 'Browser', brv = '';
+  const known = [['Edge', /Edg(?:A|iOS)?\/([\d.]+)/], ['Opera', /OPR\/([\d.]+)/], ['Samsung Internet', /SamsungBrowser\/([\d.]+)/], ['Firefox', /(?:Firefox|FxiOS)\/([\d.]+)/], ['Chrome', /(?:Chrome|CriOS)\/([\d.]+)/], ['Safari', /Version\/([\d.]+).*Safari/]];
+  for (const [n, re] of known) { const v = get(re); if (v) { br = n; brv = short(v); break; } }
+  let name = 'Unbekanntes Gerät', os = '';
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
+  if (ios) {
+    name = /iPhone/.test(ua) ? 'iPhone' : /iPod/.test(ua) ? 'iPod' : 'iPad';
+    if (br === 'Browser') br = 'Web-App';
+    // Ab Version 26 nennt die Kennung eine eingefrorene Systemversion (18.x); dann zählt die Safari-Version
+    const sys = get(/OS (\d+[_\d]*) like Mac/), saf = br === 'Safari' ? brv : '';
+    const v = parseInt(saf) >= 26 ? saf : /^18\.[67]/.test(sys) && !saf ? '' : sys;
+    os = (name === 'iPad' ? 'iPadOS ' : 'iOS ') + short(v);
+  } else if (/Android/.test(ua)) {
+    const model = hi.model || get(/Android [\d.]+; ([^;)]+?)(?: Build[^)]*)?\)/);
+    name = model && model !== 'K' && !/^(Mobile|Tablet|rv:.*)$/.test(model) ? model : /Mobile/.test(ua) ? 'Android-Handy' : 'Android-Tablet';
+    os = 'Android ' + short(hi.platformVersion || get(/Android ([\d.]+)/));
+  } else if (/Windows/.test(ua)) {
+    name = 'Windows-PC';
+    os = hi.platformVersion ? (parseInt(hi.platformVersion) >= 13 ? 'Windows 11' : 'Windows 10') : 'Windows';
+  } else if (/Macintosh/.test(ua)) { name = 'Mac'; os = 'macOS ' + short(hi.platformVersion); }
+  else if (/CrOS/.test(ua)) { name = 'Chromebook'; os = 'ChromeOS'; }
+  else if (/Linux/.test(ua)) { name = 'Linux-PC'; os = 'Linux'; }
+  return { name, sys: [os.trim(), (br + ' ' + brv).trim()].filter(Boolean).join(' · ') };
+}
+let device = detectDevice(navigator.userAgent, navigator.maxTouchPoints || 0);
+if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+  navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion'])
+    .then((hi) => { device = detectDevice(navigator.userAgent, navigator.maxTouchPoints || 0, hi); renderDevice(); }).catch(() => {});
+}
+if (!settings.devId) { settings.devId = Math.random().toString(36).slice(2, 10); save(LS_SET, settings); }
+if (!Array.isArray(settings.locs)) settings.locs = [];
+let imported = load(LS_IMP, []);
+if (!Array.isArray(imported)) imported = [];
+
+const devLabel = () => settings.devName || device.name;
+// Eigene Messungen tragen keinen Gerätenamen, sie gehören immer zu diesem Browser
+const devKey = (e) => e.did || settings.devId;
+const devName = (e) => e.did ? (e.dev || 'Unbekanntes Gerät') : devLabel();
+
+function renderDevice() {
+  document.querySelectorAll('.devname').forEach((el) => { el.textContent = devLabel(); el.title = device.sys; });
+  $('devInfo').textContent = 'Automatisch erkannt: ' + device.name + ' (' + device.sys + ')';
+  $('devName').placeholder = device.name;
+  const box = fb && fb.ok ? ((fb.access && fb.access.device) || (fb.self && fb.self.name) || '') : '';
+  $('devFbRow').hidden = !box || box === settings.devName;
+  $('devFb').textContent = 'Namen aus der Fritzbox übernehmen: ' + box;
+  $('devFb').dataset.name = box;
+}
+function setDevName(v) {
+  settings.devName = v.trim().slice(0, 40); save(LS_SET, settings);
+  $('devName').value = settings.devName;
+  renderDevice();
+}
+$('devName').addEventListener('change', () => setDevName($('devName').value));
+$('devFb').addEventListener('click', () => setDevName($('devFb').dataset.name));
+
+// ---- Standorte ------------------------------------------------------------
+const LOC_IDEAS = ['Wohnzimmer', 'Küche', 'Schlafzimmer', 'Kinderzimmer', 'Arbeitszimmer', 'Bad', 'Flur', 'Keller'];
+let locEdit = null; // Name des Standorts, der gerade umbenannt wird
+function renderLocs() {
+  const opts = '<option value="">Nicht gewählt</option>' + settings.locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('') + '<option value="+">+ Neuer Standort …</option>';
+  document.querySelectorAll('.locsel').forEach((el) => {
+    if (el.dataset.o !== opts) { el.innerHTML = opts; el.dataset.o = opts; }
+    el.value = settings.loc;
+  });
+  const n = {};
+  log.forEach((e) => { if (e.loc && !e.gap && !e.paused) n[e.loc] = (n[e.loc] || 0) + 1; });
+  $('locList').innerHTML = settings.locs.map((l, i) => `<li><span>${esc(l)}<small>${fmtCount(n[l] || 0)}${l === settings.loc ? ' · gerade gewählt' : ''}</small></span><div class="btnrow"><button type="button" data-ren="${i}">Umbenennen</button><button type="button" class="danger" data-del="${i}" aria-label="${esc(l)} löschen">Löschen</button></div></li>`).join('')
+    || '<li><span class="muted">Noch kein Standort angelegt.</span></li>';
+}
+function openLocDlg(edit = null) {
+  locEdit = edit;
+  $('locTitle').textContent = edit == null ? 'Neuer Standort' : 'Standort umbenennen';
+  const ideas = edit == null ? LOC_IDEAS.filter((x) => !settings.locs.includes(x)) : [];
+  $('locSug').hidden = !ideas.length;
+  $('locSug').innerHTML = ideas.map((x) => `<button type="button" data-idea="${x}">${x}</button>`).join('');
+  $('locName').value = edit || '';
+  $('locDlg').showModal();
+}
+function saveLoc(name) {
+  name = name.replace(/[;\s]+/g, ' ').trim().slice(0, 40);
+  if (!name || name === '+') { $('locName').focus(); return; }
+  name = settings.locs.find((l) => l !== locEdit && l.toLowerCase() === name.toLowerCase()) || name;
+  if (locEdit != null) {
+    const old = locEdit;
+    settings.locs = [...new Set(settings.locs.map((l) => l === old ? name : l))];
+    [log, imported].forEach((list) => list.forEach((e) => { if (e.loc === old) e.loc = name; }));
+    if (settings.loc === old) settings.loc = name;
+    if (rep.loc === old) rep.loc = name;
+    saveLog(); if (imported.length) store(LS_IMP, imported);
+  } else {
+    if (!settings.locs.includes(name)) settings.locs.push(name);
+    settings.loc = name;
+  }
+  save(LS_SET, settings);
+  $('locDlg').close();
+  renderLocs(); renderLog();
+}
+document.querySelectorAll('.locsel').forEach((el) => el.addEventListener('change', () => {
+  if (el.value === '+') { el.value = settings.loc; openLocDlg(); return; }
+  settings.loc = el.value; save(LS_SET, settings); renderLocs();
+}));
+$('locAdd').addEventListener('click', () => openLocDlg());
+$('locCancel').addEventListener('click', () => $('locDlg').close());
+$('locDlg').addEventListener('click', (e) => { if (e.target === $('locDlg')) $('locDlg').close(); });
+$('locForm').addEventListener('submit', (e) => { e.preventDefault(); saveLoc($('locName').value); });
+$('locSug').addEventListener('click', (e) => { const b = e.target.closest('[data-idea]'); if (b) saveLoc(b.dataset.idea); });
+$('locList').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.ren) { openLocDlg(settings.locs[b.dataset.ren]); return; }
+  if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Wirklich?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Löschen'; }, 4000); return; }
+  const [gone] = settings.locs.splice(Number(b.dataset.del), 1); // Messungen behalten ihren Standort
+  if (settings.loc === gone) settings.loc = '';
+  save(LS_SET, settings); renderLocs();
+});
+
+// ---- Soll-Geschwindigkeit -------------------------------------------------
+function sollOf(k) { const v = k === 'down' ? settings.sollDown : k === 'up' ? settings.sollUp : null; return v > 0 ? v : null; }
+function tooSlow(k, v) { const s = sollOf(k); return !!s && v != null && v < s * settings.sollPct / 100; }
+// Kleinste Testgröße, die bei Soll-Tempo mindestens 0,6 Sekunden läuft; kürzere Tests messen deutlich zu niedrig
+function sizeFor(sel, soll) {
+  const sizes = [...$(sel).options].map((o) => Number(o.value)).filter(Boolean);
+  return sizes.find((b) => b >= soll * 1e6 / 8 * 0.6) || sizes[sizes.length - 1];
+}
+const fmtCount = (n) => n + (n === 1 ? ' Messung' : ' Messungen');
+const fmtMB = (b) => fmtNum(b / 1e6) + ' MB';
+function sollFixes() {
+  const out = [];
+  [['down', 'dlSize', 'Download'], ['up', 'ulSize', 'Upload']].forEach(([k, id, label]) => {
+    const soll = sollOf(k);
+    if (!soll || (k === 'up' && !target.up)) return;
+    const need = sizeFor(id, soll), cur = Number(settings[id]);
+    if (cur < need) out.push({ id, need, text: cur ? `Der ${label}-Test ist mit ${fmtMB(cur)} für ${fmtNum(soll)} Mbit/s zu klein und misst zu niedrig.` : `Der ${label}-Test ist aus, das Soll kann so nicht geprüft werden.` });
+  });
+  return out;
+}
+function renderSettings() {
+  const fix = sollFixes();
+  let hint = fix.map((f) => f.text).join(' ');
+  if (sollOf('up') && !target.up) hint += (hint ? ' ' : '') + 'Der Upload-Test ist mit diesem Messziel nicht möglich.';
+  $('sollHint').textContent = hint; $('sollHint').hidden = !hint;
+  $('sollFixRow').hidden = !fix.length;
+  $('sollFix').textContent = 'Anpassen: ' + fix.map((f) => (f.id === 'dlSize' ? 'Download ' : 'Upload ') + fmtMB(f.need)).join(', ');
+  const perHour = (Number(settings.dlSize) + (target.up ? Number(settings.ulSize) : 0)) * 3600 / intervalSec();
+  const amount = perHour >= 1e9 ? fmtNum(perHour / 1e9) + ' GB' : Math.round(perHour / 1e6) + ' MB';
+  $('usageInfo').textContent = 'Datenverbrauch: höchstens etwa ' + amount + ' pro Stunde.' + (perHour > 1e9 ? ' Ein längeres Intervall, z. B. 5 Minuten, spart viel Volumen.' : '');
+  $('usageInfo').classList.toggle('warn', perHour > 1e9);
+  renderLocs(); renderDevice();
+}
+$('sollDown').value = settings.sollDown ?? '';
+$('sollUp').value = settings.sollUp ?? '';
+$('sollPct').value = String(settings.sollPct);
+$('devName').value = settings.devName;
+['sollDown', 'sollUp', 'sollPct'].forEach((id) => $(id).addEventListener('change', () => {
+  const v = parseFloat($(id).value);
+  settings[id] = v > 0 ? v : null;
+  save(LS_SET, settings); renderSettings(); renderHero();
+}));
+$('sollFix').addEventListener('click', () => {
+  sollFixes().forEach((f) => { $(f.id).value = String(f.need); $(f.id).dispatchEvent(new Event('change')); });
+});
+
+// ---- Reporting ------------------------------------------------------------
+const PROB = { offline: 'Kein Internet', down: 'Download unter Soll', up: 'Upload unter Soll', ping: 'Hoher Ping', loss: 'Paketverlust', test: 'Test fehlgeschlagen' };
+const LOC_NONE = '__none';
+const dayStr = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return dayStr(d); };
+const REP_ROWS = 100;
+const rep = { period: '7', from: daysAgo(6), to: '', loc: '', dev: '', hours: '', dim: 'loc', metric: 'down', prob: 'any', rows: REP_ROWS };
+let repList = [], repGeo = null, repHover = null;
+
+function problems(e) {
+  if (!e.online) return ['offline'];
+  const out = [];
+  if (tooSlow('down', e.down)) out.push('down');
+  if (tooSlow('up', e.up)) out.push('up');
+  if (e.ping >= 150) out.push('ping');
+  if (e.loss > 0) out.push('loss');
+  if (e.note && e.note.includes('fehlgeschlagen')) out.push('test');
+  return out;
+}
+const reportVisible = () => isDesk ? !$('deskReport').hidden : !$('tab-report').hidden;
+const allMeasures = () => measuresOf().concat(imported);
+
+// Gleich benannte Geräte durchnummerieren, damit sie unterscheidbar bleiben
+function deviceNames(list) {
+  const names = new Map([[settings.devId, devLabel()]]), used = new Set([devLabel()]);
+  list.forEach((e) => {
+    const k = devKey(e);
+    if (names.has(k)) return;
+    let n = devName(e), i = 2;
+    while (used.has(n)) n = devName(e) + ' (' + i++ + ')';
+    names.set(k, n); used.add(n);
+  });
+  return names;
+}
+function setOptions(id, opts, value) {
+  const el = $(id), html = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  if (el.dataset.o !== html) { el.innerHTML = html; el.dataset.o = html; }
+  el.value = value;
+}
+const HOUR_BLOCKS = [['', 'Ganzer Tag'], ['0-6', 'Nachts (0–6 Uhr)'], ['6-12', 'Vormittags (6–12 Uhr)'], ['12-18', 'Nachmittags (12–18 Uhr)'], ['18-24', 'Abends (18–24 Uhr)'],
+  ...Array.from({ length: 24 }, (_, h) => [h + '-' + (h + 1), h + '–' + (h + 1) + ' Uhr'])];
+
+function renderReport() {
+  if (!reportVisible()) return;
+  const all = allMeasures(), names = deviceNames(all);
+  const locs = [...new Set([...settings.locs, ...all.map((e) => e.loc).filter(Boolean)])];
+  if (rep.loc && rep.loc !== LOC_NONE && !locs.includes(rep.loc)) rep.loc = '';
+  if (rep.dev && !names.has(rep.dev)) rep.dev = '';
+  setOptions('rLoc', [['', 'Alle'], ...locs.map((l) => [l, l]), [LOC_NONE, 'Ohne Standort']], rep.loc);
+  setOptions('rDev', [['', 'Alle'], ...names], rep.dev);
+  setOptions('rHours', HOUR_BLOCKS, rep.hours);
+  $('rFrom').value = rep.from; $('rTo').value = rep.to; $('rProb').value = rep.prob;
+  const press = (sel, attr, v) => document.querySelectorAll(sel + ' button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === v)));
+  press('#rPeriod', 'p', rep.period); press('#rDim', 'd', rep.dim); press('#rMetric', 'm', rep.metric);
+
+  const t0 = rep.from ? new Date(rep.from + 'T00:00:00').getTime() : -Infinity;
+  let t1 = Infinity;
+  if (rep.to) { const d = new Date(rep.to + 'T00:00:00'); d.setDate(d.getDate() + 1); t1 = d.getTime(); }
+  const [h0, h1] = rep.hours ? rep.hours.split('-').map(Number) : [0, 24];
+  repList = all.filter((e) => {
+    if (e.t < t0 || e.t >= t1) return false;
+    if (rep.loc && (e.loc || LOC_NONE) !== rep.loc) return false;
+    if (rep.dev && devKey(e) !== rep.dev) return false;
+    if (rep.hours) { const h = new Date(e.t).getHours(); if (h < h0 || h >= h1) return false; }
+    return true;
+  }).sort((a, b) => a.t - b.t);
+  $('rCount').textContent = repList.length + ' von ' + all.length + ' Messungen ausgewählt';
+
+  renderRepKpi(); renderRepGroups(names); renderRepRows(names); drawReportChart();
+  const devs = new Set(imported.map((e) => e.did)).size;
+  $('rImpClear').hidden = !imported.length;
+  if (!$('rImpInfo').dataset.msg) $('rImpInfo').textContent = imported.length ? `Eingelesen: ${fmtCount(imported.length)} von ${devs} ${devs === 1 ? 'Gerät' : 'Geräten'}.` : '';
+}
+
+function sumUp(list) {
+  const pick = (k) => list.map((e) => e[k]).filter((v) => v != null);
+  const bad = list.filter((e) => problems(e).length).length;
+  return { n: list.length, bad, badPct: list.length ? bad / list.length * 100 : 0, off: list.filter((e) => !e.online).length, down: avgOf(pick('down')), up: avgOf(pick('up')), ping: avgOf(pick('ping')) };
+}
+const pctText = (v) => v > 0 && v < 1 ? '< 1 %' : v > 99 && v < 100 ? '> 99 %' : Math.round(v) + ' %';
+const badClass = (p) => p === 0 ? 'good' : p < 10 ? 'warn' : 'bad';
+
+function renderRepKpi() {
+  const s = sumUp(repList);
+  const tile = (k, v, cls, sub) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span><small>${sub || ''}</small></div>`;
+  const speed = (k, label) => {
+    const v = s[k], soll = sollOf(k);
+    return tile('Ø ' + label, fmtMbit(v), tooSlow(k, v) ? 'bad' : '', soll ? (v == null ? 'Soll ' + fmtNum(soll) : Math.round(v / soll * 100) + ' % vom Soll (' + fmtNum(soll) + ')') : 'kein Soll hinterlegt');
+  };
+  $('rKpi').innerHTML = tile('Messungen', s.n) + tile('Auffällig', s.n ? pctText(s.badPct) : '–', s.n ? badClass(s.badPct) : '', fmtCount(s.bad))
+    + speed('down', 'Download') + speed('up', 'Upload') + tile('Ø Ping', fmtMs(s.ping), s.ping == null ? '' : pingClass(s.ping))
+    + tile('Verfügbarkeit', s.n ? pctText((s.n - s.off) / s.n * 100) : '–', '', s.off + ' ohne Internet');
+}
+
+const DIMS = {
+  loc: { head: 'Standort', key: (e) => e.loc || LOC_NONE, label: (k) => k === LOC_NONE ? 'Ohne Standort' : k },
+  dev: { head: 'Gerät', key: devKey, label: (k, names) => names.get(k) },
+  hour: { head: 'Uhrzeit', key: (e) => new Date(e.t).getHours(), label: (k) => k + '–' + (Number(k) + 1) + ' Uhr' },
+  day: { head: 'Tag', key: (e) => dayStr(e.t), label: (k) => new Date(k + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: '2-digit' }) },
+};
+function renderRepGroups(names) {
+  const D = DIMS[rep.dim], groups = new Map();
+  repList.forEach((e) => { const k = D.key(e); groups.has(k) ? groups.get(k).push(e) : groups.set(k, [e]); });
+  const rows = [...groups].map(([k, list]) => ({ k, list, label: D.label(k, names), ...sumUp(list) }));
+  if (rep.dim === 'hour') rows.sort((a, b) => a.k - b.k);
+  else if (rep.dim === 'day') rows.sort((a, b) => a.k < b.k ? 1 : -1);
+  else rows.sort((a, b) => b.badPct - a.badPct || b.n - a.n);
+  $('rDimHead').textContent = D.head;
+  $('rGroups').innerHTML = rows.map((r) => `<tr><td><button type="button" class="lnk" data-k="${esc(r.k)}">${esc(r.label)}</button></td><td class="${badClass(r.badPct)}"><span class="bar"><i style="width:${r.badPct}%"></i></span>${pctText(r.badPct)}</td><td>${r.n}</td><td class="${tooSlow('down', r.down) ? 'bad' : ''}">${fmtMbit(r.down)}</td><td class="${tooSlow('up', r.up) ? 'bad' : ''}">${fmtMbit(r.up)}</td><td class="${r.ping == null ? '' : pingClass(r.ping)}">${fmtMs(r.ping)}</td><td class="${r.off ? 'bad' : ''}">${r.off}</td></tr>`).join('')
+    || '<tr><td colspan="7" class="muted">Keine Messungen für diese Auswahl.</td></tr>';
+  // Auffälligste Gruppe in einem Satz, nur bei genug Messungen zum Vergleichen
+  const cand = rows.filter((r) => r.n >= 5).sort((a, b) => b.badPct - a.badPct), top = cand[0];
+  let text = '';
+  if (repList.length && !repList.some((e) => problems(e).length)) text = 'Keine Auffälligkeiten in dieser Auswahl.';
+  else if (cand.length > 1 && top.badPct > cand[cand.length - 1].badPct) {
+    const cnt = {};
+    top.list.forEach((e) => problems(e).forEach((p) => { cnt[p] = (cnt[p] || 0) + 1; }));
+    const main = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+    text = `Am auffälligsten: ${top.label} mit ${pctText(top.badPct)} auffälligen Messungen, am häufigsten „${PROB[main]}“.`;
+  }
+  $('rInsight').textContent = text;
+}
+
+function renderRepRows(names) {
+  const list = repList.filter((e) => { if (rep.prob === 'all') return true; const p = problems(e); return rep.prob === 'any' ? p.length : p.includes(rep.prob); }).reverse();
+  $('rRows').innerHTML = list.slice(0, rep.rows).map((e) => {
+    const p = problems(e);
+    return `<tr><td>${fmtTime(e.t)}</td><td>${p.map((x) => `<span class="pb">${PROB[x]}</span>`).join('') || '<span class="good">–</span>'}</td><td>${esc(e.loc || '–')}</td><td title="${esc(e.sys || '')}">${esc(names.get(devKey(e)))}</td><td class="${p.includes('down') ? 'bad' : ''}">${fmtMbit(e.down)}</td><td class="${p.includes('up') ? 'bad' : ''}">${fmtMbit(e.up)}</td><td class="${pingClass(e.ping)}">${fmtMs(e.ping)}</td><td class="${lossClass(e.loss)}">${fmtPct(e.loss)}</td></tr>`;
+  }).join('') || '<tr><td colspan="8" class="muted">Keine Messungen für diese Auswahl.</td></tr>';
+  $('rRowsInfo').textContent = list.length ? `${Math.min(rep.rows, list.length)} von ${list.length} angezeigt, neueste zuerst.` : '';
+  $('rMore').hidden = list.length <= rep.rows;
+}
+
+// Zeitabschnitte so wählen, dass die Grafik lesbar bleibt
+function reportBuckets(maxN) {
+  if (!repList.length) return [];
+  const first = repList[0].t, last = repList[repList.length - 1].t, H = 3600e3;
+  const size = [5 * 60e3, 15 * 60e3, 30 * 60e3, H, 3 * H, 6 * H, 24 * H, 7 * 24 * H, 28 * 24 * H].find((s) => (last - first) / s <= maxN - 2) || Math.ceil((last - first) / maxN / 864e5) * 864e5;
+  const mid = new Date(first); mid.setHours(0, 0, 0, 0);
+  const b = [];
+  let i = 0;
+  const edge = (k) => { // ganze Tage über den Kalender, damit die Zeitumstellung nichts verschiebt
+    if (size < 864e5) return mid.getTime() + k * size;
+    const d = new Date(mid); d.setDate(d.getDate() + k * Math.round(size / 864e5)); return d.getTime();
+  };
+  let k = size < 864e5 ? Math.floor((first - mid.getTime()) / size) : 0;
+  for (; edge(k) <= last; k++) {
+    const x = { from: edge(k), to: edge(k + 1), items: [] };
+    while (i < repList.length && repList[i].t < x.to) x.items.push(repList[i++]);
+    b.push(x);
+  }
+  b.size = size;
+  return b;
+}
+function drawReportChart() {
+  const cv = $('rChart');
+  if (!reportVisible() || !cv.clientWidth) return;
+  const { ctx, w, h } = prepCanvas(cv, 260);
+  const M = METRIC[rep.metric], b = reportBuckets(w < 500 ? 30 : 60);
+  const muted = cssVar('--muted'), bad = cssVar('--bad'), color = cssVar({ ping: '--accent', down: '--c-down', up: '--c-up' }[rep.metric]);
+  b.forEach((x) => { const v = x.items.map((e) => e[rep.metric]).filter((y) => y != null); x.n = v.length; x.avg = avgOf(v); x.min = v.length ? v.reduce((p, q) => Math.min(p, q)) : null; x.max = v.length ? v.reduce((p, q) => Math.max(p, q)) : null; x.off = x.items.filter((e) => !e.online).length; });
+  const have = b.filter((x) => x.avg != null);
+  repGeo = null;
+  ctx.font = `500 12px ${cssVar('--font') || 'sans-serif'}`;
+  if (!b.length || (!have.length && !b.some((x) => x.off))) {
+    ctx.fillStyle = muted; ctx.textAlign = 'center';
+    ctx.fillText(repList.length ? 'Keine ' + M.label + '-Werte in dieser Auswahl' : 'Keine Messungen für diese Auswahl', w / 2, h / 2);
+    $('rChartInfo').textContent = ''; $('rTip').hidden = true;
+    return;
+  }
+  const soll = sollOf(rep.metric);
+  const max = niceMax(Math.max(rep.metric === 'ping' ? 50 : 10, soll || 0, ...have.map((x) => x.max)) * 1.05);
+  const left = 44, right = 10, top = 18, bottom = 28, pw = w - left - right, ph = h - top - bottom;
+  const x = (i) => left + ((i + 0.5) / b.length) * pw, y = (v) => top + ph - v / max * ph;
+  repGeo = { left, pw, b, x };
+  ctx.fillStyle = muted; ctx.textAlign = 'left'; ctx.fillText(M.unit, 0, 10);
+  ctx.strokeStyle = cssVar('--line'); ctx.lineWidth = 1; ctx.textAlign = 'right';
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => { const gy = top + ph - f * ph; ctx.beginPath(); ctx.moveTo(left, gy); ctx.lineTo(w - right, gy); ctx.stroke(); ctx.fillText(fmtNum(max * f), left - 8, gy + 4); });
+  // Zeitachse
+  const lbl = (t) => b.size < 864e5 && new Date(b[b.length - 1].from).toDateString() === new Date(b[0].from).toDateString() ? fmtClock(t) : new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + (b.size < 864e5 ? ' ' + new Date(t).getHours() + 'h' : '');
+  const every = Math.max(1, Math.ceil(b.length / Math.max(2, Math.floor(pw / 80))));
+  ctx.textAlign = 'center';
+  b.forEach((k, i) => { if (i % every === Math.floor(every / 2) || b.length === 1) { const tw = ctx.measureText(lbl(k.from)).width / 2; ctx.fillText(lbl(k.from), Math.max(left + tw, Math.min(w - right - tw, x(i))), h - 6); } });
+  // Spanne (Min–Max), Mittelwert, Ausfälle
+  b.forEach((k, i) => {
+    if (k.off) { ctx.fillStyle = bad; ctx.fillRect(x(i) - 4, top + ph - 4, 8, 4); }
+    if (k.avg == null) return;
+    ctx.strokeStyle = color; ctx.globalAlpha = 0.35; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x(i), y(k.min)); ctx.lineTo(x(i), y(k.max)); ctx.stroke(); ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+  });
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath();
+  b.forEach((k, i) => { if (k.avg == null) return; i && b[i - 1].avg != null ? ctx.lineTo(x(i), y(k.avg)) : ctx.moveTo(x(i), y(k.avg)); });
+  ctx.stroke();
+  const rad = Math.max(2.5, Math.min(4.5, pw / b.length / 3));
+  b.forEach((k, i) => { if (k.avg == null) return; ctx.fillStyle = tooSlow(rep.metric, k.avg) || (rep.metric === 'ping' && k.avg >= 150) ? bad : color; ctx.beginPath(); ctx.arc(x(i), y(k.avg), i === repHover ? rad + 2 : rad, 0, 7); ctx.fill(); });
+  if (soll) {
+    ctx.strokeStyle = cssVar('--warn'); ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(left, y(soll)); ctx.lineTo(w - right, y(soll)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = cssVar('--text'); ctx.textAlign = 'right'; ctx.fillText('Soll ' + fmtNum(soll), w - right, y(soll) - 6);
+  }
+  ctx.textAlign = 'left';
+  const step = b.size >= 864e5 ? Math.round(b.size / 864e5) + (b.size < 2 * 864e5 ? ' Tag' : ' Tage') : b.size >= 3600e3 ? b.size / 3600e3 + ' Std.' : b.size / 60e3 + ' Min.';
+  $('rChartInfo').textContent = `Punkt: Durchschnitt je ${step.replace(/\.$/, '')}. Strich: Spanne vom niedrigsten zum höchsten Wert.` + (soll || rep.metric === 'ping' ? ' Roter Punkt: ' + (soll ? 'unter ' + settings.sollPct + ' % vom Soll.' : 'ab 150 ms.') : '') + (b.some((k) => k.off) ? ' Rot auf der Grundlinie: Messungen ohne Internet.' : '');
+}
+(() => {
+  const cv = $('rChart'), tip = $('rTip');
+  const hide = () => { tip.hidden = true; if (repHover != null) { repHover = null; drawReportChart(); } };
+  const show = (ev) => {
+    if (!repGeo) return;
+    const { left, pw, b, x } = repGeo;
+    const i = Math.max(0, Math.min(b.length - 1, Math.floor((ev.clientX - cv.getBoundingClientRect().left - left) / pw * b.length)));
+    if (!b[i].items.length) { hide(); return; }
+    if (i !== repHover) { repHover = i; drawReportChart(); }
+    const k = b[i], f = METRIC[rep.metric].f, badN = k.items.filter((e) => problems(e).length).length;
+    const day = (t) => new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+    tip.innerHTML = `<div class="t">${b.size < 864e5 ? day(k.from) + ', ' + fmtClock(k.from) + '–' + fmtClock(k.to) : b.size < 2 * 864e5 ? day(k.from) : day(k.from) + '–' + day(k.to - 1)}</div>`
+      + (k.avg == null ? '' : `<div>Ø <b>${f(k.avg)}</b></div><div>${f(k.min)} bis ${f(k.max)}</div>`) + `<div>${fmtCount(k.items.length)}, ${badN} auffällig${k.off ? ', ' + k.off + ' ohne Internet' : ''}</div>`;
+    tip.hidden = false;
+    let lx = x(i) + 14;
+    if (lx + tip.offsetWidth > cv.clientWidth) lx = x(i) - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, lx) + 'px';
+  };
+  cv.addEventListener('pointermove', show);
+  cv.addEventListener('pointerdown', show);
+  cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('pointerdown', (e) => { if (e.target !== cv) hide(); });
+})();
+
+const repChange = (patch) => { Object.assign(rep, patch); rep.rows = REP_ROWS; repHover = null; $('rTip').hidden = true; renderReport(); };
+const repOn = (id, attr, fn) => $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset[attr]); });
+repOn('rPeriod', 'p', (p) => repChange({ period: p, from: p === 'all' ? '' : daysAgo(p - 1), to: '' }));
+repOn('rDim', 'd', (dim) => repChange({ dim }));
+repOn('rMetric', 'm', (metric) => repChange({ metric }));
+repOn('rGroups', 'k', (k) => repChange(rep.dim === 'loc' ? { loc: k } : rep.dim === 'dev' ? { dev: k } : rep.dim === 'hour' ? { hours: k + '-' + (Number(k) + 1) } : { period: '', from: k, to: k }));
+[['rFrom', 'from'], ['rTo', 'to']].forEach(([id, k]) => $(id).addEventListener('change', () => repChange({ period: '', [k]: $(id).value })));
+[['rLoc', 'loc'], ['rDev', 'dev'], ['rHours', 'hours'], ['rProb', 'prob']].forEach(([id, k]) => $(id).addEventListener('change', () => repChange({ [k]: $(id).value })));
+$('rReset').addEventListener('click', () => repChange({ period: '7', from: daysAgo(6), to: '', loc: '', dev: '', hours: '', prob: 'any' }));
+$('rMore').addEventListener('click', () => { rep.rows += 200; renderReport(); });
+$('rExport').addEventListener('click', () => saveCsv(buildCsv(repList), 'Auswahl'));
+
+// ---- Messungen anderer Geräte einlesen ------------------------------------
+function parseCsv(text) {
+  const lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter((l) => l.trim());
+  const cells = (l) => l.split(';').map((c) => c.trim().replace(/^"(.*)"$/, '$1').replace(/""/g, '"'));
+  const head = cells(lines.shift() || ''), col = (name) => head.findIndex((c) => c === name || c.startsWith(name + ' ('));
+  const ix = { t: col('Zeitpunkt'), st: col('Status'), ping: col('Ping'), jitter: col('Jitter'), loss: col('Paketverlust'), down: col('Download'), up: col('Upload'), type: col('Netztyp'), eff: col('Effektiver Typ'), note: col('Hinweis'), loc: col('Standort'), dev: col('Gerät'), sys: col('System/Browser'), did: col('Geräte-ID') };
+  if (ix.t < 0 || ix.st < 0) return null;
+  const out = [];
+  for (const l of lines) {
+    const c = cells(l), m = (c[ix.t] || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4}),? +(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+    if (!m || !/^(online|offline)$/.test(c[ix.st])) continue;
+    const s = (k) => ix[k] < 0 ? '' : (c[ix[k]] || '').slice(0, 120);
+    const n = (k) => { const v = parseFloat(s(k).replace(',', '.')); return Number.isFinite(v) ? v : null; };
+    out.push({ t: new Date(m[3], m[2] - 1, m[1], m[4], m[5], m[6] || 0).getTime(), online: c[ix.st] === 'online', ping: n('ping'), jitter: n('jitter'), loss: n('loss'), down: n('down'), up: n('up'), type: s('type'), eff: s('eff'), note: s('note'), loc: s('loc'), dev: s('dev'), sys: s('sys'), did: s('did') || 'unbekannt' });
+  }
+  return out;
+}
+async function importFiles(files) {
+  const key = (e) => devKey(e) + '|' + Math.floor(e.t / 1000);
+  const seen = new Set(allMeasures().map(key)), own = new Set(measuresOf().map((e) => Math.floor(e.t / 1000)));
+  const fresh = [], names = new Map(), wrong = [];
+  let dup = 0;
+  for (const f of files) {
+    const buf = await f.arrayBuffer();
+    let text = new TextDecoder('utf-8').decode(buf);
+    if (text.includes('\ufffd')) text = new TextDecoder('windows-1252').decode(buf); // von Excel neu gespeichert
+    const list = parseCsv(text);
+    if (!list) { wrong.push(f.name); continue; }
+    for (const e of list) {
+      if (e.did !== 'unbekannt' && e.dev) names.set(e.did, e.dev);
+      if (seen.has(key(e)) || (e.did === 'unbekannt' && own.has(Math.floor(e.t / 1000)))) { dup++; continue; }
+      seen.add(key(e)); fresh.push(e);
+    }
+  }
+  const next = imported.concat(fresh).sort((a, b) => a.t - b.t).slice(-MAX_ENTRIES).map((e) => names.has(e.did) ? { ...e, dev: names.get(e.did) } : e);
+  let msg = '';
+  if (fresh.length || (names.size && imported.length)) {
+    if (store(LS_IMP, next)) { imported = next; msg = fresh.length ? `${fmtCount(fresh.length)} eingelesen${dup ? `, ${dup} schon vorhanden` : ''}.` : 'Alle Messungen waren schon vorhanden.'; }
+    else { store(LS_IMP, imported); msg = 'Nicht eingelesen: Der Speicher dieses Browsers reicht dafür nicht aus.'; }
+  } else if (!wrong.length) msg = dup ? 'Alle Messungen waren schon vorhanden.' : 'In der Datei stehen keine Messungen.';
+  if (wrong.length) msg += (msg ? ' ' : '') + 'Keine CheckMySpeed-CSV: ' + wrong.join(', ');
+  repMsg(msg);
+  renderReport();
+}
+function repMsg(msg) { const el = $('rImpInfo'); el.textContent = msg; el.dataset.msg = msg ? '1' : ''; }
+$('rImport').addEventListener('click', () => $('rFile').click());
+$('rFile').addEventListener('change', async () => {
+  const files = [...$('rFile').files]; $('rFile').value = '';
+  try { if (files.length) await importFiles(files); } catch { repMsg('Die Datei konnte nicht gelesen werden.'); }
+});
+$('rImpClear').addEventListener('click', () => {
+  const b = $('rImpClear');
+  if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Wirklich entfernen?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Eingelesene entfernen'; }, 4000); return; }
+  imported = []; store(LS_IMP, imported); repMsg(''); renderReport();
+});
+renderSettings();
 
 fritzInit();
 
@@ -2221,7 +2911,10 @@ const GLOSSARY = [
   [['Störungen (24 h)'], 'Störungen (24 h)', 'Wie oft die Fritzbox in den letzten 24 Stunden Verbindungsprobleme gemeldet hat.'],
   [['Band'], 'Band', 'Funkfrequenz des WLANs. 2,4 GHz reicht weiter, ist aber langsamer und störanfälliger. 5 GHz und 6 GHz sind schneller, reichen aber weniger weit.'],
   [['Kanal'], 'Kanal', 'Funkkanal des WLANs. Teilen sich viele Nachbar-WLANs denselben Kanal, wird es langsamer.'],
-  [['Gerät'], 'Gerät', 'Name des Geräts, wie die Fritzbox es kennt.'],
+  [['Gerät'], 'Gerät', 'Das Gerät, mit dem gemessen wurde. Die App erkennt es an der Browserkennung, oder du gibst ihm unter Einstellungen einen eigenen Namen. In der Fritzbox-Liste steht der Name, den die Fritzbox kennt.'],
+  [['Standort'], 'Standort', 'Wo das Gerät beim Messen stand, z. B. Wohnzimmer oder Keller. So siehst du im Reporting, ob ein Raum schlechter versorgt ist.'],
+  [['Soll-Download', 'Soll-Upload'], 'Soll-Geschwindigkeit', 'Die Geschwindigkeit, die laut Vertrag ankommen soll. Über WLAN kommt oft weniger an als per Kabel.'],
+  [['Auffällig'], 'Auffällig', 'Messungen ohne Internet, mit Paketverlust, mit Ping ab 150 ms, mit fehlgeschlagenem Test oder mit einer Geschwindigkeit unter dem eingestellten Soll.'],
 ];
 const GL_MAP = new Map();
 GLOSSARY.forEach(([keys, title, text]) => keys.forEach((k) => GL_MAP.set(k.toLowerCase(), { title, text })));
